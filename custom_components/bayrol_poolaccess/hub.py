@@ -1,0 +1,235 @@
+"""MQTT-Anbindung an das Bayrol-PoolAccess-Portal."""
+from __future__ import annotations
+
+import asyncio
+from collections.abc import Callable, Iterable
+import json
+import logging
+import secrets
+from typing import Any
+
+import paho.mqtt.client as mqtt
+
+from homeassistant.core import HomeAssistant, callback
+from homeassistant.exceptions import HomeAssistantError
+
+from .const import (
+    DOMAIN,
+    MAX_AUTH_FAILURES,
+    MQTT_HOST,
+    MQTT_KEEPALIVE,
+    MQTT_PASSWORD,
+    MQTT_PATH,
+    MQTT_PORT,
+    PRIME_RATE,
+    RECONNECT_MAX,
+    RECONNECT_MIN,
+    TOPIC_GET,
+    TOPIC_PREFIX,
+    TOPIC_SET,
+    TOPIC_VALUE,
+)
+
+_LOGGER = logging.getLogger(__name__)
+
+CONNECTION = "__connection__"
+# "Bad user name or password" und "Not authorized"
+AUTH_CODES = (134, 135)
+
+
+class BayrolHub:
+    """Haelt die MQTT-Verbindung und den Zustand eines Geraets."""
+
+    def __init__(self, hass: HomeAssistant, serial: str, token: str) -> None:
+        self.hass = hass
+        self.serial = serial
+        self._token = token
+        self.connected = False
+        self.auth_failed = False
+        self.last_error: str | None = None
+        # Rueckrufe, laufen in der Ereignisschleife
+        self.on_new_id: Callable[[str], None] | None = None
+        self.on_connected: Callable[[], None] | None = None
+        self.on_auth_failed: Callable[[], None] | None = None
+
+        self._first_result = asyncio.Event()
+        self._data: dict[str, dict[str, Any]] = {}
+        self._listeners: dict[str, list[Callable[[], None]]] = {}
+        self._client: mqtt.Client | None = None
+        self._auth_failures = 0
+
+    @property
+    def _base(self) -> str:
+        return f"{TOPIC_PREFIX}/{self.serial}"
+
+    def topic_value(self, topic_id: str) -> str:
+        """Vollstaendiges Thema eines Werts."""
+        return f"{self._base}/{TOPIC_VALUE}/{topic_id}"
+
+    # ----------------------------------------------------------- Verbindung
+    def _create_client(self) -> mqtt.Client:
+        """Legt den Client an. Laedt Zertifikate, darum im Executor."""
+        client = mqtt.Client(
+            mqtt.CallbackAPIVersion.VERSION2,
+            client_id=f"user_{secrets.token_hex(4)}",
+            transport="websockets",
+            protocol=mqtt.MQTTv311,
+            clean_session=True,
+        )
+        client.ws_set_options(path=MQTT_PATH)
+        client.tls_set()
+        client.username_pw_set(self._token, MQTT_PASSWORD)
+        client.reconnect_delay_set(min_delay=RECONNECT_MIN, max_delay=RECONNECT_MAX)
+        client.on_connect = self._on_connect
+        client.on_disconnect = self._on_disconnect
+        client.on_message = self._on_message
+        client.connect_async(MQTT_HOST, MQTT_PORT, MQTT_KEEPALIVE)
+        client.loop_start()
+        return client
+
+    async def async_connect(self, timeout: float) -> bool:
+        """Verbindet und wartet auf das erste Ergebnis."""
+        self._client = await self.hass.async_add_executor_job(self._create_client)
+        try:
+            async with asyncio.timeout(timeout):
+                await self._first_result.wait()
+        except TimeoutError:
+            self.last_error = self.last_error or "Zeitueberschreitung"
+        return self.connected
+
+    async def async_disconnect(self) -> None:
+        """Trennt die Verbindung und beendet den Netzwerkthread."""
+        client, self._client = self._client, None
+        self.connected = False
+        if client is None:
+            return
+
+        def _stop() -> None:
+            client.disconnect()
+            client.loop_stop()
+
+        await self.hass.async_add_executor_job(_stop)
+
+    # ------------------------------------ Rueckrufe im Netzwerkthread von paho
+    def _on_connect(self, client, userdata, flags, reason_code, properties) -> None:
+        if not reason_code.is_failure:
+            client.subscribe(f"{self._base}/{TOPIC_VALUE}/#", qos=0)
+        self.hass.loop.call_soon_threadsafe(self._handle_connect, reason_code)
+
+    def _on_disconnect(self, client, userdata, flags, reason_code, properties) -> None:
+        self.hass.loop.call_soon_threadsafe(self._handle_disconnect, reason_code)
+
+    def _on_message(self, client, userdata, msg: mqtt.MQTTMessage) -> None:
+        prefix = f"{self._base}/{TOPIC_VALUE}/"
+        if not msg.topic.startswith(prefix) or not msg.payload:
+            return
+        try:
+            payload = json.loads(msg.payload)
+        except ValueError:
+            _LOGGER.debug("Unlesbare Nachricht auf %s", msg.topic)
+            return
+        if not isinstance(payload, dict):
+            payload = {"v": payload}
+        self.hass.loop.call_soon_threadsafe(
+            self._handle_value, msg.topic[len(prefix) :], payload
+        )
+
+    # --------------------------------------------- ab hier: Ereignisschleife
+    @callback
+    def _handle_connect(self, reason_code) -> None:
+        if not reason_code.is_failure:
+            self._auth_failures = 0
+            self.connected = True
+            self.last_error = None
+            if self.on_connected:
+                self.on_connected()
+        else:
+            self.connected = False
+            self.last_error = str(reason_code)
+            _LOGGER.warning("Portal lehnt die Verbindung ab: %s", reason_code)
+            if reason_code.value in AUTH_CODES:
+                self._auth_failures += 1
+                first = not self._first_result.is_set()
+                if first or self._auth_failures >= MAX_AUTH_FAILURES:
+                    # Nicht endlos weiter anmelden, sonst droht eine Sperre.
+                    self.auth_failed = True
+                    if not first:
+                        self.hass.async_create_task(self.async_disconnect())
+                        if self.on_auth_failed:
+                            self.on_auth_failed()
+        self._first_result.set()
+        self._notify(CONNECTION)
+
+    @callback
+    def _handle_disconnect(self, reason_code) -> None:
+        if self.connected:
+            _LOGGER.info("Verbindung zum Portal getrennt: %s", reason_code)
+        self.connected = False
+        self._notify(CONNECTION)
+
+    @callback
+    def _handle_value(self, topic_id: str, payload: dict[str, Any]) -> None:
+        is_new = topic_id not in self._data
+        self._data[topic_id] = payload
+        if is_new and self.on_new_id:
+            self.on_new_id(topic_id)
+        self._notify(topic_id)
+
+    @callback
+    def _notify(self, topic_id: str) -> None:
+        keys = list(self._listeners) if topic_id == CONNECTION else [topic_id]
+        for key in keys:
+            for listener in list(self._listeners.get(key, ())):
+                listener()
+
+    @callback
+    def add_listener(
+        self, topic_id: str, listener: Callable[[], None]
+    ) -> Callable[[], None]:
+        """Meldet einen Zuhoerer an, Rueckgabe meldet ihn wieder ab."""
+        self._listeners.setdefault(topic_id, []).append(listener)
+
+        @callback
+        def _remove() -> None:
+            self._listeners[topic_id].remove(listener)
+
+        return _remove
+
+    def payload(self, topic_id: str) -> dict[str, Any] | None:
+        """Letzte Nachricht eines Datenpunkts."""
+        return self._data.get(topic_id)
+
+    @property
+    def known_ids(self) -> set[str]:
+        """Alle bisher gesehenen Datenpunkte."""
+        return set(self._data)
+
+    # ------------------------------------------------------------- Aktionen
+    async def _publish(self, kind: str, topic_id: str, payload: str | None) -> None:
+        if (client := self._client) is None or not self.connected:
+            raise HomeAssistantError(
+                translation_domain=DOMAIN, translation_key="not_connected"
+            )
+        await self.hass.async_add_executor_job(
+            client.publish, f"{self._base}/{kind}/{topic_id}", payload, 0, False
+        )
+
+    async def async_set(self, topic_id: str, value: int | str) -> None:
+        """Setzt einen Rohwert und fordert ihn danach wieder an.
+
+        Die Firmware ignoriert Nutzlasten mit Leerzeichen. Codes wie 19.100
+        muessen als Zeichenkette gesendet werden, sonst wird daraus 19.1.
+        """
+        payload = json.dumps({"t": topic_id, "v": value}, separators=(",", ":"))
+        await self._publish(TOPIC_SET, topic_id, payload)
+        await self._publish(TOPIC_GET, topic_id, None)
+
+    async def async_prime(self, topic_ids: Iterable[str]) -> bool:
+        """Fragt Werte gedrosselt ab. True, wenn alle angefragt wurden."""
+        for topic_id in topic_ids:
+            try:
+                await self._publish(TOPIC_GET, topic_id, None)
+            except HomeAssistantError:
+                return False
+            await asyncio.sleep(1 / PRIME_RATE)
+        return True

@@ -1,0 +1,170 @@
+"""Gemeinsame Grundlage aller Entitaeten."""
+from __future__ import annotations
+
+from collections.abc import Callable
+import re
+from typing import TYPE_CHECKING, Any
+
+from homeassistant.const import EntityCategory
+from homeassistant.core import HomeAssistant, callback
+from homeassistant.exceptions import ServiceValidationError
+from homeassistant.helpers.device_registry import DeviceInfo
+from homeassistant.helpers.dispatcher import async_dispatcher_connect
+from homeassistant.helpers.entity import Entity
+from homeassistant.helpers.entity_platform import AddEntitiesCallback
+
+from .const import DOMAIN, MODELS, SIGNAL_UPDATE, TOPIC_MESSAGE_LIST
+
+if TYPE_CHECKING:
+    from . import BayrolConfigEntry, BayrolData
+
+
+def serial_slug(serial: str) -> str:
+    """26ASE2-00000 -> 26ase2_00000"""
+    return re.sub(r"[^a-z0-9]+", "_", serial.lower()).strip("_")
+
+
+@callback
+def setup_platform(
+    hass: HomeAssistant,
+    entry: BayrolConfigEntry,
+    async_add_entities: AddEntitiesCallback,
+    platform: str,
+    factory: Callable[[BayrolData, dict[str, Any]], Entity],
+) -> None:
+    """Legt bekannte Entitaeten an und neue, sobald das Geraet sie sendet."""
+    data = entry.runtime_data
+    points = {p["id"]: p for p in data.tables["points"] if p["platform"] == platform}
+    added: set[str] = set()
+
+    def _wanted(point: dict[str, Any]) -> bool:
+        return (
+            data.all_datapoints
+            or point["id"] in data.discovered
+            # Feste Eintraege des Automatic: Status und Meldungen
+            or (data.device_key == "automatic" and point["published"])
+        )
+
+    @callback
+    def _add(candidates: list[dict[str, Any]]) -> None:
+        new = [p for p in candidates if p["id"] not in added]
+        added.update(p["id"] for p in new)
+        if new:
+            async_add_entities([factory(data, p) for p in new])
+
+    @callback
+    def _discovered(topic_id: str) -> None:
+        if topic_id in points:
+            _add([points[topic_id]])
+
+    entry.async_on_unload(
+        async_dispatcher_connect(
+            hass, SIGNAL_UPDATE.format(entry.entry_id), _discovered
+        )
+    )
+    _add([p for p in points.values() if _wanted(p)])
+
+
+class BayrolEntity(Entity):
+    """Bindet einen Datenpunkt an eine Entitaet."""
+
+    _attr_has_entity_name = True
+    _attr_should_poll = False
+    # Lange, unveraenderliche Texte gehoeren nicht in die Datenbank
+    _unrecorded_attributes = frozenset({"beschreibung", "topic", "werkswert"})
+    _platform: str
+
+    def __init__(self, data: BayrolData, point: dict[str, Any]) -> None:
+        self.data = data
+        self.hub = hub = data.hub
+        self.point = point
+        self.topic_id: str = point["id"]
+        # Meldungen des Automatic stehen gesammelt in Topic 10
+        self._listen_id = (
+            TOPIC_MESSAGE_LIST
+            if data.device_key == "automatic" and point["kind"] == "meldung"
+            else self.topic_id
+        )
+        self._attr_unique_id = f"{hub.serial}_{self.topic_id}"
+        self._attr_translation_key = point["tkey"]
+        self._attr_entity_registry_enabled_default = (
+            self.topic_id in data.discovered or point["published"]
+        )
+        if point["role"] == "parameter" and point["kind"] != "meldung":
+            self._attr_entity_category = (
+                EntityCategory.DIAGNOSTIC
+                if self._platform == "sensor"
+                else EntityCategory.CONFIG
+            )
+        self.entity_id = (
+            f"{self._platform}.bayrol_{serial_slug(hub.serial)}_{point['key']}"
+        )
+        self._attr_device_info = DeviceInfo(
+            identifiers={(DOMAIN, hub.serial)},
+            manufacturer="BAYROL",
+            model=MODELS[data.model],
+            name=f"Bayrol {MODELS[data.model]} {hub.serial}",
+            serial_number=hub.serial,
+            configuration_url="https://www.bayrol-poolaccess.de/",
+        )
+
+    async def async_added_to_hass(self) -> None:
+        """Auf neue Werte hoeren."""
+        self.async_on_remove(
+            self.hub.add_listener(self._listen_id, self.async_write_ha_state)
+        )
+
+    @property
+    def available(self) -> bool:
+        """Verfuegbar, sobald ein Wert da ist."""
+        return self.hub.connected and self._payload is not None
+
+    @property
+    def _payload(self) -> dict[str, Any] | None:
+        return self.hub.payload(self._listen_id)
+
+    @property
+    def _raw(self) -> Any:
+        return (self._payload or {}).get("v")
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        """Thema, Werkswert und Erklaerung des Herstellers."""
+        attrs: dict[str, Any] = {"topic": self.hub.topic_value(self._listen_id)}
+        if self.point.get("default") is not None and self._platform == "number":
+            attrs["werkswert"] = self.point["default"]
+        if text := self.data.tables["help"].get(self.topic_id):
+            attrs["beschreibung"] = text
+        return attrs
+
+    def _text(self, code: Any) -> str:
+        """Klartext eines Auswahlcodes, sonst der Code selbst."""
+        return self.data.tables["options"].get(str(code), str(code))
+
+    def _scaled(self, raw: Any) -> float | int | None:
+        try:
+            value = round(float(raw) * self.point["scale"], 6)
+        except (TypeError, ValueError):
+            return None
+        return int(value) if value.is_integer() else value
+
+    async def _async_write(self, value: int | str) -> None:
+        if not self.data.write_enabled:
+            raise ServiceValidationError(
+                translation_domain=DOMAIN, translation_key="write_disabled"
+            )
+        await self.hub.async_set(self.topic_id, value)
+
+
+def message_codes(raw: Any) -> list[str]:
+    """Codes aus Topic 10: Liste, Einzelwert oder kommagetrennt."""
+    if raw is None:
+        return []
+    items = raw if isinstance(raw, list) else str(raw).split(",")
+    codes = (str(item).strip() for item in items)
+    return [code for code in codes if code and code not in ("0", "8.0")]
+
+
+def wire_code(code: str) -> int | str:
+    """Automatic-Codes (19.x) sind Zeichenketten, PM5-Codes ganze Zahlen."""
+    return int(code) if code.isdigit() else code

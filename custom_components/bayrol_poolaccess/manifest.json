@@ -1,0 +1,19 @@
+{
+  "domain": "bayrol_poolaccess",
+  "name": "Bayrol PoolAccess",
+  "codeowners": [
+    "@Cupra85"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/Cupra85/bayrol-poolaccess",
+  "integration_type": "device",
+  "iot_class": "cloud_push",
+  "issue_tracker": "https://github.com/Cupra85/bayrol-poolaccess/issues",
+  "loggers": [
+    "paho"
+  ],
+  "requirements": [
+    "paho-mqtt>=2.1.0"
+  ],
+  "version": "0.2.0"
+}

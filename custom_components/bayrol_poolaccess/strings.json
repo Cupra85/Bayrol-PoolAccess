@@ -1,0 +1,51 @@
+{
+  "exceptions": {
+    "write_disabled": {
+      "message": "Write access is disabled. It can be enabled in the integration options."
+    },
+    "not_connected": {
+      "message": "No connection to the portal"
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Bayrol PoolAccess",
+        "description": "The app link code is shown in the Bayrol Pool Access app under the device settings. It looks like A-aBcDeF.",
+        "data": {
+          "app_link_code": "App link code",
+          "model": "Model"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "The app link code was not accepted",
+      "cannot_connect": "The portal cannot be reached",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "This device is already set up",
+      "wrong_device": "The code belongs to a different device",
+      "reauth_successful": "Sign-in renewed"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Settings",
+        "data": {
+          "enable_write": "Allow write access",
+          "all_datapoints": "Create all datapoints",
+          "help_attribute": "Manufacturer description as attribute",
+          "rediscover": "Re-detect datapoints"
+        },
+        "data_description": {
+          "enable_write": "The format for setting values has not been verified against a device. Enable only if you accept the risk.",
+          "all_datapoints": "Including those the device has never sent. Creates a great many disabled entities.",
+          "help_attribute": "Attaches the explanation from the device firmware to writable values.",
+          "rediscover": "Queries all datapoints again on the next start."
+        }
+      }
+    }
+  }
+}
