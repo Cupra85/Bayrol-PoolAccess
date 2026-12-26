@@ -45,7 +45,8 @@ class PendingWrite:
     """Ein gesendeter Wert, den das Geraet noch nicht bestaetigt hat."""
 
     value: int | str
-    previous: dict[str, Any] | None
+    # Letzter gemeldeter Stand, gilt wieder, wenn die Bestaetigung ausbleibt
+    actual: dict[str, Any] | None
     checks: int = 0
     confirmed: bool = False
     cancel: Callable[[], None] | None = None
@@ -199,7 +200,11 @@ class BayrolHub:
         if topic_id == TOPIC_CHANGE and not stored:
             self._handle_change(payload)
         if (pending := self._pending.get(topic_id)) is not None:
-            if stored and not _same(payload.get("v"), pending.value):
+            if not _same(payload.get("v"), pending.value):
+                # Alter Stand oder Zwischenschritt: merken, aber nicht anzeigen
+                if not stored:
+                    pending.actual = payload
+                    pending.confirmed = False
                 return
             self._finish_write(topic_id)
         is_new = topic_id not in self._data
@@ -225,8 +230,9 @@ class BayrolHub:
         else:
             new = str(new)
         if (pending := self._pending.get(topic_id)) is not None:
-            pending.value = new
-            pending.confirmed = True
+            pending.actual = {**current, "v": new}
+            pending.confirmed = _same(new, pending.value)
+            return
         self._data[topic_id] = {**current, "v": new}
         self._notify(topic_id)
 
@@ -253,8 +259,8 @@ class BayrolHub:
                         topic_id,
                         pending.value,
                     )
-                    if pending.previous is not None:
-                        self._data[topic_id] = pending.previous
+                    if pending.actual is not None:
+                        self._data[topic_id] = pending.actual
                         self._notify(topic_id)
             else:
                 pending.checks += 1
@@ -299,9 +305,8 @@ class BayrolHub:
             raise HomeAssistantError(
                 translation_domain=DOMAIN, translation_key="not_connected"
             )
-        await self.hass.async_add_executor_job(
-            client.publish, f"{self._base}/{kind}/{topic_id}", payload, 0, False
-        )
+        # Reiht nur ein, gesendet wird im Netzwerkthread. Blockiert also nicht.
+        client.publish(f"{self._base}/{kind}/{topic_id}", payload, 0, False)
 
     async def async_set(self, topic_id: str, value: int | str) -> None:
         """Setzt einen Rohwert und zeigt ihn sofort an.
@@ -315,12 +320,10 @@ class BayrolHub:
         await self._publish(TOPIC_SET, topic_id, payload)
         earlier = self._pending.get(topic_id)
         current = self._data.get(topic_id)
-        # Bei schneller Folge zaehlt der letzte bestaetigte Wert
-        previous = (
-            earlier.previous if earlier and not earlier.confirmed else current
-        )
+        # Bei schneller Folge zaehlt der letzte gemeldete Stand
+        actual = earlier.actual if earlier else current
         self._finish_write(topic_id)
-        self._pending[topic_id] = pending = PendingWrite(value, previous)
+        self._pending[topic_id] = pending = PendingWrite(value, actual)
         self._schedule_check(topic_id, pending)
         if current is not None:
             self._data[topic_id] = {**current, "v": value}
