@@ -3,7 +3,11 @@ from __future__ import annotations
 
 from typing import Any
 
-from homeassistant.components.number import NumberEntity, NumberMode
+from homeassistant.components.number import (
+    NumberDeviceClass,
+    NumberEntity,
+    NumberMode,
+)
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
@@ -29,7 +33,9 @@ class BayrolNumber(BayrolEntity, NumberEntity):
     def __init__(self, data: BayrolData, point: dict[str, Any]) -> None:
         super().__init__(data, point)
         self._attr_native_unit_of_measurement = point["unit"]
-        self._attr_native_step = point["scale"]
+        self._attr_native_step = point.get("step", point["scale"])
+        if point.get("standard") and point["device_class"]:
+            self._attr_device_class = NumberDeviceClass(point["device_class"])
 
     def _limit(self, which: str) -> float:
         """Grenze vom Geraet, sonst aus der Firmwaretabelle."""

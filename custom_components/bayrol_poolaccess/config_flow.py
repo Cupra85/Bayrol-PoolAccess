@@ -27,7 +27,7 @@ from homeassistant.helpers.selector import (
 from . import discovery_store
 from .api import BayrolAuthError, BayrolConnectionError, async_resolve_link_code
 from .const import (
-    CONF_ALL_DATAPOINTS,
+    CONF_EXTRA,
     CONF_APP_LINK_CODE,
     CONF_ENABLE_WRITE,
     CONF_HELP_ATTRIBUTE,
@@ -35,7 +35,7 @@ from .const import (
     CONF_REDISCOVER,
     CONF_SERIAL,
     CONF_TOKEN,
-    DEFAULT_ALL_DATAPOINTS,
+    DEFAULT_EXTRA,
     DEFAULT_ENABLE_WRITE,
     DEFAULT_HELP_ATTRIBUTE,
     DOMAIN,
@@ -154,8 +154,8 @@ class BayrolOptionsFlow(OptionsFlow):
                     default=options.get(CONF_ENABLE_WRITE, DEFAULT_ENABLE_WRITE),
                 ): BooleanSelector(),
                 vol.Optional(
-                    CONF_ALL_DATAPOINTS,
-                    default=options.get(CONF_ALL_DATAPOINTS, DEFAULT_ALL_DATAPOINTS),
+                    CONF_EXTRA,
+                    default=options.get(CONF_EXTRA, DEFAULT_EXTRA),
                 ): BooleanSelector(),
                 vol.Optional(
                     CONF_HELP_ATTRIBUTE,

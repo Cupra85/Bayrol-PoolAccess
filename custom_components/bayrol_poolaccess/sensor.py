@@ -13,8 +13,8 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from . import BayrolConfigEntry, BayrolData
-from .const import TOPIC_MESSAGE, TOPIC_MESSAGE_LIST, TOPIC_STATUS
-from .entity import BayrolEntity, message_codes, setup_platform
+from .const import TOPIC_MESSAGE, TOPIC_MESSAGE_LIST
+from .entity import BayrolEntity, message_codes, message_details, setup_platform
 
 
 async def async_setup_entry(
@@ -28,10 +28,11 @@ async def async_setup_entry(
 
 def _create(data: BayrolData, point: dict[str, Any]) -> BayrolSensor:
     special = {
-        TOPIC_STATUS: BayrolStatusSensor,
         TOPIC_MESSAGE: BayrolMessageSensor,
         TOPIC_MESSAGE_LIST: BayrolMessageCountSensor,
     }
+    if point["kind"] == "meldungstexte":
+        return BayrolMessagesSensor(data, point)
     if point["id"] in special:
         return special[point["id"]](data, point)
     if point["kind"] == "zahl":
@@ -103,19 +104,6 @@ class BayrolEnumSensor(BayrolSensor):
         return {**super().extra_state_attributes, "rohwert": self._raw}
 
 
-class BayrolStatusSensor(BayrolSensor):
-    """Geraetestatus aus Topic 1. Nur 17.0 bedeutet offline."""
-
-    _attr_icon = "mdi:lan-connect"
-
-    @property
-    def native_value(self) -> str | None:
-        """online oder offline."""
-        if self._raw is None:
-            return None
-        return "offline" if str(self._raw) == "17.0" else "online"
-
-
 class BayrolMessageSensor(BayrolSensor):
     """Wichtigste aktuelle Meldung aus Topic 9."""
 
@@ -155,4 +143,27 @@ class BayrolMessageCountSensor(BayrolSensor):
             **super().extra_state_attributes,
             "codes": codes,
             "meldungen": [texts.get(code, code) for code in codes],
+        }
+
+
+class BayrolMessagesSensor(BayrolSensor):
+    """Alle aktiven Meldungen als Text."""
+
+    _attr_icon = "mdi:message-bulleted"
+
+    @property
+    def native_value(self) -> str:
+        """Meldungstexte, 'none' ohne Meldung."""
+        messages = message_details(self.data, self._raw)
+        text = ", ".join(message["message"] for message in messages) or "none"
+        return text if len(text) <= 255 else f"{len(messages)} messages"
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        """Codes, Kennungen und Einzelheiten."""
+        messages = message_details(self.data, self._raw)
+        return {
+            "message_codes": [message["code"] for message in messages],
+            "message_keys": [message["key"] for message in messages],
+            "data": messages,
         }

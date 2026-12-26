@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import asyncio
 from collections.abc import Callable, Iterable
+from dataclasses import dataclass
 import json
 import logging
 import secrets
@@ -12,6 +13,7 @@ import paho.mqtt.client as mqtt
 
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError
+from homeassistant.helpers.event import async_call_later
 
 from .const import (
     DOMAIN,
@@ -21,13 +23,14 @@ from .const import (
     MQTT_PASSWORD,
     MQTT_PATH,
     MQTT_PORT,
-    PRIME_RATE,
     RECONNECT_MAX,
     RECONNECT_MIN,
+    TOPIC_CHANGE,
     TOPIC_GET,
     TOPIC_PREFIX,
     TOPIC_SET,
     TOPIC_VALUE,
+    WRITE_CHECKS,
 )
 
 _LOGGER = logging.getLogger(__name__)
@@ -35,6 +38,24 @@ _LOGGER = logging.getLogger(__name__)
 CONNECTION = "__connection__"
 # "Bad user name or password" und "Not authorized"
 AUTH_CODES = (134, 135)
+
+
+@dataclass
+class PendingWrite:
+    """Ein gesendeter Wert, den das Geraet noch nicht bestaetigt hat."""
+
+    value: int | str
+    previous: dict[str, Any] | None
+    checks: int = 0
+    confirmed: bool = False
+    cancel: Callable[[], None] | None = None
+
+
+def _same(left: Any, right: Any) -> bool:
+    """Vergleicht Werte. Codes als Text, denn 19.1 ist nicht 19.100."""
+    if isinstance(left, (int, float)) and isinstance(right, (int, float)):
+        return float(left) == float(right)
+    return str(left) == str(right)
 
 
 class BayrolHub:
@@ -55,6 +76,7 @@ class BayrolHub:
         self._first_result = asyncio.Event()
         self._data: dict[str, dict[str, Any]] = {}
         self._listeners: dict[str, list[Callable[[], None]]] = {}
+        self._pending: dict[str, PendingWrite] = {}
         self._client: mqtt.Client | None = None
         self._auth_failures = 0
 
@@ -99,6 +121,8 @@ class BayrolHub:
 
     async def async_disconnect(self) -> None:
         """Trennt die Verbindung und beendet den Netzwerkthread."""
+        for topic_id in list(self._pending):
+            self._finish_write(topic_id)
         client, self._client = self._client, None
         self.connected = False
         if client is None:
@@ -169,11 +193,76 @@ class BayrolHub:
 
     @callback
     def _handle_value(self, topic_id: str, payload: dict[str, Any]) -> None:
+        # "createdAt" kennzeichnet Antworten aus dem Speicher des Portals. Nach
+        # dem Schreiben enthalten sie noch eine Weile den alten Wert.
+        stored = "createdAt" in payload
+        if topic_id == TOPIC_CHANGE and not stored:
+            self._handle_change(payload)
+        if (pending := self._pending.get(topic_id)) is not None:
+            if stored and not _same(payload.get("v"), pending.value):
+                return
+            self._finish_write(topic_id)
         is_new = topic_id not in self._data
         self._data[topic_id] = payload
         if is_new and self.on_new_id:
             self.on_new_id(topic_id)
         self._notify(topic_id)
+
+    @callback
+    def _handle_change(self, change: dict[str, Any]) -> None:
+        """Uebernimmt einen geaenderten Wert aus dem Aenderungsprotokoll."""
+        topic_id, new = str(change.get("id")), change.get("new")
+        current = self._data.get(topic_id)
+        if new is None or current is None or "v" not in current:
+            return
+        if isinstance(current["v"], (int, float)):
+            # Das Protokoll nennt auch Zahlen als Text
+            try:
+                new = float(new)
+            except (TypeError, ValueError):
+                return
+            new = int(new) if new.is_integer() else new
+        else:
+            new = str(new)
+        if (pending := self._pending.get(topic_id)) is not None:
+            pending.value = new
+            pending.confirmed = True
+        self._data[topic_id] = {**current, "v": new}
+        self._notify(topic_id)
+
+    @callback
+    def _finish_write(self, topic_id: str) -> None:
+        pending = self._pending.pop(topic_id, None)
+        if pending is not None and pending.cancel is not None:
+            pending.cancel()
+
+    @callback
+    def _schedule_check(self, topic_id: str, pending: PendingWrite) -> None:
+        """Fragt einen geschriebenen Wert nach, bis er bestaetigt ist."""
+        elapsed = WRITE_CHECKS[pending.checks - 1] if pending.checks else 0
+        last = pending.checks == len(WRITE_CHECKS) - 1
+        delay = WRITE_CHECKS[pending.checks] - elapsed
+
+        async def _check(_now: Any) -> None:
+            pending.cancel = None
+            if last:
+                self._pending.pop(topic_id, None)
+                if not pending.confirmed:
+                    _LOGGER.warning(
+                        "Das Geraet hat %s = %s nicht bestaetigt",
+                        topic_id,
+                        pending.value,
+                    )
+                    if pending.previous is not None:
+                        self._data[topic_id] = pending.previous
+                        self._notify(topic_id)
+            else:
+                pending.checks += 1
+                self._schedule_check(topic_id, pending)
+            if self.connected and not pending.confirmed:
+                await self._publish(TOPIC_GET, topic_id, None)
+
+        pending.cancel = async_call_later(self.hass, delay, _check)
 
     @callback
     def _notify(self, topic_id: str) -> None:
@@ -215,21 +304,34 @@ class BayrolHub:
         )
 
     async def async_set(self, topic_id: str, value: int | str) -> None:
-        """Setzt einen Rohwert und fordert ihn danach wieder an.
+        """Setzt einen Rohwert und zeigt ihn sofort an.
 
         Die Firmware ignoriert Nutzlasten mit Leerzeichen. Codes wie 19.100
         muessen als Zeichenkette gesendet werden, sonst wird daraus 19.1.
+        Das Geraet bestaetigt erst nach bis zu 45 Sekunden. Bleibt das aus,
+        kommt der vorherige Wert zurueck.
         """
         payload = json.dumps({"t": topic_id, "v": value}, separators=(",", ":"))
         await self._publish(TOPIC_SET, topic_id, payload)
-        await self._publish(TOPIC_GET, topic_id, None)
+        earlier = self._pending.get(topic_id)
+        current = self._data.get(topic_id)
+        # Bei schneller Folge zaehlt der letzte bestaetigte Wert
+        previous = (
+            earlier.previous if earlier and not earlier.confirmed else current
+        )
+        self._finish_write(topic_id)
+        self._pending[topic_id] = pending = PendingWrite(value, previous)
+        self._schedule_check(topic_id, pending)
+        if current is not None:
+            self._data[topic_id] = {**current, "v": value}
+            self._notify(topic_id)
 
-    async def async_prime(self, topic_ids: Iterable[str]) -> bool:
+    async def async_prime(self, topic_ids: Iterable[str], rate: float) -> bool:
         """Fragt Werte gedrosselt ab. True, wenn alle angefragt wurden."""
         for topic_id in topic_ids:
             try:
                 await self._publish(TOPIC_GET, topic_id, None)
             except HomeAssistantError:
                 return False
-            await asyncio.sleep(1 / PRIME_RATE)
+            await asyncio.sleep(1 / rate)
         return True

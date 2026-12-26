@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any
 
 from .const import LANGUAGES
+from .standard import STANDARD
 
 _DATA = Path(__file__).parent / "data"
 
@@ -15,7 +16,7 @@ def _read(name: str) -> Any:
 
 
 def load_tables(
-    device_key: str, variant: str | None, language: str, with_help: bool
+    model: str, device_key: str, variant: str | None, language: str, with_help: bool
 ) -> dict[str, Any]:
     """Liest alles, was ein Geraet zur Laufzeit braucht."""
     lang = (language or "en").split("-")[0]
@@ -28,6 +29,30 @@ def load_tables(
         if variant is None
         or point.get("variant") in ("both", "beide", "unbestimmt", variant)
     ]
+    by_id = {point["id"]: point for point in table["datapoints"]}
+    standard = []
+    for topic_id, changes in STANDARD[model].items():
+        source = changes.get("source", topic_id)
+        standard.append(
+            {
+                **by_id.get(source, {"unit": None, "scale": 1, "decimals": 0}),
+                "default": None,
+                "role": "variable",
+                **changes,
+                "id": topic_id,
+                "tkey": f"std_{changes['key']}",
+                "standard": True,
+            }
+        )
+    # Weitere Datenpunkte duerfen keine Standard-ID belegen
+    taken = {(point["platform"], point["key"]) for point in standard}
+    points = [
+        {**point, "key": f"{point['key']}_{point['id'].replace('.', '_')}"}
+        if (point["platform"], point["key"]) in taken
+        else point
+        for point in points
+        if point["id"] not in STANDARD[model]
+    ]
     help_texts: dict[str, str] = {}
     if with_help:
         prefix = f"{device_key}:"
@@ -38,6 +63,7 @@ def load_tables(
         }
     return {
         "meta": table["meta"],
+        "standard": standard,
         "points": points,
         "options": _read(f"{device_key}_options.json")[lang],
         "messages": (

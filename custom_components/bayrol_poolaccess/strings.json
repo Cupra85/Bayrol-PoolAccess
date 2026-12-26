@@ -35,13 +35,13 @@
         "title": "Settings",
         "data": {
           "enable_write": "Allow write access",
-          "all_datapoints": "Create all datapoints",
+          "extra_datapoints": "Add further datapoints",
           "help_attribute": "Manufacturer description as attribute",
           "rediscover": "Re-detect datapoints"
         },
         "data_description": {
           "enable_write": "The format for setting values has not been verified against a device. Enable only if you accept the risk.",
-          "all_datapoints": "Including those the device has never sent. Creates a great many disabled entities.",
+          "extra_datapoints": "Queries several hundred additional datapoints once and adds those the device answers. Takes a few minutes.",
           "help_attribute": "Attaches the explanation from the device firmware to writable values.",
           "rediscover": "Queries all datapoints again on the next start."
         }

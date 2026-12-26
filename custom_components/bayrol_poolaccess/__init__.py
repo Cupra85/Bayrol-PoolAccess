@@ -9,34 +9,38 @@ from typing import Any
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import ConfigEntryAuthFailed, ConfigEntryNotReady
+from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.helpers.storage import Store
 
 from .const import (
-    CONF_ALL_DATAPOINTS,
+    CONF_EXTRA,
     CONF_ENABLE_WRITE,
     CONF_HELP_ATTRIBUTE,
     CONF_MODEL,
     CONF_SERIAL,
     CONF_TOKEN,
     CONNECT_TIMEOUT,
-    DEFAULT_ALL_DATAPOINTS,
+    DEFAULT_EXTRA,
     DEFAULT_ENABLE_WRITE,
     DEFAULT_HELP_ATTRIBUTE,
     DOMAIN,
     MODEL_DATA,
+    EXTRA_RATE,
     PLATFORMS,
     REFRESH_MIN_INTERVAL,
     SIGNAL_UPDATE,
+    STANDARD_RATE,
     STORAGE_VERSION,
 )
 from .data_loader import load_tables
+from .entity import unique_id
 from .hub import BayrolHub
 
 _LOGGER = logging.getLogger(__name__)
 
-# Werden nicht einzeln angefragt: Meldungen kommen ueber Topic 10
-ALWAYS = {"1", "9", "10"}
+# Kommen ohne Erkennung dazu: aktuelle Meldung und Meldungsliste
+ALWAYS = {"9", "10"}
 
 
 @dataclass
@@ -48,7 +52,7 @@ class BayrolData:
     device_key: str
     tables: dict[str, Any]
     write_enabled: bool
-    all_datapoints: bool
+    extra: bool
     discovered: set[str] = field(default_factory=set)
 
 
@@ -67,6 +71,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: BayrolConfigEntry) -> bo
     options = entry.options
     tables = await hass.async_add_executor_job(
         load_tables,
+        model,
         device_key,
         variant,
         hass.config.language,
@@ -82,10 +87,16 @@ async def async_setup_entry(hass: HomeAssistant, entry: BayrolConfigEntry) -> bo
         device_key=device_key,
         tables=tables,
         write_enabled=options.get(CONF_ENABLE_WRITE, DEFAULT_ENABLE_WRITE),
-        all_datapoints=options.get(CONF_ALL_DATAPOINTS, DEFAULT_ALL_DATAPOINTS),
+        extra=options.get(CONF_EXTRA, DEFAULT_EXTRA),
         discovered=set(saved.get("ids", ())),
     )
-    known = {point["id"] for point in tables["points"]}
+    # Ohne die Option bleiben weitere Datenpunkte unbeachtet
+    known = {point["id"] for point in tables["points"]} if data.extra else set()
+    needed = {
+        topic
+        for point in tables["standard"]
+        for topic in (point.get("source", point["id"]), *point.get("also", ()))
+    }
     scan = {"complete": bool(saved.get("complete")), "last": 0.0}
 
     @callback
@@ -102,10 +113,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: BayrolConfigEntry) -> bo
             )
 
     async def _refresh() -> None:
-        """Erkannte Werte abfragen, beim ersten Mal auch die uebrigen."""
-        if not await hub.async_prime(sorted(data.discovered | (ALWAYS & known))):
+        """Standardwerte abfragen, auf Wunsch auch weitere Datenpunkte."""
+        if not await hub.async_prime(sorted(needed), STANDARD_RATE) or not data.extra:
             return
-        if scan["complete"]:
+        found = sorted((data.discovered | ALWAYS) & known)
+        if not await hub.async_prime(found, EXTRA_RATE) or scan["complete"]:
             return
         rest = [
             point["id"]
@@ -115,7 +127,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: BayrolConfigEntry) -> bo
             and (point["published"] if device_key == "pm5" else point["kind"] != "meldung")
         ]
         _LOGGER.info("Erstabfrage: %d Datenpunkte im Hintergrund", len(rest))
-        if await hub.async_prime(rest):
+        if await hub.async_prime(rest, EXTRA_RATE):
             await asyncio.sleep(10)
             scan["complete"] = True
             await store.async_save(_snapshot())
@@ -143,6 +155,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: BayrolConfigEntry) -> bo
         raise ConfigEntryNotReady(hub.last_error)
 
     entry.runtime_data = data
+    _remove_stale_entities(hass, entry)
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
 
     hub.on_auth_failed = lambda: entry.async_start_reauth(hass)
@@ -163,6 +176,18 @@ async def async_unload_entry(hass: HomeAssistant, entry: BayrolConfigEntry) -> b
 async def async_remove_entry(hass: HomeAssistant, entry: BayrolConfigEntry) -> None:
     """Raeumt den Speicher auf, wenn der Eintrag geloescht wird."""
     await discovery_store(hass, entry.entry_id).async_remove()
+
+
+@callback
+def _remove_stale_entities(hass: HomeAssistant, entry: BayrolConfigEntry) -> None:
+    """Entfernt Entitaeten, die es nicht mehr gibt, damit ihre IDs frei werden."""
+    data = entry.runtime_data
+    points = data.tables["standard"] + (data.tables["points"] if data.extra else [])
+    valid = {(p["platform"], unique_id(data.hub.serial, p)) for p in points}
+    registry = er.async_get(hass)
+    for item in er.async_entries_for_config_entry(registry, entry.entry_id):
+        if (item.domain, item.unique_id) not in valid:
+            registry.async_remove(item.entity_id)
 
 
 async def _async_reload(hass: HomeAssistant, entry: BayrolConfigEntry) -> None:

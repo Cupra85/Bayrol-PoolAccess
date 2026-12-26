@@ -14,6 +14,7 @@ from homeassistant.helpers.entity import Entity
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .const import DOMAIN, MODELS, SIGNAL_UPDATE, TOPIC_MESSAGE_LIST
+from .standard import MESSAGE_KEYS, MESSAGE_KINDS
 
 if TYPE_CHECKING:
     from . import BayrolConfigEntry, BayrolData
@@ -22,6 +23,13 @@ if TYPE_CHECKING:
 def serial_slug(serial: str) -> str:
     """26ASE2-00000 -> 26ase2_00000"""
     return re.sub(r"[^a-z0-9]+", "_", serial.lower()).strip("_")
+
+
+def unique_id(serial: str, point: dict[str, Any]) -> str:
+    """Eindeutige Kennung. Standardwerte haengen nicht am Thema."""
+    if point.get("standard"):
+        return f"{serial}_std_{point['key']}"
+    return f"{serial}_{point['id']}"
 
 
 @callback
@@ -34,16 +42,18 @@ def setup_platform(
 ) -> None:
     """Legt bekannte Entitaeten an und neue, sobald das Geraet sie sendet."""
     data = entry.runtime_data
+    standard = [p for p in data.tables["standard"] if p["platform"] == platform]
+    if standard:
+        async_add_entities([factory(data, point) for point in standard])
+    if not data.extra:
+        return
     points = {p["id"]: p for p in data.tables["points"] if p["platform"] == platform}
     added: set[str] = set()
 
     def _wanted(point: dict[str, Any]) -> bool:
-        return (
-            data.all_datapoints
-            or point["id"] in data.discovered
-            # Feste Eintraege des Automatic: Status und Meldungen
-            or (data.device_key == "automatic" and point["published"])
-        )
+        # Feste Eintraege des Automatic: Meldungen
+        fixed = data.device_key == "automatic" and point["published"]
+        return point["id"] in data.discovered or fixed
 
     @callback
     def _add(candidates: list[dict[str, Any]]) -> None:
@@ -83,13 +93,10 @@ class BayrolEntity(Entity):
         self._listen_id = (
             TOPIC_MESSAGE_LIST
             if data.device_key == "automatic" and point["kind"] == "meldung"
-            else self.topic_id
+            else point.get("source", self.topic_id)
         )
-        self._attr_unique_id = f"{hub.serial}_{self.topic_id}"
+        self._attr_unique_id = unique_id(hub.serial, point)
         self._attr_translation_key = point["tkey"]
-        self._attr_entity_registry_enabled_default = (
-            self.topic_id in data.discovered or point["published"]
-        )
         if point["role"] == "parameter" and point["kind"] != "meldung":
             self._attr_entity_category = (
                 EntityCategory.DIAGNOSTIC
@@ -139,6 +146,8 @@ class BayrolEntity(Entity):
 
     def _text(self, code: Any) -> str:
         """Klartext eines Auswahlcodes, sonst der Code selbst."""
+        if str(code) in (texts := self.point.get("texts", {})):
+            return texts[str(code)]
         return self.data.tables["options"].get(str(code), str(code))
 
     def _scaled(self, raw: Any) -> float | int | None:
@@ -148,12 +157,12 @@ class BayrolEntity(Entity):
             return None
         return int(value) if value.is_integer() else value
 
-    async def _async_write(self, value: int | str) -> None:
+    async def _async_write(self, value: int | str, topic: str | None = None) -> None:
         if not self.data.write_enabled:
             raise ServiceValidationError(
                 translation_domain=DOMAIN, translation_key="write_disabled"
             )
-        await self.hub.async_set(self.topic_id, value)
+        await self.hub.async_set(topic or self.topic_id, value)
 
 
 def message_codes(raw: Any) -> list[str]:
@@ -168,3 +177,19 @@ def message_codes(raw: Any) -> list[str]:
 def wire_code(code: str) -> int | str:
     """Automatic-Codes (19.x) sind Zeichenketten, PM5-Codes ganze Zahlen."""
     return int(code) if code.isdigit() else code
+
+
+def message_details(data: BayrolData, raw: Any) -> list[dict[str, str]]:
+    """Code, Kennung, Art und Text aller Meldungen."""
+    details = []
+    for code in message_codes(raw):
+        key = MESSAGE_KEYS.get(code, f"unknown_{code.replace('.', '_')}")
+        details.append(
+            {
+                "code": code,
+                "key": key,
+                "type": MESSAGE_KINDS.get(code, "warning") if code in MESSAGE_KEYS else "unknown",
+                "message": data.tables["messages"].get(code, code),
+            }
+        )
+    return details

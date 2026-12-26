@@ -10,7 +10,7 @@ from homeassistant.components.binary_sensor import (
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from . import BayrolConfigEntry
+from . import BayrolConfigEntry, BayrolData
 from .entity import BayrolEntity, message_codes, setup_platform
 
 
@@ -20,12 +20,35 @@ async def async_setup_entry(
     async_add_entities: AddEntitiesCallback,
 ) -> None:
     """Legt die Binaersensoren an."""
-    cls = (
-        BayrolMessage
-        if entry.runtime_data.device_key == "automatic"
-        else BayrolAlarm
-    )
-    setup_platform(hass, entry, async_add_entities, "binary_sensor", cls)
+    setup_platform(hass, entry, async_add_entities, "binary_sensor", _create)
+
+
+def _create(data: BayrolData, point: dict[str, Any]) -> BinarySensorEntity:
+    if point.get("standard"):
+        return BayrolContact(data, point)
+    if data.device_key == "automatic":
+        return BayrolMessage(data, point)
+    return BayrolAlarm(data, point)
+
+
+class BayrolContact(BayrolEntity, BinarySensorEntity):
+    """Zweiwertiger Zustand mit festen Codes."""
+
+    _platform = "binary_sensor"
+
+    def __init__(self, data: BayrolData, point: dict[str, Any]) -> None:
+        super().__init__(data, point)
+        self._attr_device_class = BinarySensorDeviceClass(point["device_class"])
+
+    @property
+    def is_on(self) -> bool | None:
+        """Ein, aus oder unbekannt."""
+        code = str(self._raw)
+        if code == self.point["off"]:
+            return False
+        # Ohne eigenen Ein-Code gilt alles andere als eingeschaltet
+        on = self.point["on"]
+        return True if on is None or code == on else None
 
 
 class BayrolAlarm(BayrolEntity, BinarySensorEntity):
