@@ -3,7 +3,7 @@
 Home-Assistant-Integration für BAYROL-Poolsteuerungen, die mit dem Portal
 PoolAccess verbunden sind.
 
-> **Teststand 0.3.4.** Geladen und durchgespielt in Home Assistant 2026.2 gegen ein
+> **Teststand 0.3.5.** Geladen und durchgespielt in Home Assistant 2026.2 gegen ein
 > **simuliertes** Gerät. Das Schreibformat ist an einer echten Automatic SALT mit einem
 > Zahlenwert und einem Schaltwert geprüft, am PoolManager 5 noch nicht.
 
@@ -98,9 +98,8 @@ Deutsch, Englisch, Französisch, Spanisch, Italienisch und Polnisch, sonst Engli
 In der Voreinstellung eingeschaltet. Änderungen wirken sofort auf die Dosierung einer
 echten Anlage. Wer nur anzeigen möchte, schaltet ihn in den Optionen ab.
 
-Ein geänderter Wert erscheint sofort. Das Gerät bestätigt ihn nach bis zu etwa
-45 Sekunden. Bleibt die Bestätigung 90 Sekunden aus, zeigt die Integration wieder den
-vorherigen Wert und schreibt eine Warnung ins Protokoll.
+Ein geänderter Wert erscheint sofort. Bleibt die Bestätigung 90 Sekunden aus, zeigt die
+Integration wieder den vorherigen Wert und schreibt eine Warnung ins Protokoll.
 
 ## Technik
 
