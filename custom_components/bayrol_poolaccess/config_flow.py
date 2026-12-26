@@ -142,6 +142,10 @@ class BayrolOptionsFlow(OptionsFlow):
         if user_input is not None:
             if user_input.pop(CONF_REDISCOVER, False):
                 entry_id = self.config_entry.entry_id
+                # Sonst schreibt der laufende Eintrag den alten Stand zurueck
+                data = getattr(self.config_entry, "runtime_data", None)
+                if data is not None and data.forget:
+                    data.forget()
                 await discovery_store(self.hass, entry_id).async_remove()
                 if user_input == dict(options):  # sonst laedt der Zuhoerer neu
                     self.hass.config_entries.async_schedule_reload(entry_id)

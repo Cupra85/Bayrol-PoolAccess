@@ -133,6 +133,14 @@ class BayrolFiltrationSelect(BayrolEntity, SelectEntity):
         return self.hub.connected and self._active is not None
 
     @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        """Das Thema, das zu dieser Anlage passt."""
+        attrs = super().extra_state_attributes
+        if self._active:
+            attrs["topic"] = self.hub.topic_value(self._active)
+        return attrs
+
+    @property
     def _labels(self) -> dict[str, str]:
         return FILTRATION_MODES.get(self._active, {})
 

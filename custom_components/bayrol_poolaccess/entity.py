@@ -14,7 +14,7 @@ from homeassistant.helpers.entity import Entity
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .const import DOMAIN, MODELS, SIGNAL_UPDATE, TOPIC_MESSAGE_LIST
-from .standard import MESSAGE_KEYS, MESSAGE_KINDS
+from .standard import MESSAGE_KEYS, MESSAGE_KINDS, category
 
 if TYPE_CHECKING:
     from . import BayrolConfigEntry, BayrolData
@@ -99,12 +99,8 @@ class BayrolEntity(Entity):
         # Weitere Datenpunkte aktiviert der Nutzer bei Bedarf selbst
         self._attr_entity_registry_enabled_default = bool(point.get("standard"))
         self._attr_translation_key = point["tkey"]
-        if point["role"] == "parameter" and point["kind"] != "meldung":
-            self._attr_entity_category = (
-                EntityCategory.DIAGNOSTIC
-                if self._platform == "sensor"
-                else EntityCategory.CONFIG
-            )
+        if group := category(data.device_key, point):
+            self._attr_entity_category = EntityCategory(group)
         self.entity_id = (
             f"{self._platform}.bayrol_{serial_slug(hub.serial)}_{point['key']}"
         )

@@ -50,6 +50,8 @@ class PendingWrite:
     value: int | str
     # Letzter gemeldeter Stand, gilt wieder, wenn die Bestaetigung ausbleibt
     actual: dict[str, Any] | None
+    # Ein frueherer Befehl war noch offen, der Portalstand kann also alt sein
+    superseded: bool = False
     checks: int = 0
     confirmed: bool = False
     cancel: Callable[[], None] | None = None
@@ -231,6 +233,14 @@ class BayrolHub:
                     pending.actual = payload
                     pending.confirmed = False
                 return
+            if (
+                stored
+                and pending.superseded
+                and not pending.confirmed
+                and pending.checks < 2
+            ):
+                # Passt nur zufaellig: Stand von vor den schnellen Befehlen
+                return
             self._finish_write(topic_id)
         is_new = topic_id not in self._data
         self._data[topic_id] = payload
@@ -247,13 +257,19 @@ class BayrolHub:
             return
         if isinstance(current["v"], (int, float)):
             # Das Protokoll nennt auch Zahlen als Text
+            # und je nach Firmware skaliert. Nur Rohwerte uebernehmen.
             try:
                 new = float(new)
             except (TypeError, ValueError):
                 return
+            if not new.is_integer() and isinstance(current["v"], int):
+                return
             new = int(new) if new.is_integer() else new
         else:
             new = str(new)
+            # Aeltere Firmware nennt nur die Nummer: 54 statt 19.54
+            if str(current["v"]).startswith("19.") and new.isdigit():
+                new = f"19.{new}"
         if (pending := self._pending.get(topic_id)) is not None:
             pending.actual = {**current, "v": new}
             pending.confirmed = _same(new, pending.value)
@@ -369,7 +385,9 @@ class BayrolHub:
         # Bei schneller Folge zaehlt der letzte gemeldete Stand
         actual = earlier.actual if earlier else current
         self._finish_write(topic_id)
-        self._pending[topic_id] = pending = PendingWrite(value, actual)
+        self._pending[topic_id] = pending = PendingWrite(
+            value, actual, superseded=earlier is not None
+        )
         self._schedule_check(topic_id, pending)
         if current is not None:
             self._data[topic_id] = {**current, "v": value}
@@ -385,7 +403,12 @@ class BayrolHub:
             await asyncio.sleep(1 / rate)
         return True
 
-    async def async_scan(self, topic_ids: list[str], rate: float) -> bool:
+    async def async_scan(
+        self,
+        topic_ids: list[str],
+        rate: float,
+        on_block: Callable[[list[str]], None] | None = None,
+    ) -> bool:
         """Sucht in kleinen Bloecken nach weiteren Datenpunkten.
 
         Nach jedem Block wartet die Suche, bis das Portal nachgekommen ist, und
@@ -410,6 +433,8 @@ class BayrolHub:
                 extra = [self.topic_value(t) for t in block if t not in self._topics]
                 if extra and self._client is not None and self.connected:
                     self._client.unsubscribe(extra)
+            if on_block:
+                on_block(block)
         return True
 
     async def _settle(self) -> bool:

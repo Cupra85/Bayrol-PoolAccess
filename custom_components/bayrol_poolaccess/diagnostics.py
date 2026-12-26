@@ -14,7 +14,11 @@ async def async_get_config_entry_diagnostics(
 ) -> dict[str, Any]:
     """Technischer Zustand, keine Messwerte."""
     data = entry.runtime_data
-    known = {point["id"] for point in data.tables["points"]}
+    known = {
+        topic
+        for point in (*data.tables["points"], *data.tables["standard"])
+        for topic in (point.get("source", point["id"]), *point.get("also", ()))
+    }
     return {
         "modell": data.model,
         "optionen": dict(entry.options),

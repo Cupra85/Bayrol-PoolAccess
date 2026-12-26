@@ -189,6 +189,58 @@ STANDARD: Final[dict[str, dict[str, dict[str, Any]]]] = {
     },
 }
 
+# --- Zuordnung auf der Geraeteseite ------------------------------------------
+# Standardwerte ohne Eintrag stehen unter Steuerelemente oder Sensoren.
+STANDARD_CATEGORY: Final = {
+    "device_online": "diagnostic",
+    "ph_alert_min": "config",
+    "ph_alert_max": "config",
+    "redox_alert_min": "config",
+    "redox_alert_max": "config",
+    "salt_preferred_level": "config",
+    "lower_alarm_threshold_chlorine": "config",
+    "upper_alarm_threshold_chlorine": "config",
+}
+
+
+def _ids(group: int, numbers: str) -> set[str]:
+    """'1 5-7' -> {'4.1', '4.5', '4.6', '4.7'}"""
+    found = set()
+    for part in numbers.split():
+        first, _, last = part.partition("-")
+        found |= {f"{group}.{n}" for n in range(int(first), int(last or first) + 1)}
+    return found
+
+
+# Weitere Messwerte und Zustaende des Beckens. Alle uebrigen sind technische
+# Hilfswerte und stehen unter Diagnose.
+MAIN_SENSORS: Final = {
+    "automatic": {"9", "10"}
+    | _ids(4, "90 102 104-106 137 138 145-147 196 220 320-322 340 343")
+    | _ids(5, "22 25 27 28 32 33 36-38 143 196-202 204 275"),
+    "pm5": _ids(4, "4015 4022 4024 4027 4069 4071 4075 4106 4108 4109 4124 4129 4132")
+    | _ids(5, "6014-6016 6028-6031 6039 6040 6058-6063 6065 6067-6072 6085 6086")
+    | _ids(5, "6088 6089"),
+}
+# Weitere Sollwerte und Betriebsarten fuer den Alltag statt Konfiguration
+MAIN_CONTROLS: Final = {
+    "automatic": set(),
+    "pm5": _ids(4, "3033 3049 3050 3118 3120 3376")
+    | _ids(5, "5019-5021 5213 5224 5433-5436 5464 5485 5519 5553 5587 5621 5655"),
+}
+
+
+def category(device_key: str, point: dict[str, Any]) -> str | None:
+    """'config', 'diagnostic' oder None fuer Steuerelemente und Sensoren."""
+    if point.get("standard"):
+        return STANDARD_CATEGORY.get(point["key"])
+    if point["platform"] == "binary_sensor":
+        return None
+    if point["platform"] == "sensor":
+        return None if point["id"] in MAIN_SENSORS[device_key] else "diagnostic"
+    return None if point["id"] in MAIN_CONTROLS[device_key] else "config"
+
+
 # --- Meldungen des Automatic: Kennung fuer Automationen ------------------------
 MESSAGE_KEYS: Final = {
     f"8.{number}": key

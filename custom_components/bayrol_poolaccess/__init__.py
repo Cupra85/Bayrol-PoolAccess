@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import asyncio
+from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
 import logging
 from typing import Any
@@ -60,6 +61,9 @@ class BayrolData:
     write_enabled: bool
     extra: bool
     discovered: set[str] = field(default_factory=set)
+    # Erkennung sichern oder verwerfen, gesetzt bei der Einrichtung
+    save: Callable[[], Awaitable[None]] | None = None
+    forget: Callable[[], None] | None = None
 
 
 type BayrolConfigEntry = ConfigEntry[BayrolData]
@@ -104,10 +108,32 @@ async def async_setup_entry(hass: HomeAssistant, entry: BayrolConfigEntry) -> bo
         for topic in (point.get("source", point["id"]), *point.get("also", ()))
     }
     scan = {"complete": bool(saved.get("complete")), "last": 0.0}
+    # Schon abgefragt, damit ein Neustart die Erstabfrage nur fortsetzt
+    asked: set[str] = set(saved.get("asked", ()))
 
     @callback
     def _snapshot() -> dict[str, Any]:
-        return {"ids": sorted(data.discovered), "complete": scan["complete"]}
+        return {
+            "ids": sorted(data.discovered),
+            "complete": scan["complete"],
+            "asked": [] if scan["complete"] else sorted(asked),
+        }
+
+    async def _save() -> None:
+        await store.async_save(_snapshot())
+
+    @callback
+    def _forget() -> None:
+        data.discovered.clear()
+        asked.clear()
+        scan["complete"] = False
+
+    @callback
+    def _block_done(block: list[str]) -> None:
+        asked.update(block)
+        store.async_delay_save(_snapshot, 5)
+
+    data.save, data.forget = _save, _forget
 
     @callback
     def _new_id(topic_id: str) -> None:
@@ -119,11 +145,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: BayrolConfigEntry) -> bo
             )
 
     async def _refresh() -> None:
-        """Angezeigte Werte abfragen, danach auf Wunsch weitere suchen."""
-        if not await hub.async_prime(sorted(needed | hub.watched), STANDARD_RATE):
-            return
-        if not data.extra or scan["complete"]:
-            return
+        """Angezeigte Werte abfragen."""
+        await hub.async_prime(sorted(needed | hub.watched), STANDARD_RATE)
+
+    async def _scan() -> None:
+        """Nach der Einrichtung weitere Datenpunkte suchen."""
         delay = SCAN_START_DELAY
         if scan["last"]:
             # Nach einem Abbruch spaeter fortsetzen statt sofort
@@ -138,26 +164,36 @@ async def async_setup_entry(hass: HomeAssistant, entry: BayrolConfigEntry) -> bo
             point["id"]
             for point in tables["points"]
             if point["id"] not in data.discovered
+            and point["id"] not in asked
             and point["id"] not in ALWAYS
             and (point["published"] if device_key == "pm5" else point["kind"] != "meldung")
         ]
         _LOGGER.info("Erstabfrage: %d Datenpunkte im Hintergrund", len(rest))
-        if await hub.async_scan(rest, EXTRA_RATE):
+        if await hub.async_scan(rest, EXTRA_RATE, _block_done):
             await asyncio.sleep(10)
             scan["complete"] = True
-            await store.async_save(_snapshot())
+            await _save()
             _LOGGER.info("%d Datenpunkte haben geantwortet", len(data.discovered))
 
     refresh_task: asyncio.Task | None = None
+    scan_task: asyncio.Task | None = None
 
     @callback
     def _start_refresh() -> None:
-        nonlocal refresh_task
-        if refresh_task is not None and not refresh_task.done():
-            return
+        # Nach jeder Verbindung alle angezeigten Werte neu holen, auch wenn die
+        # Erstabfrage noch laeuft
+        nonlocal refresh_task, scan_task
+        if refresh_task is not None:
+            refresh_task.cancel()
         refresh_task = entry.async_create_background_task(
             hass, _refresh(), f"{DOMAIN}_refresh"
         )
+        if not data.extra or scan["complete"]:
+            return
+        if scan_task is None or scan_task.done():
+            scan_task = entry.async_create_background_task(
+                hass, _scan(), f"{DOMAIN}_scan"
+            )
 
     hub.on_new_id = _new_id
     hub.watch(needed)
@@ -182,7 +218,10 @@ async def async_unload_entry(hass: HomeAssistant, entry: BayrolConfigEntry) -> b
     """Entlaedt einen Eintrag."""
     if not await hass.config_entries.async_unload_platforms(entry, PLATFORMS):
         return False
-    await entry.runtime_data.hub.async_disconnect()
+    data = entry.runtime_data
+    await data.hub.async_disconnect()
+    if data.extra and data.save:
+        await data.save()
     return True
 
 
