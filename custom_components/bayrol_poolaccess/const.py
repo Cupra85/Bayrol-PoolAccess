@@ -27,7 +27,7 @@ CONF_HELP_ATTRIBUTE: Final = "help_attribute"
 CONF_EXTRA: Final = "extra_datapoints"
 CONF_REDISCOVER: Final = "rediscover"
 
-DEFAULT_ENABLE_WRITE: Final = False
+DEFAULT_ENABLE_WRITE: Final = True
 DEFAULT_HELP_ATTRIBUTE: Final = True
 DEFAULT_EXTRA: Final = True
 
