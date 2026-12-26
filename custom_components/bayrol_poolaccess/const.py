@@ -29,7 +29,7 @@ CONF_REDISCOVER: Final = "rediscover"
 
 DEFAULT_ENABLE_WRITE: Final = False
 DEFAULT_HELP_ATTRIBUTE: Final = True
-DEFAULT_EXTRA: Final = False
+DEFAULT_EXTRA: Final = True
 
 # --- Geraetemodelle ----------------------------------------------------------
 MODEL_AUTOMATIC_SALT: Final = "automatic_salt"

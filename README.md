@@ -3,7 +3,7 @@
 Home-Assistant-Integration für BAYROL-Poolsteuerungen, die mit dem Portal
 PoolAccess verbunden sind.
 
-> **Teststand 0.3.1.** Geladen und durchgespielt in Home Assistant 2026.2 gegen ein
+> **Teststand 0.3.2.** Geladen und durchgespielt in Home Assistant 2026.2 gegen ein
 > **simuliertes** Gerät. Das Schreibformat ist an einer echten Automatic SALT mit einem
 > Zahlenwert und einem Schaltwert geprüft, am PoolManager 5 noch nicht.
 
@@ -14,8 +14,9 @@ PoolAccess verbunden sind.
 | Automatic SALT / Cl-pH, mit Smart-&-Easy-Box | v2.50 (260203-0001) | 673 |
 | PoolManager 5 | v9.2.0 (260404) | 2736 |
 
-Die Zahl nennt alle bekannten Datenpunkte. Angelegt werden zunächst nur die
-Standard-Entitäten, der Rest auf Wunsch. Der Pool Relax 3 wird nicht unterstützt.
+Die Zahl nennt alle bekannten Datenpunkte. Angelegt werden die Standard-Entitäten und
+alles, was das Gerät darüber hinaus beantwortet. Diese weiteren Entitäten sind zunächst
+deaktiviert und lassen sich einzeln einschalten. Der Pool Relax 3 wird nicht unterstützt.
 
 ## Installation
 
@@ -43,7 +44,7 @@ Sekunden mit Werten.
 | Option | Voreinstellung | Wirkung |
 |---|---|---|
 | Schreibzugriff erlauben | aus | Werte lassen sich ändern |
-| Weitere Datenpunkte anlegen | aus | fragt einmalig mehrere hundert Datenpunkte ab (vier bis fünf Minuten) und legt an, was das Gerät beantwortet |
+| Weitere Datenpunkte anlegen | an | fragt einmalig mehrere hundert Datenpunkte ab (beim Automatic etwa fünf Minuten, mehrere Geräte nacheinander) und legt deaktiviert an, was das Gerät beantwortet |
 | Herstellererklärung als Attribut | an | Text aus der Firmware im Attribut `beschreibung` |
 | Datenpunkte neu ermitteln | – | wiederholt die Erstabfrage |
 

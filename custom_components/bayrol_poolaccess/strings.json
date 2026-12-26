@@ -40,8 +40,8 @@
           "rediscover": "Re-detect datapoints"
         },
         "data_description": {
-          "enable_write": "The format for setting values has not been verified against a device. Enable only if you accept the risk.",
-          "extra_datapoints": "Queries several hundred additional datapoints once and adds those the device answers. Takes a few minutes.",
+          "enable_write": "Allows values to be changed, including service settings. This affects the dosing of a real pool system.",
+          "extra_datapoints": "Queries several hundred additional datapoints once and adds those the device answers as disabled entities. Takes a few minutes.",
           "help_attribute": "Attaches the explanation from the device firmware to writable values.",
           "rediscover": "Queries all datapoints again on the next start."
         }

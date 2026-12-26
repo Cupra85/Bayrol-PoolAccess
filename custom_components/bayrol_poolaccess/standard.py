@@ -1,7 +1,7 @@
 """Standard-Entitaeten je Modell: feste IDs und feste Zustandstexte.
 
 Diese Entitaeten gibt es immer. Alle uebrigen Datenpunkte der Firmwaretabelle
-kommen nur mit der Option "Weitere Datenpunkte" hinzu.
+kommen mit der Option "Weitere Datenpunkte" hinzu (Voreinstellung: an).
 
 Felder, die hier fehlen (Einheit, Faktor, Grenzen), stehen in der Tabelle.
 "source" nennt das Thema, wenn mehrere Entitaeten dasselbe nutzen.

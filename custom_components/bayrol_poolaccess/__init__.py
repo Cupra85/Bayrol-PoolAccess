@@ -12,6 +12,7 @@ from homeassistant.exceptions import ConfigEntryAuthFailed, ConfigEntryNotReady
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.helpers.storage import Store
+from homeassistant.util.hass_dict import HassKey
 
 from .const import (
     CONF_EXTRA,
@@ -38,6 +39,10 @@ from .entity import unique_id
 from .hub import BayrolHub
 
 _LOGGER = logging.getLogger(__name__)
+
+# Mehrere Geraete fragen weitere Datenpunkte nacheinander ab, um das Portal
+# nicht zu belasten.
+EXTRA_LOCK: HassKey[asyncio.Lock] = HassKey(f"{DOMAIN}_extra_lock")
 
 # Kommen ohne Erkennung dazu: aktuelle Meldung und Meldungsliste
 ALWAYS = {"9", "10"}
@@ -116,7 +121,23 @@ async def async_setup_entry(hass: HomeAssistant, entry: BayrolConfigEntry) -> bo
         """Standardwerte abfragen, auf Wunsch auch weitere Datenpunkte."""
         if not await hub.async_prime(sorted(needed), STANDARD_RATE) or not data.extra:
             return
-        found = sorted((data.discovered | ALWAYS) & known)
+        async with hass.data.setdefault(EXTRA_LOCK, asyncio.Lock()):
+            await _refresh_extra()
+
+    async def _refresh_extra() -> None:
+        # Bekannte Werte nur abfragen, wenn ihre Entitaet aktiviert ist
+        enabled = {
+            item.unique_id
+            for item in er.async_entries_for_config_entry(
+                er.async_get(hass), entry.entry_id
+            )
+            if item.disabled_by is None
+        }
+        found = sorted(
+            topic
+            for topic in (data.discovered | ALWAYS) & known
+            if f"{hub.serial}_{topic}" in enabled
+        )
         if not await hub.async_prime(found, EXTRA_RATE) or scan["complete"]:
             return
         rest = [
@@ -138,13 +159,20 @@ async def async_setup_entry(hass: HomeAssistant, entry: BayrolConfigEntry) -> bo
     @callback
     def _start_refresh() -> None:
         nonlocal refresh_task
-        now = hass.loop.time()
-        running = refresh_task is not None and not refresh_task.done()
-        if running or (scan["last"] and now - scan["last"] < REFRESH_MIN_INTERVAL):
+        if refresh_task is not None and not refresh_task.done():
             return
-        scan["last"] = now
+        delay = 0.0
+        if scan["last"]:
+            # Nach einem Abbruch spaeter fortsetzen statt sofort
+            delay = scan["last"] + REFRESH_MIN_INTERVAL - hass.loop.time()
+
+        async def _run() -> None:
+            await asyncio.sleep(max(0.0, delay))
+            scan["last"] = hass.loop.time()
+            await _refresh()
+
         refresh_task = entry.async_create_background_task(
-            hass, _refresh(), f"{DOMAIN}_refresh"
+            hass, _run(), f"{DOMAIN}_refresh"
         )
 
     hub.on_new_id = _new_id

@@ -96,6 +96,8 @@ class BayrolEntity(Entity):
             else point.get("source", self.topic_id)
         )
         self._attr_unique_id = unique_id(hub.serial, point)
+        # Weitere Datenpunkte aktiviert der Nutzer bei Bedarf selbst
+        self._attr_entity_registry_enabled_default = bool(point.get("standard"))
         self._attr_translation_key = point["tkey"]
         if point["role"] == "parameter" and point["kind"] != "meldung":
             self._attr_entity_category = (
