@@ -30,6 +30,7 @@ from .const import (
     EXTRA_RATE,
     PLATFORMS,
     REFRESH_MIN_INTERVAL,
+    SCAN_START_DELAY,
     SIGNAL_UPDATE,
     STANDARD_RATE,
     STORAGE_VERSION,
@@ -118,28 +119,21 @@ async def async_setup_entry(hass: HomeAssistant, entry: BayrolConfigEntry) -> bo
             )
 
     async def _refresh() -> None:
-        """Standardwerte abfragen, auf Wunsch auch weitere Datenpunkte."""
-        if not await hub.async_prime(sorted(needed), STANDARD_RATE) or not data.extra:
+        """Angezeigte Werte abfragen, danach auf Wunsch weitere suchen."""
+        if not await hub.async_prime(sorted(needed | hub.watched), STANDARD_RATE):
             return
+        if not data.extra or scan["complete"]:
+            return
+        delay = SCAN_START_DELAY
+        if scan["last"]:
+            # Nach einem Abbruch spaeter fortsetzen statt sofort
+            delay = max(delay, scan["last"] + REFRESH_MIN_INTERVAL - hass.loop.time())
+        await asyncio.sleep(delay)
         async with hass.data.setdefault(EXTRA_LOCK, asyncio.Lock()):
             await _refresh_extra()
 
     async def _refresh_extra() -> None:
-        # Bekannte Werte nur abfragen, wenn ihre Entitaet aktiviert ist
-        enabled = {
-            item.unique_id
-            for item in er.async_entries_for_config_entry(
-                er.async_get(hass), entry.entry_id
-            )
-            if item.disabled_by is None
-        }
-        found = sorted(
-            topic
-            for topic in (data.discovered | ALWAYS) & known
-            if f"{hub.serial}_{topic}" in enabled
-        )
-        if not await hub.async_prime(found, EXTRA_RATE) or scan["complete"]:
-            return
+        scan["last"] = hass.loop.time()
         rest = [
             point["id"]
             for point in tables["points"]
@@ -148,7 +142,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: BayrolConfigEntry) -> bo
             and (point["published"] if device_key == "pm5" else point["kind"] != "meldung")
         ]
         _LOGGER.info("Erstabfrage: %d Datenpunkte im Hintergrund", len(rest))
-        if await hub.async_prime(rest, EXTRA_RATE):
+        if await hub.async_scan(rest, EXTRA_RATE):
             await asyncio.sleep(10)
             scan["complete"] = True
             await store.async_save(_snapshot())
@@ -161,21 +155,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: BayrolConfigEntry) -> bo
         nonlocal refresh_task
         if refresh_task is not None and not refresh_task.done():
             return
-        delay = 0.0
-        if scan["last"]:
-            # Nach einem Abbruch spaeter fortsetzen statt sofort
-            delay = scan["last"] + REFRESH_MIN_INTERVAL - hass.loop.time()
-
-        async def _run() -> None:
-            await asyncio.sleep(max(0.0, delay))
-            scan["last"] = hass.loop.time()
-            await _refresh()
-
         refresh_task = entry.async_create_background_task(
-            hass, _run(), f"{DOMAIN}_refresh"
+            hass, _refresh(), f"{DOMAIN}_refresh"
         )
 
     hub.on_new_id = _new_id
+    hub.watch(needed)
     if not await hub.async_connect(CONNECT_TIMEOUT):
         await hub.async_disconnect()
         if hub.auth_failed:

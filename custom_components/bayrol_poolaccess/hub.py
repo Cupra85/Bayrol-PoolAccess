@@ -25,6 +25,9 @@ from .const import (
     MQTT_PORT,
     RECONNECT_MAX,
     RECONNECT_MIN,
+    SCAN_BLOCK,
+    SCAN_PAUSE,
+    SCAN_PROBE_TIMEOUT,
     TOPIC_CHANGE,
     TOPIC_GET,
     TOPIC_PREFIX,
@@ -78,6 +81,13 @@ class BayrolHub:
         self._data: dict[str, dict[str, Any]] = {}
         self._listeners: dict[str, list[Callable[[], None]]] = {}
         self._pending: dict[str, PendingWrite] = {}
+        # Nur diese Themen werden abonniert. Ein Abo auf alle Werte wuerde die
+        # Verbindung mit Daten fuellen, die niemand anzeigt.
+        self._topics: set[str] = {TOPIC_CHANGE}
+        self._late: set[str] = set()
+        self._ready: tuple[int | None, Any] | None = None
+        self._last_write: float | None = None
+        self._probe: tuple[str, asyncio.Event] | None = None
         self._client: mqtt.Client | None = None
         self._auth_failures = 0
 
@@ -104,6 +114,7 @@ class BayrolHub:
         client.username_pw_set(self._token, MQTT_PASSWORD)
         client.reconnect_delay_set(min_delay=RECONNECT_MIN, max_delay=RECONNECT_MAX)
         client.on_connect = self._on_connect
+        client.on_subscribe = self._on_subscribe
         client.on_disconnect = self._on_disconnect
         client.on_message = self._on_message
         client.connect_async(MQTT_HOST, MQTT_PORT, MQTT_KEEPALIVE)
@@ -137,9 +148,18 @@ class BayrolHub:
 
     # ------------------------------------ Rueckrufe im Netzwerkthread von paho
     def _on_connect(self, client, userdata, flags, reason_code, properties) -> None:
-        if not reason_code.is_failure:
-            client.subscribe(f"{self._base}/{TOPIC_VALUE}/#", qos=0)
-        self.hass.loop.call_soon_threadsafe(self._handle_connect, reason_code)
+        if reason_code.is_failure:
+            self.hass.loop.call_soon_threadsafe(self._handle_connect, reason_code)
+            return
+        # Bereit ist die Verbindung erst, wenn die Abos bestaetigt sind. Sonst
+        # gehen die ersten Antworten verloren.
+        topics = [(self.topic_value(topic_id), 0) for topic_id in tuple(self._topics)]
+        self._ready = (client.subscribe(topics)[1], reason_code)
+
+    def _on_subscribe(self, client, userdata, mid, reason_codes, properties) -> None:
+        if self._ready is not None and self._ready[0] == mid:
+            reason_code, self._ready = self._ready[1], None
+            self.hass.loop.call_soon_threadsafe(self._handle_connect, reason_code)
 
     def _on_disconnect(self, client, userdata, flags, reason_code, properties) -> None:
         self.hass.loop.call_soon_threadsafe(self._handle_disconnect, reason_code)
@@ -166,6 +186,9 @@ class BayrolHub:
             self._auth_failures = 0
             self.connected = True
             self.last_error = None
+            if self._client is not None and self._late:
+                self._client.subscribe([(self.topic_value(t), 0) for t in self._late])
+            self._late.clear()
             if self.on_connected:
                 self.on_connected()
         else:
@@ -197,6 +220,8 @@ class BayrolHub:
         # "createdAt" kennzeichnet Antworten aus dem Speicher des Portals. Nach
         # dem Schreiben enthalten sie noch eine Weile den alten Wert.
         stored = "createdAt" in payload
+        if self._probe is not None and self._probe[0] == topic_id:
+            self._probe[1].set()
         if topic_id == TOPIC_CHANGE and not stored:
             self._handle_change(payload)
         if (pending := self._pending.get(topic_id)) is not None:
@@ -282,6 +307,8 @@ class BayrolHub:
         self, topic_id: str, listener: Callable[[], None]
     ) -> Callable[[], None]:
         """Meldet einen Zuhoerer an, Rueckgabe meldet ihn wieder ab."""
+        if topic_id != CONNECTION:
+            self.watch((topic_id,))
         self._listeners.setdefault(topic_id, []).append(listener)
 
         @callback
@@ -289,6 +316,23 @@ class BayrolHub:
             self._listeners[topic_id].remove(listener)
 
         return _remove
+
+    @callback
+    def watch(self, topic_ids: Iterable[str]) -> None:
+        """Abonniert weitere Themen dauerhaft."""
+        for topic_id in topic_ids:
+            if topic_id in self._topics:
+                continue
+            self._topics.add(topic_id)
+            if self._client is not None and self.connected:
+                self._client.subscribe(self.topic_value(topic_id), qos=0)
+            elif self._client is not None:
+                self._late.add(topic_id)
+
+    @property
+    def watched(self) -> set[str]:
+        """Alle dauerhaft abonnierten Themen."""
+        return set(self._topics)
 
     def payload(self, topic_id: str) -> dict[str, Any] | None:
         """Letzte Nachricht eines Datenpunkts."""
@@ -313,11 +357,13 @@ class BayrolHub:
 
         Die Firmware ignoriert Nutzlasten mit Leerzeichen. Codes wie 19.100
         muessen als Zeichenkette gesendet werden, sonst wird daraus 19.1.
-        Das Geraet bestaetigt erst nach bis zu 45 Sekunden. Bleibt das aus,
-        kommt der vorherige Wert zurueck.
+        Bleibt die Bestaetigung aus, kommt der vorherige Wert zurueck.
         """
         payload = json.dumps({"t": topic_id, "v": value}, separators=(",", ":"))
+        self.watch((topic_id,))
         await self._publish(TOPIC_SET, topic_id, payload)
+        await self._publish(TOPIC_GET, topic_id, None)
+        self._last_write = self.hass.loop.time()
         earlier = self._pending.get(topic_id)
         current = self._data.get(topic_id)
         # Bei schneller Folge zaehlt der letzte gemeldete Stand
@@ -337,4 +383,53 @@ class BayrolHub:
             except HomeAssistantError:
                 return False
             await asyncio.sleep(1 / rate)
+        return True
+
+    async def async_scan(self, topic_ids: list[str], rate: float) -> bool:
+        """Sucht in kleinen Bloecken nach weiteren Datenpunkten.
+
+        Nach jedem Block wartet die Suche, bis das Portal nachgekommen ist, und
+        nach einem Schreibbefehl macht sie Pause. So staut sich nichts vor den
+        Befehlen des Nutzers.
+        """
+        for start in range(0, len(topic_ids), SCAN_BLOCK):
+            while (
+                self._last_write is not None
+                and (rest := self._last_write + SCAN_PAUSE - self.hass.loop.time()) > 0
+            ):
+                await asyncio.sleep(rest)
+            block = topic_ids[start : start + SCAN_BLOCK]
+            if self._client is None or not self.connected:
+                return False
+            self._client.subscribe([(self.topic_value(t), 0) for t in block])
+            await asyncio.sleep(1)
+            try:
+                if not await self.async_prime(block, rate) or not await self._settle():
+                    return False
+            finally:
+                extra = [self.topic_value(t) for t in block if t not in self._topics]
+                if extra and self._client is not None and self.connected:
+                    self._client.unsubscribe(extra)
+        return True
+
+    async def _settle(self) -> bool:
+        """Fragt einen bekannten Wert ab und wartet auf dessen Antwort."""
+        topic_id = next(
+            (t for t in sorted(self._topics) if "createdAt" in self._data.get(t, {})),
+            None,
+        )
+        if topic_id is None:
+            await asyncio.sleep(2)
+            return self.connected
+        self._probe = (topic_id, asyncio.Event())
+        try:
+            await self._publish(TOPIC_GET, topic_id, None)
+            async with asyncio.timeout(SCAN_PROBE_TIMEOUT):
+                await self._probe[1].wait()
+        except HomeAssistantError:
+            return False
+        except TimeoutError:
+            pass
+        finally:
+            self._probe = None
         return True
