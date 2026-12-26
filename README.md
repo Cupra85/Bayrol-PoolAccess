@@ -3,7 +3,7 @@
 Home-Assistant-Integration für BAYROL-Poolsteuerungen, die mit dem Portal
 PoolAccess verbunden sind.
 
-> **Teststand 0.3.2.** Geladen und durchgespielt in Home Assistant 2026.2 gegen ein
+> **Teststand 0.3.3.** Geladen und durchgespielt in Home Assistant 2026.2 gegen ein
 > **simuliertes** Gerät. Das Schreibformat ist an einer echten Automatic SALT mit einem
 > Zahlenwert und einem Schaltwert geprüft, am PoolManager 5 noch nicht.
 
@@ -43,7 +43,7 @@ Sekunden mit Werten.
 
 | Option | Voreinstellung | Wirkung |
 |---|---|---|
-| Schreibzugriff erlauben | aus | Werte lassen sich ändern |
+| Schreibzugriff erlauben | an | Werte lassen sich ändern |
 | Weitere Datenpunkte anlegen | an | fragt einmalig mehrere hundert Datenpunkte ab (beim Automatic etwa fünf Minuten, mehrere Geräte nacheinander) und legt deaktiviert an, was das Gerät beantwortet |
 | Herstellererklärung als Attribut | an | Text aus der Firmware im Attribut `beschreibung` |
 | Datenpunkte neu ermitteln | – | wiederholt die Erstabfrage |
@@ -95,8 +95,8 @@ Deutsch, Englisch, Französisch, Spanisch, Italienisch und Polnisch, sonst Engli
 
 ## Schreibzugriff
 
-In der Voreinstellung abgeschaltet. Wer ihn einschaltet, verändert die Dosierung
-einer echten Anlage.
+In der Voreinstellung eingeschaltet. Änderungen wirken sofort auf die Dosierung einer
+echten Anlage. Wer nur anzeigen möchte, schaltet ihn in den Optionen ab.
 
 Ein geänderter Wert erscheint sofort. Das Gerät bestätigt ihn nach bis zu etwa
 45 Sekunden. Bleibt die Bestätigung 90 Sekunden aus, zeigt die Integration wieder den
