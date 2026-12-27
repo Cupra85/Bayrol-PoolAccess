@@ -216,24 +216,52 @@ def _ids(group: int, numbers: str) -> set[str]:
 # Hilfswerte und stehen unter Diagnose.
 MAIN_SENSORS: Final = {
     "automatic": {"9", "10"}
-    | _ids(4, "90 102 104-106 137 138 145-147 196 220 320-322 340 343")
-    | _ids(5, "22 25 27 28 32 33 36-38 143 196-202 204 275"),
+    | _ids(4, "90 102 104-106 137 138 145-147 196 320-322 335 339 340 343")
+    | _ids(5, "22 25 27-29 32 33 36-38 45 46 48 79 81 118 128 143 165-171")
+    | _ids(5, "196-202 204 275"),
     "pm5": _ids(4, "4015 4022 4024 4027 4069 4071 4075 4106 4108 4109 4124 4129 4132")
     | _ids(5, "6014-6016 6028-6031 6039 6040 6058-6063 6065 6067-6072 6085 6086")
     | _ids(5, "6088 6089"),
 }
 # Weitere Sollwerte und Betriebsarten fuer den Alltag statt Konfiguration
 MAIN_CONTROLS: Final = {
-    "automatic": set(),
+    # Sollwerte, Leistung und Lichtprogramme; Betriebsarten, BOOST, Pausen
+    "automatic": _ids(4, "75 123 149 305-308")
+    | _ids(5, "3 5 20 41 104-106 108 109 154 155 157 175 185 235-238"),
     "pm5": _ids(4, "3033 3049 3050 3118 3120 3376")
     | _ids(5, "5019-5021 5213 5224 5433-5436 5464 5485 5519 5553 5587 5621 5655"),
 }
+
+
+# Zahlen und Meldungen ueber das Geraet selbst statt ueber das Becken
+TECHNICAL: Final = {
+    # Versionen, Rechenwerte, Filterwert; Verbindung zur Steuerbox, Update
+    "automatic": _ids(4, "44 67 68 173-175 197 319") | _ids(8, "37-39"),
+    "pm5": _ids(8, "2034"),
+}
+
+
+# Weitere Werte, die beim Anlegen schon aktiv sind
+DEFAULT_ON: Final = {
+    # Software, Betriebsstunden der Zelle, Pumpenlaufzeit, Dosiermengen; Status,
+    # Hinweise, Betriebsart und Betrieb der Elektrolyse, WLAN und Steuerbox
+    "automatic": _ids(4, "109 120 321 339 343")
+    | _ids(5, "22 25 27 29 41 45 46 81 153 167 171 242"),
+    "pm5": set(),
+}
+
+
+def default_on(device_key: str, point: dict[str, Any]) -> bool:
+    """Ob die Entitaet beim Anlegen aktiv ist."""
+    return bool(point.get("standard")) or point["id"] in DEFAULT_ON[device_key]
 
 
 def category(device_key: str, point: dict[str, Any]) -> str | None:
     """'config', 'diagnostic' oder None fuer Steuerelemente und Sensoren."""
     if point.get("standard"):
         return STANDARD_CATEGORY.get(point["key"])
+    if point["id"] in TECHNICAL[device_key]:
+        return "diagnostic"
     if point["platform"] == "binary_sensor":
         return None
     if point["platform"] == "sensor":

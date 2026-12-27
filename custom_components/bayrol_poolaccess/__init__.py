@@ -39,6 +39,7 @@ from .const import (
 from .data_loader import load_tables
 from .entity import unique_id
 from .hub import BayrolHub
+from .standard import default_on
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -236,10 +237,20 @@ def _remove_stale_entities(hass: HomeAssistant, entry: BayrolConfigEntry) -> Non
     data = entry.runtime_data
     points = data.tables["standard"] + (data.tables["points"] if data.extra else [])
     valid = {(p["platform"], unique_id(data.hub.serial, p)) for p in points}
+    active = {
+        unique_id(data.hub.serial, p) for p in points if default_on(data.device_key, p)
+    }
     registry = er.async_get(hass)
     for item in er.async_entries_for_config_entry(registry, entry.entry_id):
         if (item.domain, item.unique_id) not in valid:
             registry.async_remove(item.entity_id)
+        elif (
+            item.unique_id in active
+            and item.disabled_by is er.RegistryEntryDisabler.INTEGRATION
+        ):
+            # Seit dieser Version ab Werk aktiv. Vom Nutzer deaktivierte
+            # Entitaeten tragen eine andere Kennung und bleiben aus.
+            registry.async_update_entity(item.entity_id, disabled_by=None)
 
 
 async def _async_reload(hass: HomeAssistant, entry: BayrolConfigEntry) -> None:
