@@ -3,7 +3,7 @@
 Home-Assistant-Integration für BAYROL-Poolsteuerungen, die mit dem Portal
 PoolAccess verbunden sind.
 
-> **Teststand 0.3.9-beta.1.** Geladen und durchgespielt in Home Assistant 2026.2 gegen ein
+> **Teststand 0.3.9-beta.2.** Geladen und durchgespielt in Home Assistant 2026.2 gegen ein
 > **simuliertes** Gerät. Das Schreibformat ist an einer echten Automatic SALT mit einem
 > Zahlenwert und einem Schaltwert geprüft, am PoolManager 5 noch nicht.
 
@@ -15,8 +15,8 @@ PoolAccess verbunden sind.
 | PoolManager 5 | v9.2.0 (260404) | 2736 |
 
 Die Zahl nennt alle bekannten Datenpunkte. Angelegt werden die Standard-Entitäten und
-alles, was das Gerät darüber hinaus beantwortet. Diese weiteren Entitäten sind zunächst
-deaktiviert und lassen sich einzeln einschalten. Der Pool Relax 3 wird nicht unterstützt.
+alles, was das Gerät darüber hinaus beantwortet. Welche davon sofort aktiv sind, steht unter
+[Aktive Entitäten](#aktive-entitäten); alle anderen lassen sich einzeln einschalten. Der Pool Relax 3 wird nicht unterstützt.
 
 ## Installation
 
@@ -44,7 +44,7 @@ Sekunden mit Werten.
 | Option | Voreinstellung | Wirkung |
 |---|---|---|
 | Schreibzugriff erlauben | an | Werte lassen sich ändern |
-| Weitere Datenpunkte anlegen | an | fragt einmalig mehrere hundert Datenpunkte ab (beim Automatic etwa fünf Minuten, mehrere Geräte nacheinander) und legt deaktiviert an, was das Gerät beantwortet |
+| Weitere Datenpunkte anlegen | an | fragt einmalig mehrere hundert Datenpunkte ab (beim Automatic etwa fünf Minuten, mehrere Geräte nacheinander) und legt an, was das Gerät beantwortet |
 | Herstellererklärung als Attribut | an | Text aus der Firmware im Attribut `beschreibung` |
 | Datenpunkte neu ermitteln | – | wiederholt die Erstabfrage |
 
@@ -70,6 +70,28 @@ zum Beispiel `sensor.bayrol_26ase2_00000_redox`.
 | `switch` `salt_electrolysis_on_off` | ja | – |
 | `switch` `cl_dosing_on_off` | – | ja |
 | `select` `filtration_mode`, `out_1_mode` bis `out_4_mode` | ja | ja |
+
+### Aktive Entitäten
+
+Beim Automatic ist beim Anlegen aktiv, was am Gerät **ohne PIN** erreichbar ist:
+Messwerte, Zustände und Meldungen sowie Einstellungen der Zugriffsebene *Gast*, zum
+Beispiel Betriebsarten, BOOST, Pausen, Heizung und Zeitschaltuhren. Alles, wofür das
+Gerät eine PIN verlangt, ist deaktiviert, auch pH- und Redox-Sollwert, Alarmgrenzen und
+bevorzugter Salzgehalt. Maßgeblich sind die Zugriffsebenen der Firmware v2.50. Eigene
+Einstellungen an vorhandenen Entitäten bleiben bei einem Update erhalten.
+
+### Bereiche
+
+| Bereich | Inhalt beim Automatic |
+|---|---|
+| Steuerelemente | Einstellwerte der Anlage |
+| Sensoren | Anzeigewerte und Meldungen |
+| Konfiguration | systeminterne Schreibbefehle |
+| Diagnose | systeminterne Werte, nur lesbar |
+
+**Achtung:** Unter Konfiguration stehen auch Werks- und Testbefehle, etwa Pumpentest,
+Messwert-Simulation, Gerätetyp und WLAN aus. Sie sind ab Werk deaktiviert und an einer
+echten Anlage nicht erprobt. Nur einschalten, wer die Wirkung kennt.
 
 **PoolManager 5**
 
