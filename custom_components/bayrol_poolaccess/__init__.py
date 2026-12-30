@@ -146,8 +146,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: BayrolConfigEntry) -> bo
             )
 
     async def _refresh() -> None:
-        """Angezeigte Werte abfragen."""
-        await hub.async_prime(sorted(needed | hub.watched), STANDARD_RATE)
+        """Angezeigte Werte abfragen, die Standardwerte zuerst."""
+        order = [*sorted(needed), *sorted(hub.watched - needed)]
+        await hub.async_prime(order, STANDARD_RATE)
 
     async def _scan() -> None:
         """Nach der Einrichtung weitere Datenpunkte suchen."""
