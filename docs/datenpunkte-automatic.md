@@ -342,7 +342,7 @@ Beschriftungen stammen aus der Gerätefirmware oder sind verständlicher formuli
 | `4.332` | `se_refresh_off_time_in_ms` | Zyklus-Ausschaltdauer | Cycle off time | Firmware | number | ms | 10 … 10000 | 20 | ja | – | ja | salt |
 | `4.333` | `se_refresh_cycles` | Anzahl der Zyklen | Number of cycles | Firmware | number |  | 1 … 10 | 3 | ja | – | ja | salt |
 | `4.334` | `se_refresh_target_state` | Sollzustand (0=AUS / 1=EIN) | Target state (0=OFF / 1=ON) | Firmware | number |  | 0 … 1 | 0 | ja | – | ja | salt |
-| `4.335` | `ram_cl_dos_time_today_in_s` | Chlordosierszeit heute | Chlorine dosing time today | Firmware | sensor | s | 0 … 999999 | 0 | – | – | ja | cl-ph |
+| `4.335` | `ram_cl_dos_time_today_in_s` | Chlor-Dosierzeit heute | Chlorine dosing time today | Firmware | sensor | s | 0 … 999999 | 0 | – | – | ja | cl-ph |
 | `4.336` | `cl_max_daily_dos_in_l_dec1` | Max. Chlordosierung pro Tag | Max. chlorine dosing per day | Firmware | number | l | 0.0 … 99.9 | 8.0 | ja | – | ja | cl-ph |
 | `4.337` | `cl_max_daily_dos_in_l_per_m3_dec2` | Max. Chlordosierung pro Tag (l/m³) | Max. chlorine dosing per day (l/m³) | Firmware | sensor | l/m³ | 0.0 … 9999.99 | 0.02 | – | – | ja | cl-ph |
 | `4.338` | `cl_max_daily_dos_in_mg_per_l_dec2` | Max. Chlordosierung pro Tag (aktives Chlor) | Max. chlorine dosing per day (active chlorine) | Firmware | sensor | mg/l | 0.0 … 9999.99 | 0.28 | – | – | ja | cl-ph |
@@ -366,19 +366,19 @@ Beschriftungen stammen aus der Gerätefirmware oder sind verständlicher formuli
 | `5.4` | `ph_increase_dosing` | Dosiermenge erhöhen | Increase dosing amount | Firmware | select |  |  |  | ja | – | ja | beide |
 | `5.5` | `se_production_level` | Produktionsleistung anpassen | Adjust production rate | Firmware | select |  |  |  | ja | – | – | unbestimmt |
 | `5.6` | `se_increase_production` | Produktionsleistung erhöhen | Increase production rate | Firmware | select |  |  |  | ja | – | – | unbestimmt |
-| `5.7` | `default_set` | Regionale Standard-Einstellungen für | Regional default settings for | Firmware | sensor |  |  |  | ja | – | ja | beide |
+| `5.7` | `default_set` | Regionale Standard-Einstellungen für | Regional default settings for | Firmware | select |  |  |  | ja | – | ja | beide |
 | `5.8` | `ph_dos_dir` | Produkt für pH-Dosierung | Product for pH dosing | Firmware | select |  |  |  | ja | – | ja | beide |
 | `5.9` | `alarm_sound` | Signalton bei Meldungen | Sound for messages | Firmware | switch |  |  |  | ja | – | ja | beide |
-| `5.10` | `controller_type` | Gerätetyp (temporär für Demo) | Device type (temporary for demo) | Firmware | sensor |  |  |  | ja | – | ja | beide |
+| `5.10` | `controller_type` | Gerätetyp (temporär für Demo) | Device type (temporary for demo) | Firmware | select |  |  |  | ja | – | ja | beide |
 | `5.11` | `use_flow_in_bnc` | Paddelschalter am Eingang FLOW (BNC) | Paddle switch at FLOW input (BNC) | Firmware | switch |  |  |  | ja | – | ja | beide |
 | `5.12` | `level_ph_in` | Niveau-Überwachung pH | Level monitoring pH | Firmware | select |  |  |  | ja | – | ja | beide |
 | `5.13` | `level_mv_in` | Niveau-Überwachung Chlor | Level monitoring chlorine | Firmware | select |  |  |  | ja | – | ja | cl-ph |
-| `5.14` | `welcome_y_n` | Erstinbetriebnahme: Begrüßung anzeigen | Initial setup: show welcome | Firmware | sensor |  |  |  | ja | – | ja | beide |
-| `5.15` | `redox_adjusted` | Redox-Sollwert eingestellt? | Redox setpoint adjusted? | Firmware | sensor |  |  |  | ja | – | ja | beide |
-| `5.16` | `demo_mode` | Messwert-Simulation | Simulate measurement | Firmware | sensor |  |  |  | ja | – | ja | beide |
-| `5.17` | `se_polarity` | Polarität (Vorgabe) | Polarity (preset) | Firmware | sensor |  |  |  | ja | – | ja | salt |
+| `5.14` | `welcome_y_n` | Erstinbetriebnahme: Begrüßung anzeigen | Initial setup: show welcome | Firmware | switch |  |  |  | ja | – | ja | beide |
+| `5.15` | `redox_adjusted` | Redox-Sollwert eingestellt? | Redox setpoint adjusted? | Firmware | switch |  |  |  | ja | – | ja | beide |
+| `5.16` | `demo_mode` | Messwert-Simulation | Simulate measurement | Firmware | switch |  |  |  | ja | – | ja | beide |
+| `5.17` | `se_polarity` | Polarität (Vorgabe) | Polarity (preset) | Firmware | select |  |  |  | ja | – | ja | salt |
 | `5.18` | `add_cl_method` | Methode der Chlorzugabe | Chlorine addition method | abgeleitet | select |  |  |  | ja | – | ja | beide |
-| `5.19` | `sw_loading_type` | Software-Update Variante | Software update variant | Firmware | sensor |  |  |  | ja | – | ja | beide |
+| `5.19` | `sw_loading_type` | Software-Update Variante | Software update variant | Firmware | select |  |  |  | ja | – | ja | beide |
 | `5.20` | `opmode` | Automatik-Betrieb | Automatic operation | Firmware | select |  |  |  | ja | – | ja | beide |
 | `5.21` | `se_manual_continuous` | Zeitbegrenzte Produktion: Dauerbetrieb | Time-limited production: continuous | Firmware | switch |  |  |  | ja | – | ja | salt |
 | `5.22` | `ph_status` | pH-Status | pH status | Firmware | sensor |  |  |  | – | – | ja | beide |
@@ -398,11 +398,11 @@ Beschriftungen stammen aus der Gerätefirmware oder sind verständlicher formuli
 | `5.36` | `pool_cover_contact` | Rollladen-Kontakt (BNC) | Pool cover contact (BNC) | Firmware | sensor |  |  |  | – | – | ja | salt |
 | `5.37` | `gas_sensor` | Gas-Sensor | Gas sensor | Firmware | sensor |  |  |  | – | – | ja | salt |
 | `5.38` | `se_on_off` | Salzelektrolyse aktiv | Electrolysis active | Firmware | sensor |  |  |  | – | – | ja | salt |
-| `5.39` | `mv_dos_dir` | Dosierrichtung mV | Dosing direction mV | Firmware | sensor |  |  |  | ja | – | ja | beide |
+| `5.39` | `mv_dos_dir` | Dosierrichtung mV | Dosing direction mV | Firmware | select |  |  |  | ja | – | ja | beide |
 | `5.40` | `se_on_off_40` | Salzelektrolyse EIN/AUS | Salt electrolysis ON/OFF | Firmware | switch |  |  |  | ja | – | – | unbestimmt |
 | `5.41` | `se_opmode` | Salzelektrolyse Betriebsart | Salt electrolysis operating mode | Firmware | select |  |  |  | ja | – | ja | salt |
 | `5.42` | `ph_on_off` | Automatische pH-Dosierung EIN/AUS | Automatic pH dosing ON/OFF | Firmware | switch |  |  |  | ja | – | – | unbestimmt |
-| `5.43` | `se_cell_type_43` | Zellentyp (Vorgabe) | Cell type (preset) | Firmware | sensor |  |  |  | ja | – | ja | salt |
+| `5.43` | `se_cell_type_43` | Zellentyp (Vorgabe) | Cell type (preset) | Firmware | select |  |  |  | ja | – | ja | salt |
 | `5.44` | `se_polarity_44` | Polarität aktuell | Current polarity | Firmware | sensor |  |  |  | – | – | ja | salt |
 | `5.45` | `ph_status_info` | pH-Hinweis | pH notice | abgeleitet | sensor |  |  |  | – | – | ja | beide |
 | `5.46` | `se_status_info` | Salzelektrolyse-Hinweis | Electrolysis notice | abgeleitet | sensor |  |  |  | – | – | ja | salt |
@@ -416,15 +416,15 @@ Beschriftungen stammen aus der Gerätefirmware oder sind verständlicher formuli
 | `5.54` | `show_calibrations` | Kalibrierungen anzeigen | Display calibrations | Firmware | switch |  |  |  | ja | – | ja | beide |
 | `5.55` | `show_settings` | Benutzereingaben anzeigen (Einstellungen) | Show user inputs (settings) | Firmware | switch |  |  |  | ja | – | ja | beide |
 | `5.56` | `show_others` | Sonstige Events anzeigen | Show other events | Firmware | switch |  |  |  | ja | – | ja | beide |
-| `5.57` | `simulate_message` | Simuliere Safe Mode / Stop Meldungen | Simulate Safe Mode / stop messages | Firmware | sensor |  |  |  | ja | – | ja | beide |
-| `5.58` | `run_ph_pump` | pH-Pumpe für eine Minute einschalten | Switch on pH pump for one minute | Firmware | sensor |  |  |  | ja | – | ja | beide |
+| `5.57` | `simulate_message` | Simuliere Safe Mode / Stop Meldungen | Simulate Safe Mode / stop messages | Firmware | switch |  |  |  | ja | – | ja | beide |
+| `5.58` | `run_ph_pump` | pH-Pumpe für eine Minute einschalten | Switch on pH pump for one minute | Firmware | switch |  |  |  | ja | – | ja | beide |
 | `5.59` | `ph_pause_runtime` | pH-Dosierung pausieren für | Pause pH dosing for | Firmware | select |  |  |  | ja | – | ja | beide |
 | `5.60` | `se_pause_runtime` | Salzelektrolyse pausieren für | Pause salt electrolysis for | Firmware | select |  |  |  | ja | – | ja | salt |
 | `5.61` | `also_pause_ph` | pH-Dosierung ebenfalls pausieren | Also pause pH dosing | Firmware | switch |  |  |  | ja | – | ja | beide |
 | `5.62` | `also_pause_se` | Salzelektrolyse ebenfalls pausieren | Also pause salt electrolysis | Firmware | switch |  |  |  | ja | – | ja | salt |
 | `5.63` | `se_boost_runtime` | Dauer des BOOST Modes | Duration of BOOST mode | Firmware | select |  |  |  | ja | – | ja | salt |
-| `5.64` | `toggle_guest_guest` | Umschalten Gast → Gast | Switch Guest → Guest | abgeleitet | sensor |  |  |  | ja | – | ja | beide |
-| `5.65` | `toggle_guest_service` | Umschalten Gast → Service | Switch Guest → Service | abgeleitet | sensor |  |  |  | ja | – | ja | beide |
+| `5.64` | `toggle_guest_guest` | Umschalten Gast → Gast | Switch Guest → Guest | abgeleitet | switch |  |  |  | ja | – | ja | beide |
+| `5.65` | `toggle_guest_service` | Umschalten Gast → Service | Switch Guest → Service | abgeleitet | switch |  |  |  | ja | – | ja | beide |
 | `5.66` | `guest_guest_66` | Automatische Abmeldung Gast → Gast | Automatic logout guest → guest | abgeleitet | select |  |  |  | ja | – | ja | beide |
 | `5.67` | `guest_user_67` | Automatische Abmeldung Gast → Benutzer | Automatic logout guest → user | abgeleitet | select |  |  |  | ja | – | ja | beide |
 | `5.68` | `user_user_68` | Automatische Abmeldung Benutzer → Benutzer | Automatic logout user → user | abgeleitet | select |  |  |  | ja | – | ja | beide |
@@ -445,13 +445,13 @@ Beschriftungen stammen aus der Gerätefirmware oder sind verständlicher formuli
 | `5.83` | `cover_status` | Abdeckung Status | Cover status | abgeleitet | sensor |  |  |  | – | – | ja | salt |
 | `5.84` | `t_low_status` | Temperatur-Warnung | Temperature warning | abgeleitet | sensor |  |  |  | – | – | ja | salt |
 | `5.85` | `se_const` | Konstante Produktion aktiv | Constant production active | abgeleitet | sensor |  |  |  | – | – | ja | beide |
-| `5.86` | `run_init` | Erstinbetriebnahme beim nächsten Start | Initial setup at next start | Firmware | sensor |  |  |  | ja | – | ja | beide |
+| `5.86` | `run_init` | Erstinbetriebnahme beim nächsten Start | Initial setup at next start | Firmware | switch |  |  |  | ja | – | ja | beide |
 | `5.87` | `run_endtest_manual` | Endtest (manuell) beim Systemstart | End test (manual) at system start | Firmware | sensor |  |  |  | – | – | ja | beide |
 | `5.88` | `run_endtest_auto` | Endtest (Auto) beim Systemstart | End test (auto) at system start | Firmware | sensor |  |  |  | – | – | ja | beide |
-| `5.89` | `run_se` | Salzelektrolyse einschalten | Switch on salt electrolysis | Firmware | sensor |  |  |  | ja | – | ja | beide |
-| `5.90` | `context_menu_login` | Login für Kontext-Menüs | Login for context menus | Firmware | sensor |  |  |  | ja | – | ja | beide |
-| `5.91` | `auto_login` | Auto-Login aktivieren | Enable auto login | Firmware | sensor |  |  |  | ja | – | ja | beide |
-| `5.92` | `sys_overview` | System-Übersicht | System overview | Firmware | sensor |  |  |  | ja | – | ja | beide |
+| `5.89` | `run_se` | Salzelektrolyse einschalten | Switch on salt electrolysis | Firmware | switch |  |  |  | ja | – | ja | beide |
+| `5.90` | `context_menu_login` | Login für Kontext-Menüs | Login for context menus | Firmware | switch |  |  |  | ja | – | ja | beide |
+| `5.91` | `auto_login` | Auto-Login aktivieren | Enable auto login | Firmware | switch |  |  |  | ja | – | ja | beide |
+| `5.92` | `sys_overview` | System-Übersicht | System overview | Firmware | select |  |  |  | ja | – | ja | beide |
 | `5.93` | `cover_switch` | Rollladenschalter | Pool cover switch | Firmware | select |  |  |  | ja | – | ja | salt |
 | `5.94` | `se_safety` | Bei Redox-Problem | On redox problem | Firmware | select |  |  |  | ja | – | – | unbestimmt |
 | `5.95` | `ph_safety` | Bei pH-Problem | On pH problem | Firmware | select |  |  |  | ja | – | ja | beide |
@@ -461,22 +461,22 @@ Beschriftungen stammen aus der Gerätefirmware oder sind verständlicher formuli
 | `5.99` | `salt_use_add_salt_wizard` | Assistent für Salzzugabe verwenden | Use salt addition assistant | Firmware | switch |  |  |  | ja | – | ja | salt |
 | `5.100` | `se_plus_cycles_per_week` | plus+ Zyklen täglich oder wöchentlich | plus+ cycles daily or weekly | Firmware | select |  |  |  | ja | – | ja | salt |
 | `5.101` | `se_plus_x7` | Tägliche plus+ Zyklen | Daily plus+ cycles | Firmware | switch |  |  |  | ja | – | ja | salt |
-| `5.102` | `ph_run_suction` | pH-Pumpe einschalten (zeitbegrenzt) | Switch on pH pump (time-limited) | Firmware | sensor |  |  |  | ja | – | ja | beide |
-| `5.103` | `ph_cal_method` | Beckenmessung oder Pufferlösung? | Pool measurement or buffer solution? | Firmware | sensor |  |  |  | ja | – | ja | beide |
+| `5.102` | `ph_run_suction` | pH-Pumpe einschalten (zeitbegrenzt) | Switch on pH pump (time-limited) | Firmware | switch |  |  |  | ja | – | ja | beide |
+| `5.103` | `ph_cal_method` | Beckenmessung oder Pufferlösung? | Pool measurement or buffer solution? | Firmware | select |  |  |  | ja | – | ja | beide |
 | `5.104` | `se_activate_boost_gui` | BOOST Mode starten | Start BOOST mode | Firmware | switch |  |  |  | ja | – | – | unbestimmt |
 | `5.105` | `se_activate_manual_gui` | Zeitbegrenzte Produktion starten | Start time-limited production | Firmware | switch |  |  |  | ja | – | ja | salt |
 | `5.106` | `se_activate_pause_gui` | Salzelektrolyse pausieren | Pause electrolysis | Firmware | switch |  |  |  | ja | – | ja | salt |
-| `5.107` | `auto_login_level` | Auto-Login Benutzerrechte | Auto login user rights | Firmware | sensor |  |  |  | ja | – | ja | beide |
+| `5.107` | `auto_login_level` | Auto-Login Benutzerrechte | Auto login user rights | Firmware | select |  |  |  | ja | – | ja | beide |
 | `5.108` | `ph_activate_manual_gui` | Zeitbegrenzte pH-Dosierung starten | Start time-limited pH dosing | Firmware | switch |  |  |  | ja | – | ja | beide |
 | `5.109` | `ph_activate_pause_gui` | pH-Dosierung pausieren | Pause pH dosing | Firmware | switch |  |  |  | ja | – | ja | beide |
 | `5.110` | `ph_manual_stop_at_setpoint` | Dosierung stoppen am Sollwert | Stop dosing at setpoint | Firmware | switch |  |  |  | ja | – | ja | beide |
 | `5.111` | `se_manual_stop_at_setpoint` | Produktion stoppen, wenn Sollwert erreicht | Stop production when setpoint is reached | Firmware | switch |  |  |  | ja | – | ja | salt |
 | `5.112` | `se_never_stop_plus` | plus+ Zyklen nicht stoppen (nicht empfohlen) | Do not stop plus+ cycles (not recommended) | Firmware | switch |  |  |  | ja | – | ja | salt |
 | `5.113` | `se_safety_without_continue` | Bei Redox-Problem (ohne Fortsetzen) | On redox problem (without continue) | Firmware | select |  |  |  | ja | – | – | unbestimmt |
-| `5.114` | `cl_correct` | Korrekten Chlorwert im Becken bestätigen | Confirm correct chlorine level in the pool | Firmware | sensor |  |  |  | ja | – | ja | beide |
+| `5.114` | `cl_correct` | Korrekten Chlorwert im Becken bestätigen | Confirm correct chlorine level in the pool | Firmware | switch |  |  |  | ja | – | ja | beide |
 | `5.115` | `auto_summer_winter_time` | Automatischer Wechsel Sommer-/Winterzeit | Automatic daylight saving time change | Firmware | switch |  |  |  | ja | – | ja | beide |
 | `5.116` | `salt_pre_warning` | Vorwarnung bei sinkendem Salzgehalt | Pre-warning when salt level is falling | Firmware | switch |  |  |  | ja | – | ja | salt |
-| `5.117` | `run_se_in_overview` | SE Zyklus | SE cycle | Firmware | sensor |  |  |  | ja | – | ja | beide |
+| `5.117` | `run_se_in_overview` | SE Zyklus | SE cycle | Firmware | switch |  |  |  | ja | – | ja | beide |
 | `5.118` | `ph_pump_on_off` | pH-Pumpe läuft | pH pump running | Firmware | sensor |  |  |  | – | – | ja | beide |
 | `5.119` | `gui_run_init` | Erstinbetriebnahme läuft | Initial setup running | abgeleitet | sensor |  |  |  | – | – | ja | beide |
 | `5.120` | `se_test_running` | Salzelektrolyse-Test läuft | Electrolysis test running | abgeleitet | sensor |  |  |  | – | – | ja | salt |
@@ -494,36 +494,36 @@ Beschriftungen stammen aus der Gerätefirmware oder sind verständlicher formuli
 | `5.132` | `se_activate_pause` | Pause Salzelektrolyse aktiv | Electrolysis pause active | abgeleitet | sensor |  |  |  | – | – | ja | salt |
 | `5.133` | `ph_activate_manual` | Zeitbegrenzte pH-Dosierung aktiv | Time-limited pH dosing active | abgeleitet | sensor |  |  |  | – | – | ja | beide |
 | `5.134` | `ph_activate_pause` | Pause pH-Dosierung aktiv | pH dosing pause active | abgeleitet | sensor |  |  |  | – | – | ja | beide |
-| `5.135` | `se_activate_boost_gui_2` | BOOST Mode starten (zweite Taste) | Start BOOST mode (second button) | Firmware | sensor |  |  |  | ja | – | ja | salt |
-| `5.136` | `se_deactivate_manual` | Zeitbegrenzte Produktion beenden | End time-limited production | Firmware | sensor |  |  |  | ja | – | – | unbestimmt |
-| `5.137` | `se_deactivate_pause` | Pause Salzelektrolyse beenden | End electrolysis pause | Firmware | sensor |  |  |  | ja | – | – | unbestimmt |
-| `5.138` | `ph_deactivate_manual` | Zeitbegrenzte pH-Dosierung beenden | End time-limited pH dosing | Firmware | sensor |  |  |  | ja | – | – | unbestimmt |
-| `5.139` | `ph_deactivate_pause` | Pause pH-Dosierung beenden | End pH dosing pause | Firmware | sensor |  |  |  | ja | – | – | unbestimmt |
-| `5.140` | `accelerated_test` | Verkürzte Zeiten zum Testen | Shortened times for testing | Firmware | sensor |  |  |  | ja | – | ja | beide |
+| `5.135` | `se_activate_boost_gui_2` | BOOST Mode starten (zweite Taste) | Start BOOST mode (second button) | Firmware | switch |  |  |  | ja | – | ja | salt |
+| `5.136` | `se_deactivate_manual` | Zeitbegrenzte Produktion beenden | End time-limited production | Firmware | switch |  |  |  | ja | – | – | unbestimmt |
+| `5.137` | `se_deactivate_pause` | Pause Salzelektrolyse beenden | End electrolysis pause | Firmware | switch |  |  |  | ja | – | – | unbestimmt |
+| `5.138` | `ph_deactivate_manual` | Zeitbegrenzte pH-Dosierung beenden | End time-limited pH dosing | Firmware | switch |  |  |  | ja | – | – | unbestimmt |
+| `5.139` | `ph_deactivate_pause` | Pause pH-Dosierung beenden | End pH dosing pause | Firmware | switch |  |  |  | ja | – | – | unbestimmt |
+| `5.140` | `accelerated_test` | Verkürzte Zeiten zum Testen | Shortened times for testing | Firmware | switch |  |  |  | ja | – | ja | beide |
 | `5.141` | `ph_blocked_by_salt` | pH-Dosierung durch Salzzugabe gesperrt | pH dosing blocked by salt addition | abgeleitet | sensor |  |  |  | – | – | ja | beide |
 | `5.142` | `ph_blocked` | pH-Dosierung gesperrt | pH dosing blocked | abgeleitet | sensor |  |  |  | – | – | ja | beide |
 | `5.143` | `ph_plus_canister_status` | pH-Plus Kanister | pH-Plus canister | Firmware | sensor |  |  |  | – | – | ja | beide |
 | `5.144` | `se_rx_mon_status` | Redox-Überwachung Status | Redox monitoring status | abgeleitet | sensor |  |  |  | – | – | ja | salt |
-| `5.145` | `adc1_delta_old_new_set` | ADC 1 Differenz alt/neu gesetzt | ADC 1 old/new delta set | abgeleitet | sensor |  |  |  | ja | – | ja | beide |
-| `5.146` | `is_summertime` | Sommerzeit aktiv | Daylight saving time active | abgeleitet | sensor |  |  |  | ja | – | – | unbestimmt |
+| `5.145` | `adc1_delta_old_new_set` | ADC 1 Differenz alt/neu gesetzt | ADC 1 old/new delta set | abgeleitet | switch |  |  |  | ja | – | ja | beide |
+| `5.146` | `is_summertime` | Sommerzeit aktiv | Daylight saving time active | abgeleitet | select |  |  |  | ja | – | – | unbestimmt |
 | `5.147` | `hw_version` | Hardware-Version | Hardware version | abgeleitet | sensor |  |  |  | – | – | ja | beide |
 | `5.148` | `activate_logging` | Data Logging auf USB Stick aktivieren | Enable data logging to USB stick | Firmware | switch |  |  |  | ja | – | ja | beide |
 | `5.149` | `start_in_expert_mode` | Experten-Modus beim Systemstart | Expert mode at system start | Firmware | switch |  |  |  | ja | – | – | unbestimmt |
-| `5.150` | `wifi` | WLAN (WiFi) aktivieren | Enable WiFi | Firmware | sensor |  |  |  | ja | – | ja | beide |
-| `5.151` | `dhcp` | DHCP (automatische Konfiguration) | DHCP (automatic configuration) | Firmware | sensor |  |  |  | ja | – | ja | beide |
+| `5.150` | `wifi` | WLAN (WiFi) aktivieren | Enable WiFi | Firmware | switch |  |  |  | ja | – | ja | beide |
+| `5.151` | `dhcp` | DHCP (automatische Konfiguration) | DHCP (automatic configuration) | Firmware | switch |  |  |  | ja | – | ja | beide |
 | `5.152` | `wifi_state` | WLAN (WiFi) Status | WiFi status | Firmware | sensor |  |  |  | – | – | ja | beide |
 | `5.153` | `wifi_signal` | WLAN (WiFi) Signalstärke | WiFi signal strength | Firmware | sensor |  |  |  | – | – | ja | beide |
 | `5.154` | `mv_on_off` | Automatische Chlor-Dosierung EIN/AUS | Automatic chlorine dosing ON/OFF | Firmware | switch |  |  |  | ja | – | – | unbestimmt |
 | `5.155` | `mv_activate_manual_gui` | Zeitbegrenzte Chlor-Dosierung starten | Start time-limited chlorine dosing | Firmware | switch |  |  |  | ja | – | ja | cl-ph |
-| `5.156` | `mv_deactivate_manual` | Zeitbegrenzte Chlor-Dosierung beenden | End time-limited chlorine dosing | Firmware | sensor |  |  |  | ja | – | – | unbestimmt |
+| `5.156` | `mv_deactivate_manual` | Zeitbegrenzte Chlor-Dosierung beenden | End time-limited chlorine dosing | Firmware | switch |  |  |  | ja | – | – | unbestimmt |
 | `5.157` | `mv_activate_pause_gui` | Chlor-Dosierung pausieren | Pause chlorine dosing | Firmware | switch |  |  |  | ja | – | ja | cl-ph |
-| `5.158` | `mv_deactivate_pause` | Pause Chlor-Dosierung beenden | End chlorine dosing pause | Firmware | sensor |  |  |  | ja | – | – | unbestimmt |
-| `5.159` | `mv_run_suction` | Chlor-Pumpe einschalten (zeitbegrenzt) | Switch on chlorine pump (time-limited) | Firmware | sensor |  |  |  | ja | – | ja | cl-ph |
+| `5.158` | `mv_deactivate_pause` | Pause Chlor-Dosierung beenden | End chlorine dosing pause | Firmware | switch |  |  |  | ja | – | – | unbestimmt |
+| `5.159` | `mv_run_suction` | Chlor-Pumpe einschalten (zeitbegrenzt) | Switch on chlorine pump (time-limited) | Firmware | switch |  |  |  | ja | – | ja | cl-ph |
 | `5.160` | `mv_pause_runtime` | Chlor-Dosierung pausieren für | Pause chlorine dosing for | Firmware | select |  |  |  | ja | – | ja | cl-ph |
 | `5.161` | `also_pause_mv` | Chlor-Dosierung ebenfalls pausieren | Also pause chlorine dosing | Firmware | switch |  |  |  | ja | – | ja | cl-ph |
 | `5.162` | `mv_activate_manual` | Zeitbegrenzte Chlor-Dosierung aktiv | Time-limited chlorine dosing active | abgeleitet | sensor |  |  |  | – | – | ja | cl-ph |
 | `5.163` | `mv_activate_pause` | Pause Chlor-Dosierung aktiv | Chlorine dosing pause active | abgeleitet | sensor |  |  |  | – | – | ja | cl-ph |
-| `5.164` | `run_mv_pump` | Chlorpumpe für eine Minute einschalten | Switch on chlorine pump for one minute | Firmware | sensor |  |  |  | ja | – | ja | beide |
+| `5.164` | `run_mv_pump` | Chlorpumpe für eine Minute einschalten | Switch on chlorine pump for one minute | Firmware | switch |  |  |  | ja | – | ja | beide |
 | `5.165` | `mv_pump_on_off` | Chlor-Pumpe läuft | Chlorine pump running | Firmware | sensor |  |  |  | – | – | ja | beide |
 | `5.166` | `mv_opmode` | Chlor-Dosierung: aktueller Betrieb | Chlorine dosing: current operation | abgeleitet | sensor |  |  |  | – | – | ja | cl-ph |
 | `5.167` | `mv_status` | Redox-Status | Redox status | Firmware | sensor |  |  |  | – | – | ja | cl-ph |
@@ -531,7 +531,7 @@ Beschriftungen stammen aus der Gerätefirmware oder sind verständlicher formuli
 | `5.169` | `mv_canister_status` | Chlor Kanister | Chlorine canister | Firmware | sensor |  |  |  | – | – | ja | cl-ph |
 | `5.170` | `mv_value_status` | Redox-Messwert: Bewertung | Redox reading: rating | abgeleitet | sensor |  |  |  | – | – | ja | cl-ph |
 | `5.171` | `mv_status_info` | Chlor-Hinweis | Chlorine notice | abgeleitet | sensor |  |  |  | – | – | ja | cl-ph |
-| `5.172` | `device_type` | Gerätetyp (Vorgabe) | Device type (preset) | Firmware | sensor |  |  |  | ja | – | ja | beide |
+| `5.172` | `device_type` | Gerätetyp (Vorgabe) | Device type (preset) | Firmware | select |  |  |  | ja | – | ja | beide |
 | `5.173` | `device_type_173` | Gerätetyp aktuell | Current device type | Firmware | sensor |  |  |  | – | – | ja | beide |
 | `5.174` | `webportal_state` | Webportal Status | Web portal status | Firmware | sensor |  |  |  | – | – | ja | beide |
 | `5.175` | `mv_dos_amount` | Chlor Dosiermenge anpassen | Adjust chlorine dosing amount | Firmware | select |  |  |  | ja | – | ja | cl-ph |
@@ -539,11 +539,11 @@ Beschriftungen stammen aus der Gerätefirmware oder sind verständlicher formuli
 | `5.177` | `mv_opmode_icon` | Chlor-Dosierung: Symbol | Chlorine dosing: icon | abgeleitet | sensor |  |  |  | – | – | ja | cl-ph |
 | `5.178` | `detected_device_type` | Erkannter Gerätetyp | Detected device type | Firmware | sensor |  |  |  | – | – | ja | beide |
 | `5.179` | `mv_blocked` | Chlor-Dosierung gesperrt | Chlorine dosing blocked | abgeleitet | sensor |  |  |  | – | – | ja | cl-ph |
-| `5.180` | `last_detected_device_type` | Zuletzt erkannter Gerätetyp | Last detected device type | Firmware | sensor |  |  |  | ja | – | ja | beide |
-| `5.181` | `resend_all_topics` | Alle Themen erneut senden | Resend all topics | abgeleitet | sensor |  |  |  | ja | – | ja | beide |
+| `5.180` | `last_detected_device_type` | Zuletzt erkannter Gerätetyp | Last detected device type | Firmware | select |  |  |  | ja | – | ja | beide |
+| `5.181` | `resend_all_topics` | Alle Themen erneut senden | Resend all topics | abgeleitet | switch |  |  |  | ja | – | ja | beide |
 | `5.182` | `use_flow_in_230v` | 230V~ Signal von der Filterpumpe verwenden | Use 230 V~ signal from the filter pump | Firmware | switch |  |  |  | ja | – | – | unbestimmt |
-| `5.183` | `device_6_l_per_h` | Gerät hat 6-l/h-Pumpen | Device has 6 l/h pumps | Firmware | sensor |  |  |  | ja | – | ja | beide |
-| `5.184` | `vsp_opmode` | Filterpumpe Betriebsart (variabel, mit Temperatur) | Filter pump mode (variable, with temperature) | Firmware | sensor |  |  |  | ja | – | ja | beide |
+| `5.183` | `device_6_l_per_h` | Gerät hat 6-l/h-Pumpen | Device has 6 l/h pumps | Firmware | switch |  |  |  | ja | – | ja | beide |
+| `5.184` | `vsp_opmode` | Filterpumpe Betriebsart (variabel, mit Temperatur) | Filter pump mode (variable, with temperature) | Firmware | select |  |  |  | ja | – | ja | beide |
 | `5.185` | `heating_opmode` | Heizung Betriebsart | Heating mode | Firmware | select |  |  |  | ja | – | ja | beide |
 | `5.186` | `out1_opmode` | Betriebsart (auto\|ein\|aus) (Ausgang 1) | Operating mode (auto\|on\|off) (Output 1) | Firmware | select |  |  |  | ja | – | ja | beide |
 | `5.187` | `out2_opmode` | Betriebsart (auto\|ein\|aus) (Ausgang 2) | Operating mode (auto\|on\|off) (Output 2) | Firmware | select |  |  |  | ja | – | ja | beide |
@@ -564,7 +564,7 @@ Beschriftungen stammen aus der Gerätefirmware oder sind verständlicher formuli
 | `5.202` | `out4_on_off` | Ausgang 4 Schaltzustand | Output 4 state | abgeleitet | sensor |  |  |  | – | – | ja | beide |
 | `5.203` | `fm_connection_status` | Steuerbox Verbindung | Control box connection | Firmware | sensor |  |  |  | – | – | ja | beide |
 | `5.204` | `water_treatment_status` | Wasserpflege-Status | Water care status | Firmware | sensor |  |  |  | – | – | ja | beide |
-| `5.205` | `fm_connect_mode` | Smart&Easy Control Module verbinden | Connect Smart&Easy Control Module | Firmware | sensor |  |  |  | ja | – | ja | beide |
+| `5.205` | `fm_connect_mode` | Smart&Easy Control Module verbinden | Connect Smart&Easy Control Module | Firmware | switch |  |  |  | ja | – | ja | beide |
 | `5.206` | `pump_clock_timer1_active` | Filterpumpe Zeitschaltuhr 1: aktiv | Filter pump timer 1: active | Firmware | switch |  |  |  | ja | – | ja | beide |
 | `5.207` | `pump_clock_timer1_speed` | Filterpumpe Zeitschaltuhr 1: Geschwindigkeit | Filter pump timer 1: speed | Firmware | select |  |  |  | ja | – | ja | beide |
 | `5.208` | `pump_clock_timer2_active` | Filterpumpe Zeitschaltuhr 2: aktiv | Filter pump timer 2: active | Firmware | switch |  |  |  | ja | – | ja | beide |
@@ -580,7 +580,7 @@ Beschriftungen stammen aus der Gerätefirmware oder sind verständlicher formuli
 | `5.218` | `out2_function` | Ausgang 2 Funktion | Output 2 function | Firmware | select |  |  |  | ja | – | ja | beide |
 | `5.219` | `out3_function` | Ausgang 3 Funktion | Output 3 function | Firmware | select |  |  |  | ja | – | ja | beide |
 | `5.220` | `out4_function` | Ausgang 4 Funktion | Output 4 function | Firmware | select |  |  |  | ja | – | ja | beide |
-| `5.221` | `rtc_utc_offset_valid` | UTC-Versatz der Uhr gültig | Clock UTC offset valid | abgeleitet | sensor |  |  |  | ja | – | ja | beide |
+| `5.221` | `rtc_utc_offset_valid` | UTC-Versatz der Uhr gültig | Clock UTC offset valid | abgeleitet | switch |  |  |  | ja | – | ja | beide |
 | `5.222` | `out2_clock_timer1_active` | Ausgang 2 Zeitschaltuhr 1: aktiv | Output 2 timer 1: active | Firmware | switch |  |  |  | ja | – | ja | beide |
 | `5.223` | `out2_clock_timer2_active` | Ausgang 2 Zeitschaltuhr 2: aktiv | Output 2 timer 2: active | Firmware | switch |  |  |  | ja | – | ja | beide |
 | `5.224` | `out2_clock_timer3_active` | Ausgang 2 Zeitschaltuhr 3: aktiv | Output 2 timer 3: active | Firmware | switch |  |  |  | ja | – | ja | beide |
@@ -612,33 +612,33 @@ Beschriftungen stammen aus der Gerätefirmware oder sind verständlicher formuli
 | `5.250` | `pump_speed_winter_mode` | Geschwindigkeit im Winter Mode | Speed in Winter mode | Firmware | select |  |  |  | ja | – | – | unbestimmt |
 | `5.251` | `pump_speed_frost_protection` | Geschwindigkeit im Frostschutz-Betrieb | Speed in frost protection mode | Firmware | select |  |  |  | ja | – | – | unbestimmt |
 | `5.252` | `pump_use_frost_protection` | Frostüberwachung aktivieren | Enable frost monitoring | Firmware | switch |  |  |  | ja | – | – | unbestimmt |
-| `5.253` | `box_configuration` | Konfiguration wählen | Select configuration | Firmware | sensor |  |  |  | ja | – | ja | beide |
+| `5.253` | `box_configuration` | Konfiguration wählen | Select configuration | Firmware | select |  |  |  | ja | – | ja | beide |
 | `5.254` | `pump_force_on_in_boost_mode` | Filterpumpe EIN im BOOST Mode erzwingen | Force filter pump ON in BOOST mode | Firmware | switch |  |  |  | ja | – | ja | beide |
-| `5.255` | `keep_fm_config` | Bestehende Konfiguration erhalten | Keep existing configuration | Firmware | sensor |  |  |  | ja | – | ja | beide |
-| `5.256` | `on_off_filter_pump_opmode` | Filterpumpe Betriebsart (ein/aus, mit Temperatur) | Filter pump mode (on/off, with temperature) | Firmware | sensor |  |  |  | ja | – | ja | beide |
-| `5.257` | `control_box_used` | Ich verwende eine Smart&Easy Box | I use a Smart&Easy box | Firmware | sensor |  |  |  | ja | – | ja | beide |
+| `5.255` | `keep_fm_config` | Bestehende Konfiguration erhalten | Keep existing configuration | Firmware | switch |  |  |  | ja | – | ja | beide |
+| `5.256` | `on_off_filter_pump_opmode` | Filterpumpe Betriebsart (ein/aus, mit Temperatur) | Filter pump mode (on/off, with temperature) | Firmware | select |  |  |  | ja | – | ja | beide |
+| `5.257` | `control_box_used` | Ich verwende eine Smart&Easy Box | I use a Smart&Easy box | Firmware | switch |  |  |  | ja | – | ja | beide |
 | `5.258` | `pool_light_with_programs_used` | Licht: Programmwechsel per Stromunterbrechung | Light: program change by power interruption | Firmware | switch |  |  |  | ja | – | ja | beide |
-| `5.259` | `last_home_screen` | Zuletzt gezeigte Startseite | Last home screen shown | abgeleitet | sensor |  |  |  | ja | – | ja | beide |
+| `5.259` | `last_home_screen` | Zuletzt gezeigte Startseite | Last home screen shown | abgeleitet | select |  |  |  | ja | – | ja | beide |
 | `5.260` | `fm_connection_status_detailed` | Steuerbox Verbindung (genau) | Control box connection (detailed) | Firmware | sensor |  |  |  | – | – | ja | beide |
 | `5.261` | `out1_function_no_heating` | Ausgang 1 Funktion (ohne Heizung) | Output 1 function (without heating) | Firmware | select |  |  |  | ja | – | ja | beide |
 | `5.262` | `out2_function_no_heating` | Ausgang 2 Funktion (ohne Heizung) | Output 2 function (without heating) | Firmware | select |  |  |  | ja | – | ja | beide |
 | `5.263` | `out3_function_no_heating` | Ausgang 3 Funktion (ohne Heizung) | Output 3 function (without heating) | Firmware | select |  |  |  | ja | – | ja | beide |
 | `5.264` | `out4_function_no_heating` | Ausgang 4 Funktion (ohne Heizung) | Output 4 function (without heating) | Firmware | select |  |  |  | ja | – | ja | beide |
-| `5.265` | `fm_supported` | Durchflussmessung unterstützt | Flow measurement supported | abgeleitet | sensor |  |  |  | ja | – | ja | beide |
-| `5.266` | `fm_used` | Durchflussmessung genutzt | Flow measurement in use | abgeleitet | sensor |  |  |  | ja | – | ja | beide |
+| `5.265` | `fm_supported` | Durchflussmessung unterstützt | Flow measurement supported | abgeleitet | switch |  |  |  | ja | – | ja | beide |
+| `5.266` | `fm_used` | Durchflussmessung genutzt | Flow measurement in use | abgeleitet | switch |  |  |  | ja | – | ja | beide |
 | `5.267` | `heating_clock_timer1_active` | Heizung Sperrzeit 1: aktiv | Heating lockout 1: active | Firmware | switch |  |  |  | ja | – | ja | beide |
 | `5.268` | `heating_clock_timer2_active` | Heizung Sperrzeit 2: aktiv | Heating lockout 2: active | Firmware | switch |  |  |  | ja | – | ja | beide |
 | `5.269` | `heating_clock_timer3_active` | Heizung Sperrzeit 3: aktiv | Heating lockout 3: active | Firmware | switch |  |  |  | ja | – | ja | beide |
 | `5.270` | `pump_speed_boost` | Geschwindigkeit im BOOST Mode | Speed in BOOST mode | Firmware | select |  |  |  | ja | – | – | unbestimmt |
-| `5.271` | `vsp_opmode_no_temp` | Filterpumpe Betriebsart (variabel, ohne Temperatur) | Filter pump mode (variable, without temperature) | Firmware | sensor |  |  |  | ja | – | ja | beide |
-| `5.272` | `on_off_filter_pump_opmode_no_temp` | Filterpumpe Betriebsart (ein/aus, ohne Temperatur) | Filter pump mode (on/off, without temperature) | Firmware | sensor |  |  |  | ja | – | ja | beide |
+| `5.271` | `vsp_opmode_no_temp` | Filterpumpe Betriebsart (variabel, ohne Temperatur) | Filter pump mode (variable, without temperature) | Firmware | select |  |  |  | ja | – | ja | beide |
+| `5.272` | `on_off_filter_pump_opmode_no_temp` | Filterpumpe Betriebsart (ein/aus, ohne Temperatur) | Filter pump mode (on/off, without temperature) | Firmware | select |  |  |  | ja | – | ja | beide |
 | `5.273` | `heating_at_pump_off_flow_on` | Heizen bei Pumpe AUS & Flow Signal AN | Heating with pump OFF & flow signal ON | Firmware | switch |  |  |  | ja | – | ja | beide |
 | `5.274` | `dosing_at_pump_off_flow_on` | Dosierung bei Pumpe AUS & Flow Signal AN | Dosing with pump OFF & flow signal ON | Firmware | switch |  |  |  | ja | – | ja | beide |
 | `5.275` | `flow_in_status` | Durchfluss-Erkennung | Flow detection | abgeleitet | sensor |  |  |  | – | – | ja | beide |
-| `5.276` | `rtc_cal_pending` | Uhr neu kalibrieren | Recalibrate clock | Firmware | sensor |  |  |  | ja | – | ja | beide |
+| `5.276` | `rtc_cal_pending` | Uhr neu kalibrieren | Recalibrate clock | Firmware | switch |  |  |  | ja | – | ja | beide |
 | `5.277` | `esp_variant` | ESP32 Version | ESP32 version | Firmware | sensor |  |  |  | – | – | ja | beide |
-| `5.278` | `run_relay_stress_test` | Relais-Dauertest starten | Run relay stress test | abgeleitet | sensor |  |  |  | ja | – | ja | beide |
-| `5.279` | `simulate_relay_fault` | Relaisfehler simulieren | Simulate relay fault | abgeleitet | sensor |  |  |  | ja | – | ja | beide |
+| `5.278` | `run_relay_stress_test` | Relais-Dauertest starten | Run relay stress test | abgeleitet | switch |  |  |  | ja | – | ja | beide |
+| `5.279` | `simulate_relay_fault` | Relaisfehler simulieren | Simulate relay fault | abgeleitet | select |  |  |  | ja | – | ja | beide |
 | `8.5` | `message_5` | Filterpumpe aus (kein Signal vom Paddelschalter) | Filter pump off (no signal from the paddle switch) | Firmware | binary_sensor |  |  |  | – | ja | ja | both |
 | `8.6` | `message_6` | Filterpumpe aus (kein 230V~ Signal von der Filterpumpe) | Filter pump off (no 230 V~ signal from the filter pump) | Firmware | binary_sensor |  |  |  | – | ja | ja | both |
 | `8.7` | `message_7` | Start-Verzögerung | Start delay | Firmware | binary_sensor |  |  |  | – | ja | ja | both |
