@@ -16,6 +16,20 @@
           "app_link_code": "App link code",
           "model": "Model"
         }
+      },
+      "box": {
+        "title": "Smart & Easy Box",
+        "description": "Is a Smart & Easy Box connected to the {model}? This decides which entities are enabled.",
+        "data": {
+          "smart_easy_box": "Smart & Easy Box"
+        }
+      },
+      "reconfigure": {
+        "title": "Change model",
+        "description": "Entities are reset to the defaults of the selected model. Entities you enabled or disabled yourself are reset as well.",
+        "data": {
+          "model": "Model"
+        }
       }
     },
     "error": {
@@ -26,7 +40,8 @@
     "abort": {
       "already_configured": "This device is already set up",
       "wrong_device": "The code belongs to a different device",
-      "reauth_successful": "Sign-in renewed"
+      "reauth_successful": "Sign-in renewed",
+      "reconfigure_successful": "Settings updated"
     }
   },
   "options": {
@@ -45,6 +60,14 @@
           "help_attribute": "Attaches the explanation from the device firmware to writable values.",
           "rediscover": "Queries all datapoints again on the next start."
         }
+      }
+    }
+  },
+  "selector": {
+    "smart_easy_box": {
+      "options": {
+        "with_box": "With Smart & Easy Box",
+        "without_box": "Without Smart & Easy Box"
       }
     }
   }

@@ -19,6 +19,9 @@ MQTT_KEEPALIVE: Final = 60
 # --- Konfigurationsschluessel ------------------------------------------------
 CONF_APP_LINK_CODE: Final = "app_link_code"
 CONF_MODEL: Final = "model"
+CONF_BOX: Final = "smart_easy_box"
+# Einmalig beim naechsten Laden: Entitaeten auf die Voreinstellung setzen
+CONF_APPLY_DEFAULTS: Final = "apply_defaults"
 CONF_SERIAL: Final = "serial"
 CONF_TOKEN: Final = "access_token"
 
@@ -30,6 +33,8 @@ CONF_REDISCOVER: Final = "rediscover"
 DEFAULT_ENABLE_WRITE: Final = True
 DEFAULT_HELP_ATTRIBUTE: Final = True
 DEFAULT_EXTRA: Final = True
+# Eintraege von vor 0.4.0 kennen die Auswahl nicht und behalten ihre Ausgaenge
+DEFAULT_BOX: Final = True
 
 # --- Geraetemodelle ----------------------------------------------------------
 MODEL_AUTOMATIC_SALT: Final = "automatic_salt"
@@ -41,6 +46,8 @@ MODELS: Final = {
     MODEL_AUTOMATIC_CLPH: "Automatic Cl-pH",
     MODEL_PM5: "PoolManager 5",
 }
+
+AUTOMATIC_MODELS: Final = (MODEL_AUTOMATIC_SALT, MODEL_AUTOMATIC_CLPH)
 
 # Datendatei und Variantenfilter je Modell
 MODEL_DATA: Final = {

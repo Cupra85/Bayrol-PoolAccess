@@ -7,6 +7,7 @@ from typing import Any
 from homeassistant.core import HomeAssistant
 
 from . import BayrolConfigEntry
+from .const import CONF_BOX
 
 
 async def async_get_config_entry_diagnostics(
@@ -21,6 +22,7 @@ async def async_get_config_entry_diagnostics(
     }
     return {
         "modell": data.model,
+        "smart_easy_box": entry.data.get(CONF_BOX),
         "optionen": dict(entry.options),
         "tabelle": data.tables["meta"],
         "verbunden": data.hub.connected,

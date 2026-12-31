@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Any
 
 from .const import LANGUAGES
-from .standard import STANDARD
+from .standard import STANDARD, active_ids
 
 _DATA = Path(__file__).parent / "data"
 
@@ -16,7 +16,12 @@ def _read(name: str) -> Any:
 
 
 def load_tables(
-    model: str, device_key: str, variant: str | None, language: str, with_help: bool
+    model: str,
+    device_key: str,
+    variant: str | None,
+    box: bool,
+    language: str,
+    with_help: bool,
 ) -> dict[str, Any]:
     """Liest alles, was ein Geraet zur Laufzeit braucht."""
     lang = (language or "en").split("-")[0]
@@ -53,6 +58,9 @@ def load_tables(
         for point in points
         if point["id"] not in STANDARD[model]
     ]
+    active = active_ids(model, box)
+    for point in (*standard, *points):
+        point["active"] = point["id"] in active
     help_texts: dict[str, str] = {}
     if with_help:
         prefix = f"{device_key}:"

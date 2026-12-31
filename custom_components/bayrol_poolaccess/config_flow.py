@@ -8,6 +8,7 @@ from typing import Any
 import voluptuous as vol
 
 from homeassistant.config_entries import (
+    SOURCE_RECONFIGURE,
     ConfigEntry,
     ConfigFlow,
     ConfigFlowResult,
@@ -27,14 +28,18 @@ from homeassistant.helpers.selector import (
 from . import discovery_store
 from .api import BayrolAuthError, BayrolConnectionError, async_resolve_link_code
 from .const import (
-    CONF_EXTRA,
+    AUTOMATIC_MODELS,
     CONF_APP_LINK_CODE,
+    CONF_APPLY_DEFAULTS,
+    CONF_BOX,
     CONF_ENABLE_WRITE,
+    CONF_EXTRA,
     CONF_HELP_ATTRIBUTE,
     CONF_MODEL,
     CONF_REDISCOVER,
     CONF_SERIAL,
     CONF_TOKEN,
+    DEFAULT_BOX,
     DEFAULT_EXTRA,
     DEFAULT_ENABLE_WRITE,
     DEFAULT_HELP_ATTRIBUTE,
@@ -48,14 +53,22 @@ MODEL_OPTIONS = [
     SelectOptionDict(value=key, label=label) for key, label in MODELS.items()
 ]
 
+MODEL_SELECTOR = SelectSelector(
+    SelectSelectorConfig(options=MODEL_OPTIONS, mode=SelectSelectorMode.LIST)
+)
+WITH_BOX, WITHOUT_BOX = "with_box", "without_box"
+BOX_SELECTOR = SelectSelector(
+    SelectSelectorConfig(
+        options=[WITH_BOX, WITHOUT_BOX],
+        mode=SelectSelectorMode.LIST,
+        translation_key=CONF_BOX,
+    )
+)
+
 STEP_USER = vol.Schema(
     {
         vol.Required(CONF_APP_LINK_CODE): TextSelector(),
-        vol.Required(CONF_MODEL): SelectSelector(
-            SelectSelectorConfig(
-                options=MODEL_OPTIONS, mode=SelectSelectorMode.DROPDOWN
-            )
-        ),
+        vol.Required(CONF_MODEL): MODEL_SELECTOR,
     }
 )
 
@@ -69,6 +82,8 @@ class BayrolConfigFlow(ConfigFlow, domain=DOMAIN):
 
     def __init__(self) -> None:
         self._reauth_entry: ConfigEntry | None = None
+        # Angaben aus dem ersten Schritt
+        self._data: dict[str, Any] = {}
 
     async def async_step_user(
         self, user_input: dict[str, Any] | None = None
@@ -101,21 +116,83 @@ class BayrolConfigFlow(ConfigFlow, domain=DOMAIN):
                         },
                     )
                 self._abort_if_unique_id_configured()
-                model = user_input[CONF_MODEL]
-                return self.async_create_entry(
-                    title=f"{MODELS[model]} {serial}",
-                    data={
-                        CONF_APP_LINK_CODE: user_input[CONF_APP_LINK_CODE],
-                        CONF_MODEL: model,
-                        CONF_SERIAL: serial,
-                        CONF_TOKEN: token,
-                    },
-                )
+                self._data = {
+                    CONF_APP_LINK_CODE: user_input[CONF_APP_LINK_CODE],
+                    CONF_MODEL: user_input[CONF_MODEL],
+                    CONF_SERIAL: serial,
+                    CONF_TOKEN: token,
+                }
+                return await self._async_model_chosen()
 
         return self.async_show_form(
             step_id="user",
             data_schema=STEP_REAUTH if self._reauth_entry else STEP_USER,
             errors=errors,
+        )
+
+    async def async_step_reconfigure(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Modell einer vorhandenen Anlage aendern."""
+        entry = self._get_reconfigure_entry()
+        if user_input is not None:
+            self._data = {**entry.data, CONF_MODEL: user_input[CONF_MODEL]}
+            return await self._async_model_chosen()
+        return self.async_show_form(
+            step_id="reconfigure",
+            data_schema=vol.Schema(
+                {
+                    vol.Required(
+                        CONF_MODEL, default=entry.data[CONF_MODEL]
+                    ): MODEL_SELECTOR
+                }
+            ),
+        )
+
+    async def _async_model_chosen(self) -> ConfigFlowResult:
+        """Nur der Automatic kennt die Smart-&-Easy-Box."""
+        if self._data[CONF_MODEL] in AUTOMATIC_MODELS:
+            return await self.async_step_box()
+        self._data.pop(CONF_BOX, None)
+        return await self._async_finish()
+
+    async def async_step_box(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Mit oder ohne Smart-&-Easy-Box."""
+        if user_input is not None:
+            self._data[CONF_BOX] = user_input[CONF_BOX] == WITH_BOX
+            return await self._async_finish()
+        key = vol.Required(CONF_BOX)
+        if self.source == SOURCE_RECONFIGURE:
+            box = self._data.get(CONF_BOX, DEFAULT_BOX)
+            key = vol.Required(CONF_BOX, default=WITH_BOX if box else WITHOUT_BOX)
+        return self.async_show_form(
+            step_id="box",
+            data_schema=vol.Schema({key: BOX_SELECTOR}),
+            description_placeholders={"model": MODELS[self._data[CONF_MODEL]]},
+        )
+
+    async def _async_finish(self) -> ConfigFlowResult:
+        """Eintrag anlegen oder aendern."""
+        model = self._data[CONF_MODEL]
+        title = f"{MODELS[model]} {self._data[CONF_SERIAL]}"
+        # Beim naechsten Laden gelten die Voreinstellungen dieser Auswahl
+        data = {**self._data, CONF_APPLY_DEFAULTS: True}
+        if self.source != SOURCE_RECONFIGURE:
+            return self.async_create_entry(title=title, data=data)
+
+        entry = self._get_reconfigure_entry()
+        old = entry.data[CONF_MODEL]
+        if model != old:
+            # Das andere Modell hat weitere Datenpunkte: neu suchen
+            runtime = getattr(entry, "runtime_data", None)
+            if runtime is not None and runtime.forget:
+                runtime.forget()
+            await discovery_store(self.hass, entry.entry_id).async_remove()
+        own_title = entry.title != f"{MODELS[old]} {entry.data[CONF_SERIAL]}"
+        return self.async_update_reload_and_abort(
+            entry, title=entry.title if own_title else title, data=data
         )
 
     async def async_step_reauth(

@@ -7,6 +7,8 @@ from dataclasses import dataclass, field
 import logging
 from typing import Any
 
+import attr
+
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import ConfigEntryAuthFailed, ConfigEntryNotReady
@@ -16,6 +18,8 @@ from homeassistant.helpers.storage import Store
 from homeassistant.util.hass_dict import HassKey
 
 from .const import (
+    CONF_APPLY_DEFAULTS,
+    CONF_BOX,
     CONF_EXTRA,
     CONF_ENABLE_WRITE,
     CONF_HELP_ATTRIBUTE,
@@ -23,6 +27,7 @@ from .const import (
     CONF_SERIAL,
     CONF_TOKEN,
     CONNECT_TIMEOUT,
+    DEFAULT_BOX,
     DEFAULT_EXTRA,
     DEFAULT_ENABLE_WRITE,
     DEFAULT_HELP_ATTRIBUTE,
@@ -85,6 +90,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: BayrolConfigEntry) -> bo
         model,
         device_key,
         variant,
+        entry.data.get(CONF_BOX, DEFAULT_BOX),
         hass.config.language,
         options.get(CONF_HELP_ATTRIBUTE, DEFAULT_HELP_ATTRIBUTE),
     )
@@ -107,6 +113,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: BayrolConfigEntry) -> bo
         topic
         for point in tables["standard"]
         for topic in (point.get("source", point["id"]), *point.get("also", ()))
+    } | {
+        # Meldungen kommen gesammelt ueber die Meldungsliste
+        point["id"]
+        for point in tables["points"]
+        if point["active"] and point["kind"] != "meldung"
     }
     scan = {"complete": bool(saved.get("complete")), "last": 0.0}
     # Schon abgefragt, damit ein Neustart die Erstabfrage nur fortsetzt
@@ -168,6 +179,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: BayrolConfigEntry) -> bo
             if point["id"] not in data.discovered
             and point["id"] not in asked
             and point["id"] not in ALWAYS
+            and point["id"] not in needed
             and (point["published"] if device_key == "pm5" else point["kind"] != "meldung")
         ]
         _LOGGER.info("Erstabfrage: %d Datenpunkte im Hintergrund", len(rest))
@@ -207,6 +219,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: BayrolConfigEntry) -> bo
 
     entry.runtime_data = data
     _remove_stale_entities(hass, entry)
+    if entry.data.get(CONF_APPLY_DEFAULTS):
+        _apply_defaults(hass, entry)
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
 
     hub.on_auth_failed = lambda: entry.async_start_reauth(hass)
@@ -232,11 +246,51 @@ async def async_remove_entry(hass: HomeAssistant, entry: BayrolConfigEntry) -> N
     await discovery_store(hass, entry.entry_id).async_remove()
 
 
+def _points(data: BayrolData) -> list[dict[str, Any]]:
+    """Alle Datenpunkte, fuer die es Entitaeten geben kann."""
+    return data.tables["standard"] + [
+        point for point in data.tables["points"] if data.extra or point["active"]
+    ]
+
+
+@callback
+def _apply_defaults(hass: HomeAssistant, entry: BayrolConfigEntry) -> None:
+    """Setzt einmalig alle Entitaeten auf die Voreinstellung.
+
+    Laeuft nach der Einrichtung und nach "Neu konfigurieren". Home Assistant
+    merkt sich geloeschte Entitaeten samt Zustand. Ohne diesen Schritt kaemen
+    beim erneuten Hinzufuegen die frueher aktiven Entitaeten zurueck.
+    """
+    data = entry.runtime_data
+    if data.device_key == "automatic":
+        registry = er.async_get(hass)
+        for point in _points(data):
+            key = (point["platform"], DOMAIN, unique_id(data.hub.serial, point))
+            disabled_by = (
+                None
+                if default_on(data.device_key, point)
+                else er.RegistryEntryDisabler.INTEGRATION
+            )
+            if entity_id := registry.async_get_entity_id(*key):
+                registry.async_update_entity(entity_id, disabled_by=disabled_by)
+            elif hasattr(
+                deleted := registry.deleted_entities.get(key), "disabled_by"
+            ):
+                # Eigene Namen und IDs bleiben erhalten
+                registry.deleted_entities[key] = attr.evolve(
+                    deleted, disabled_by=disabled_by
+                )
+    hass.config_entries.async_update_entry(
+        entry,
+        data={k: v for k, v in entry.data.items() if k != CONF_APPLY_DEFAULTS},
+    )
+
+
 @callback
 def _remove_stale_entities(hass: HomeAssistant, entry: BayrolConfigEntry) -> None:
     """Entfernt Entitaeten, die es nicht mehr gibt, damit ihre IDs frei werden."""
     data = entry.runtime_data
-    points = data.tables["standard"] + (data.tables["points"] if data.extra else [])
+    points = _points(data)
     valid = {(p["platform"], unique_id(data.hub.serial, p)) for p in points}
     active = {
         unique_id(data.hub.serial, p) for p in points if default_on(data.device_key, p)

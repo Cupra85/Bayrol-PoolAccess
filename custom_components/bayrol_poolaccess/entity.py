@@ -45,15 +45,18 @@ def setup_platform(
     standard = [p for p in data.tables["standard"] if p["platform"] == platform]
     if standard:
         async_add_entities([factory(data, point) for point in standard])
-    if not data.extra:
-        return
-    points = {p["id"]: p for p in data.tables["points"] if p["platform"] == platform}
+    # Ab Werk aktive Datenpunkte gibt es immer, die uebrigen nur mit der Option
+    points = {
+        p["id"]: p
+        for p in data.tables["points"]
+        if p["platform"] == platform and (data.extra or p["active"])
+    }
     added: set[str] = set()
 
     def _wanted(point: dict[str, Any]) -> bool:
         # Feste Eintraege des Automatic: Meldungen
         fixed = data.device_key == "automatic" and point["published"]
-        return point["id"] in data.discovered or fixed
+        return point["active"] or point["id"] in data.discovered or fixed
 
     @callback
     def _add(candidates: list[dict[str, Any]]) -> None:
