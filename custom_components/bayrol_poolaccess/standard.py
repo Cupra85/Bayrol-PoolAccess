@@ -213,9 +213,7 @@ _ACTIVE_COMMON: Final = frozenset(
         "4.26",  # Redox Alarmgrenze oben
         "4.27",  # Redox Alarmgrenze unten
         "4.28",  # Redox Sollwert
-        "4.79",  # Aktuelle pH-Anzeige
         "4.82",  # Redox
-        "4.83",  # Aktuelle Redox-Anzeige
         "4.89",  # pH Dosierleistung
         "4.98",  # Temperatur
         "4.109",  # Aktuelle Software-Version
@@ -223,7 +221,7 @@ _ACTIVE_COMMON: Final = frozenset(
         "5.9",  # Signalton bei Meldungen
         "5.42",  # pH Dosierung
         "5.80",  # pH-Minus Kanister
-        "5.98",  # Durchfluss Paddelschalter
+        "5.98",  # Paddelschalter
         "5.152",  # WLAN Status
         "8.33",  # Alles in Ordnung
     }
@@ -234,7 +232,6 @@ ACTIVE: Final[dict[str, frozenset[str]]] = {
         "4.91",  # Elektrolyse Produktionsleistung
         "4.100",  # Salzgehalt
         "4.120",  # Betriebsstunden Zelle
-        "4.144",  # Bevorzugter Salzgehalt
         "5.40",  # Salzelektrolyse
         "5.104",  # BOOST Mode
     },
@@ -245,10 +242,23 @@ ACTIVE: Final[dict[str, frozenset[str]]] = {
         "5.169",  # Chlor Kanister
     },
 }
-# Zusaetzlich mit Smart-&-Easy-Box: Betriebsart und Schaltzustand der Ausgaenge
+# Zusaetzlich mit Smart-&-Easy-Box: Filterpumpe, Betriebsart und Schaltzustand
+# der Ausgaenge
 ACTIVE_BOX: Final = frozenset(
-    {"5.186", "5.187", "5.188", "5.189", "5.199", "5.200", "5.201", "5.202"}
+    {
+        "filtration",
+        "5.186",
+        "5.187",
+        "5.188",
+        "5.189",
+        "5.199",
+        "5.200",
+        "5.201",
+        "5.202",
+    }
 )
+# Bis 0.4.0 ab Werk aktiv, seit 0.4.1 nicht mehr (Endung der eindeutigen Kennung)
+RETIRED_0_4_1: Final = ("4.79", "4.83", "std_salt_preferred_level")
 
 
 def active_ids(model: str, box: bool) -> frozenset[str]:

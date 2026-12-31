@@ -44,7 +44,7 @@ from .const import (
 from .data_loader import load_tables
 from .entity import unique_id
 from .hub import BayrolHub
-from .standard import default_on
+from .standard import RETIRED_0_4_1, default_on
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -78,6 +78,22 @@ type BayrolConfigEntry = ConfigEntry[BayrolData]
 def discovery_store(hass: HomeAssistant, entry_id: str) -> Store[dict[str, Any]]:
     """Speicher fuer die Datenpunkte, die das Geraet beantwortet hat."""
     return Store(hass, STORAGE_VERSION, f"{DOMAIN}.{entry_id}")
+
+
+async def async_migrate_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
+    """Schaltet einmalig ab, was seit 0.4.1 nicht mehr ab Werk aktiv ist."""
+    if entry.version > 1:
+        return False
+    if entry.minor_version < 2:
+        registry = er.async_get(hass)
+        retired = {f"{entry.data[CONF_SERIAL]}_{key}" for key in RETIRED_0_4_1}
+        for item in er.async_entries_for_config_entry(registry, entry.entry_id):
+            if item.unique_id in retired and item.disabled_by is None:
+                registry.async_update_entity(
+                    item.entity_id, disabled_by=er.RegistryEntryDisabler.INTEGRATION
+                )
+        hass.config_entries.async_update_entry(entry, minor_version=2)
+    return True
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: BayrolConfigEntry) -> bool:
