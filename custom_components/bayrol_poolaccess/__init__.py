@@ -83,13 +83,12 @@ def discovery_store(hass: HomeAssistant, entry_id: str) -> Store[dict[str, Any]]
 async def async_setup_entry(hass: HomeAssistant, entry: BayrolConfigEntry) -> bool:
     """Richtet einen Eintrag ein."""
     model = entry.data[CONF_MODEL]
-    device_key, variant = MODEL_DATA[model]
+    device_key = MODEL_DATA[model]
     options = entry.options
     tables = await hass.async_add_executor_job(
         load_tables,
         model,
         device_key,
-        variant,
         entry.data.get(CONF_BOX, DEFAULT_BOX),
         hass.config.language,
         options.get(CONF_HELP_ATTRIBUTE, DEFAULT_HELP_ATTRIBUTE),
@@ -180,7 +179,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: BayrolConfigEntry) -> bo
             and point["id"] not in asked
             and point["id"] not in ALWAYS
             and point["id"] not in needed
-            and (point["published"] if device_key == "pm5" else point["kind"] != "meldung")
+            and point["published"]
         ]
         _LOGGER.info("Erstabfrage: %d Datenpunkte im Hintergrund", len(rest))
         if await hub.async_scan(rest, EXTRA_RATE, _block_done):
@@ -202,7 +201,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: BayrolConfigEntry) -> bo
         refresh_task = entry.async_create_background_task(
             hass, _refresh(), f"{DOMAIN}_refresh"
         )
-        if not data.extra or scan["complete"]:
+        # Beim Automatic sind alle Entitaeten schon angelegt
+        if not data.extra or scan["complete"] or device_key != "pm5":
             return
         if scan_task is None or scan_task.done():
             scan_task = entry.async_create_background_task(

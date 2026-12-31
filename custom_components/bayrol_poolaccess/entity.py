@@ -40,7 +40,7 @@ def setup_platform(
     platform: str,
     factory: Callable[[BayrolData, dict[str, Any]], Entity],
 ) -> None:
-    """Legt bekannte Entitaeten an und neue, sobald das Geraet sie sendet."""
+    """Legt Entitaeten an, beim PoolManager 5 weitere nach der Erstabfrage."""
     data = entry.runtime_data
     standard = [p for p in data.tables["standard"] if p["platform"] == platform]
     if standard:
@@ -54,9 +54,9 @@ def setup_platform(
     added: set[str] = set()
 
     def _wanted(point: dict[str, Any]) -> bool:
-        # Feste Eintraege des Automatic: Meldungen
-        fixed = data.device_key == "automatic" and point["published"]
-        return point["active"] or point["id"] in data.discovered or fixed
+        # Automatic: immer alle, die meisten deaktiviert. PoolManager 5: was das
+        # Geraet beantwortet hat.
+        return data.device_key == "automatic" or point["id"] in data.discovered
 
     @callback
     def _add(candidates: list[dict[str, Any]]) -> None:

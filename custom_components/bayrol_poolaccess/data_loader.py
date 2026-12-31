@@ -18,7 +18,6 @@ def _read(name: str) -> Any:
 def load_tables(
     model: str,
     device_key: str,
-    variant: str | None,
     box: bool,
     language: str,
     with_help: bool,
@@ -28,13 +27,9 @@ def load_tables(
     if lang not in LANGUAGES:
         lang = "en"
     table = _read(f"{device_key}.json")
-    points = [
-        point
-        for point in table["datapoints"]
-        if variant is None
-        or point.get("variant") in ("both", "beide", "unbestimmt", variant)
-    ]
-    by_id = {point["id"]: point for point in table["datapoints"]}
+    # Auch Datenpunkte des anderen Automatic-Modells, sie bleiben deaktiviert
+    points = table["datapoints"]
+    by_id = {point["id"]: point for point in points}
     standard = []
     for topic_id, changes in STANDARD[model].items():
         source = changes.get("source", topic_id)

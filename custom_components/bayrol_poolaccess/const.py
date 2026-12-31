@@ -49,11 +49,11 @@ MODELS: Final = {
 
 AUTOMATIC_MODELS: Final = (MODEL_AUTOMATIC_SALT, MODEL_AUTOMATIC_CLPH)
 
-# Datendatei und Variantenfilter je Modell
+# Datendatei je Modell
 MODEL_DATA: Final = {
-    MODEL_AUTOMATIC_SALT: ("automatic", "salt"),
-    MODEL_AUTOMATIC_CLPH: ("automatic", "cl-ph"),
-    MODEL_PM5: ("pm5", None),
+    MODEL_AUTOMATIC_SALT: "automatic",
+    MODEL_AUTOMATIC_CLPH: "automatic",
+    MODEL_PM5: "pm5",
 }
 
 # --- MQTT-Themen -------------------------------------------------------------
