@@ -3,7 +3,7 @@
 Home-Assistant-Integration für BAYROL-Poolsteuerungen, die mit dem Portal
 PoolAccess verbunden sind.
 
-> **Teststand 0.3.9-beta.2.** Geladen und durchgespielt in Home Assistant 2026.2 gegen ein
+> **Teststand 0.4.0-beta.1.** Geladen und durchgespielt in Home Assistant 2026.2 gegen ein
 > **simuliertes** Gerät. Das Schreibformat ist an einer echten Automatic SALT mit einem
 > Zahlenwert und einem Schaltwert geprüft, am PoolManager 5 noch nicht.
 
@@ -35,9 +35,13 @@ kopieren und neu starten.
 
 - **App-Link-Code** aus PoolAccess, Form `A-aBcDeF`
 - **Modell**: Automatic SALT, Automatic Cl-pH oder PoolManager 5
+- **Smart-&-Easy-Box**: mit oder ohne, wird nur beim Automatic gefragt
 
 Danach sind die Standard-Entitäten sofort da und füllen sich innerhalb weniger
 Sekunden mit Werten.
+
+Modell und Box lassen sich später über das Dreipunktmenü des Eintrags unter *Neu
+konfigurieren* ändern. Dabei werden alle Entitäten auf die Voreinstellung zurückgesetzt.
 
 ## Optionen
 
@@ -73,12 +77,21 @@ zum Beispiel `sensor.bayrol_26ase2_00000_redox`.
 
 ### Aktive Entitäten
 
-Beim Automatic ist beim Anlegen aktiv, was am Gerät **ohne PIN** erreichbar ist:
-Messwerte, Zustände und Meldungen sowie Einstellungen der Zugriffsebene *Gast*, zum
-Beispiel Betriebsarten, BOOST, Pausen, Heizung und Zeitschaltuhren. Alles, wofür das
-Gerät eine PIN verlangt, ist deaktiviert, auch pH- und Redox-Sollwert, Alarmgrenzen und
-bevorzugter Salzgehalt. Maßgeblich sind die Zugriffsebenen der Firmware v2.50. Eigene
-Einstellungen an vorhandenen Entitäten bleiben bei einem Update erhalten.
+Beim Automatic richtet sich die Auswahl nach Modell und Smart-&-Easy-Box. Alles, was hier
+nicht steht, wird deaktiviert angelegt und lässt sich einzeln einschalten.
+
+| Bereich | SALT und Cl-pH | nur SALT | nur Cl-pH | mit Smart-&-Easy-Box |
+|---|---|---|---|---|
+| Steuerelemente | Signalton, pH- und Redox-Sollwert, Alarmgrenzen, pH Dosierung | Salzelektrolyse, BOOST, bevorzugter Salzgehalt | Chlor Dosierung | Betriebsart Ausgang 1 bis 4 |
+| Sensoren | Meldungen, Alles in Ordnung, Softwareversion, Durchfluss Paddelschalter, Temperatur, pH, Redox, pH- und Redox-Anzeige, pH Dosierleistung, pH-Minus Kanister, WLAN Status | Salzgehalt, Betriebsstunden Zelle, Elektrolyse Produktionsleistung | Chlor Dosierleistung, Chlor Kanister | Schaltzustand Ausgang 1 bis 4 |
+| Ereignisse | Neue Meldung | | | |
+| Diagnose | Gerät online | | | |
+
+Ein Update schaltet neu hinzugekommene Entitäten dieser Liste ein, sofern sie nicht selbst
+deaktiviert wurden. Andere bereits aktive Entitäten bleiben aktiv, bis *Neu konfigurieren*
+sie zurücksetzt.
+
+BOOST (`5.104`) ist an einer echten Anlage noch nicht geprüft.
 
 ### Bereiche
 
