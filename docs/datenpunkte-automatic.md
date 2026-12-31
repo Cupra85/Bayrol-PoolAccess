@@ -97,7 +97,7 @@ Beschriftungen stammen aus der Gerätefirmware oder sind verständlicher formuli
 | `4.87` | `man_dos_ph_minus_rest_time` | Restzeit Hand-Dosierung pH-Minus | Manual pH-minus dosing: remaining time | Firmware | sensor | min | 0 … 240 | 15 | – | – | ja | beide |
 | `4.88` | `man_dos_ph_plus_rest_time` | Restzeit Hand-Dosierung pH-Plus | Manual pH-plus dosing: remaining time | Firmware | sensor | min | 0 … 240 | 15 | – | – | – | unbestimmt |
 | `4.89` | `ph_dos_rate` | Dosierleistung pH | pH dosing rate | Firmware | sensor | % | 0 … 100 | 0 | – | – | ja | beide |
-| `4.90` | `mv_dos_rate` | Dosierleistung Redox | Redox dosing rate | Firmware | sensor | % | 0 … 100 | 0 | – | – | ja | beide |
+| `4.90` | `mv_dos_rate` | Chlor Dosierleistung | Chlorine dosing output | abgeleitet | sensor | % | 0 … 100 | 0 | – | – | ja | beide |
 | `4.91` | `se_production_rate` | Produktionsleistung aktuell | Current production rate | Firmware | sensor | % | 0 … 100 | 0 | – | – | ja | salt |
 | `4.92` | `delay_rest_time` | Restdauer der Einschalt-Verzögerung | Remaining switch-on delay | Firmware | sensor | min | 0 … 240 | 5 | – | – | ja | beide |
 | `4.93` | `suction_rest_time` | Restzeit Ansaugen | Priming: remaining time | Firmware | sensor | min | 0 … 3 | 3 | – | – | ja | beide |
