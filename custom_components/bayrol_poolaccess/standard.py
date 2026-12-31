@@ -232,6 +232,7 @@ ACTIVE: Final[dict[str, frozenset[str]]] = {
         "4.91",  # Elektrolyse Produktionsleistung
         "4.100",  # Salzgehalt
         "4.120",  # Betriebsstunden Zelle
+        "4.144",  # Bevorzugter Salzgehalt
         "5.40",  # Salzelektrolyse
         "5.104",  # BOOST Mode
     },
@@ -258,7 +259,7 @@ ACTIVE_BOX: Final = frozenset(
     }
 )
 # Bis 0.4.0 ab Werk aktiv, seit 0.4.1 nicht mehr (Endung der eindeutigen Kennung)
-RETIRED_0_4_1: Final = ("4.79", "4.83", "std_salt_preferred_level")
+RETIRED_0_4_1: Final = ("4.79", "4.83")
 
 
 def active_ids(model: str, box: bool) -> frozenset[str]:
