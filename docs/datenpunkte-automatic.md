@@ -463,7 +463,7 @@ Beschriftungen stammen aus der Gerätefirmware oder sind verständlicher formuli
 | `5.101` | `se_plus_x7` | Tägliche plus+ Zyklen | Daily plus+ cycles | Firmware | switch |  |  |  | ja | – | ja | salt |
 | `5.102` | `ph_run_suction` | pH-Pumpe einschalten (zeitbegrenzt) | Switch on pH pump (time-limited) | Firmware | switch |  |  |  | ja | – | ja | beide |
 | `5.103` | `ph_cal_method` | Beckenmessung oder Pufferlösung? | Pool measurement or buffer solution? | Firmware | select |  |  |  | ja | – | ja | beide |
-| `5.104` | `se_activate_boost_gui` | BOOST Mode starten | Start BOOST mode | Firmware | switch |  |  |  | ja | – | – | unbestimmt |
+| `5.104` | `se_activate_boost_gui` | Boost Mode | Boost mode | abgeleitet | switch |  |  |  | ja | – | – | unbestimmt |
 | `5.105` | `se_activate_manual_gui` | Zeitbegrenzte Produktion starten | Start time-limited production | Firmware | switch |  |  |  | ja | – | ja | salt |
 | `5.106` | `se_activate_pause_gui` | Salzelektrolyse pausieren | Pause electrolysis | Firmware | switch |  |  |  | ja | – | ja | salt |
 | `5.107` | `auto_login_level` | Auto-Login Benutzerrechte | Auto login user rights | Firmware | select |  |  |  | ja | – | ja | beide |
@@ -651,8 +651,8 @@ Beschriftungen stammen aus der Gerätefirmware oder sind verständlicher formuli
 | `8.14` | `message_14` | Redoxwert erhöht sich nicht wie erwartet | Redox value not rising as expected | Firmware | binary_sensor |  |  |  | – | ja | ja | both |
 | `8.15` | `message_15` | pH-Wert reagiert nicht wie erwartet ! pH-Dosierung gestoppt ! | pH value not responding as expected! pH dosing stopped! | Firmware | binary_sensor |  |  |  | – | ja | ja | both |
 | `8.16` | `message_16` | Redox-Wert reagiert nicht wie erwartet ! Chlor-Dosierung gestoppt ! | Redox value not responding as expected! Chlorine dosing stopped! | Firmware | binary_sensor |  |  |  | – | ja | ja | both |
-| `8.17` | `message_17` | pH-Minus Kanister leer | pH-Minus canister empty | Firmware | binary_sensor |  |  |  | – | ja | ja | both |
-| `8.18` | `message_18` | pH-Plus Kanister leer | pH-Plus canister empty | Firmware | binary_sensor |  |  |  | – | ja | ja | both |
+| `8.17` | `message_17` | pH-Minus Kanister Meldung | pH-Minus canister message | abgeleitet | binary_sensor |  |  |  | – | ja | ja | both |
+| `8.18` | `message_18` | pH-Plus Kanister Meldung | pH-Plus canister message | abgeleitet | binary_sensor |  |  |  | – | ja | ja | both |
 | `8.19` | `message_19` | Salz-Gehalt zu gering ! Salz-Elektrolyse gestoppt ! | Salt level too low! Salt electrolysis stopped! | Firmware | binary_sensor |  |  |  | – | ja | ja | both |
 | `8.20` | `message_20` | Salz-Gehalt zu gering ! Zellenschutz-Betrieb (geringe Produktion) ! | Salt level too low! Cell protection mode (low production)! | Firmware | binary_sensor |  |  |  | – | ja | ja | both |
 | `8.21` | `message_21` | Salzgehalt unter dem bevorzugten Wert | Salt level below the preferred value | Firmware | binary_sensor |  |  |  | – | ja | ja | both |
@@ -666,7 +666,7 @@ Beschriftungen stammen aus der Gerätefirmware oder sind verständlicher formuli
 | `8.29` | `message_29` | Redox-Messwert zu gering | Redox value too low | Firmware | binary_sensor |  |  |  | – | ja | ja | both |
 | `8.30` | `message_30` | Kein Zellenstrom | No cell current | Firmware | binary_sensor |  |  |  | – | ja | ja | both |
 | `8.31` | `message_31` | Tägliche Filter-Laufzeit möglicherweise zu kurz | Daily filter runtime may be too short | Firmware | binary_sensor |  |  |  | – | ja | ja | both |
-| `8.32` | `message_32` | Chlor Kanister leer | Chlorine canister empty | Firmware | binary_sensor |  |  |  | – | ja | ja | both |
+| `8.32` | `message_32` | Chlor Kanister Meldung | Chlorine canister message | abgeleitet | binary_sensor |  |  |  | – | ja | ja | both |
 | `8.33` | `message_33` | Alles in Ordnung. Genießen Sie Ihren Pool! | Everything is fine. Enjoy your pool! | Firmware | binary_sensor |  |  |  | – | ja | ja | both |
 | `8.37` | `message_37` | Verbindung zum Control Module verloren | Connection to the Control Module lost | Firmware | binary_sensor |  |  |  | – | ja | ja | both |
 | `8.38` | `message_38` | Verbindung zum Control Module instabil | Connection to the Control Module unstable | Firmware | binary_sensor |  |  |  | – | ja | ja | both |
