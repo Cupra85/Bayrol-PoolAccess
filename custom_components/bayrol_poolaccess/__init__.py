@@ -141,7 +141,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: BayrolConfigEntry) -> bo
     # Schon abgefragt, damit ein Neustart die Erstabfrage nur fortsetzt
     asked: set[str] = set(saved.get("asked", ()))
     # Vor 0.5.0 fehlt die Angabe, was zur Ausstattung passt: einmal neu abfragen
-    recheck = device_key == "pm5" and bool(saved) and "invalid" not in saved
+    recheck = device_key == "poolmanager" and bool(saved) and "invalid" not in saved
     if recheck:
         scan["complete"] = False
         asked.clear()
@@ -174,7 +174,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: BayrolConfigEntry) -> bo
 
     @callback
     def _new_id(topic_id: str) -> None:
-        if device_key == "pm5" and topic_id in known:
+        if device_key == "poolmanager" and topic_id in known:
             fits = (hub.payload(topic_id) or {}).get("valid") is not False
             (data.invalid.discard if fits else data.invalid.add)(topic_id)
         if topic_id in known and topic_id not in data.discovered:
@@ -217,7 +217,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: BayrolConfigEntry) -> bo
             scan["complete"] = True
             recheck = False
             await _save()
-            if device_key == "pm5":
+            if device_key == "poolmanager":
                 _enable_defaults(hass, entry)
             _LOGGER.info("%d Datenpunkte haben geantwortet", len(data.discovered))
 
@@ -235,7 +235,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: BayrolConfigEntry) -> bo
             hass, _refresh(), f"{DOMAIN}_refresh"
         )
         # Beim Automatic sind alle Entitaeten schon angelegt
-        if not data.extra or scan["complete"] or device_key != "pm5":
+        if not data.extra or scan["complete"] or device_key != "poolmanager":
             return
         if scan_task is None or scan_task.done():
             scan_task = entry.async_create_background_task(
@@ -252,7 +252,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: BayrolConfigEntry) -> bo
 
     entry.runtime_data = data
     _remove_stale_entities(hass, entry)
-    if device_key != "pm5":
+    if device_key != "poolmanager":
         # Beim PoolManager 5 erst nach der Erstabfrage
         _enable_defaults(hass, entry)
     if entry.data.get(CONF_APPLY_DEFAULTS):
@@ -302,7 +302,7 @@ def _apply_defaults(hass: HomeAssistant, entry: BayrolConfigEntry) -> None:
     for point in _points(data):
         key = (point["platform"], DOMAIN, unique_id(data.hub.serial, point))
         # Was beim PoolManager 5 zur Ausstattung passt, zeigt erst die Erstabfrage
-        unknown = data.device_key == "pm5" and not point.get("standard")
+        unknown = data.device_key == "poolmanager" and not point.get("standard")
         disabled_by = (
             None
             if default_on(data.device_key, point)

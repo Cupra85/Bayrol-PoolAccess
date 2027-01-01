@@ -41,7 +41,7 @@ Die Oberfläche pollt im Sekundentakt (`update_interval = 1000`).
 
 ## Folgerungen für die Integration
 
-- **ID-adressierbar:** alle bekannten IDs (aus `data/pm5.json`) in Blöcken ins
+- **ID-adressierbar:** alle bekannten IDs (aus `data/poolmanager.json`) in Blöcken ins
   `get`-Array legen und einlesen. Kein Durchklicken von Menüs nötig.
 - **Single-Prozess:** `lighttpd` startet die `fcgi` mit `min-procs 1 max-procs 1`.
   Also nicht parallelisieren, Blockgröße moderat halten, Taktung schonend.

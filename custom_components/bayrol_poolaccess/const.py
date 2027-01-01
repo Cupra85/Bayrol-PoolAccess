@@ -62,10 +62,10 @@ PM5_MODELS: Final = (MODEL_PM5, MODEL_PM5_PRO, MODEL_ANALYT2, MODEL_ANALYT3)
 MODEL_DATA: Final = {
     MODEL_AUTOMATIC_SALT: "automatic",
     MODEL_AUTOMATIC_CLPH: "automatic",
-    MODEL_PM5: "pm5",
-    MODEL_PM5_PRO: "pm5",
-    MODEL_ANALYT2: "pm5",
-    MODEL_ANALYT3: "pm5",
+    MODEL_PM5: "poolmanager",
+    MODEL_PM5_PRO: "poolmanager",
+    MODEL_ANALYT2: "poolmanager",
+    MODEL_ANALYT3: "poolmanager",
 }
 
 # --- MQTT-Themen -------------------------------------------------------------

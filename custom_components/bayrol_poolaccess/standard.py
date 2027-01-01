@@ -198,7 +198,7 @@ STANDARD: Final[dict[str, dict[str, dict[str, Any]]]] = {
 
 # --- Zuordnung auf der Geraeteseite ------------------------------------------
 # Bereich ("area") und Voreinstellung ("open") stehen je Datenpunkt in
-# data/automatic.json und data/pm5.json.
+# data/automatic.json und data/poolmanager.json.
 #   control     Einstellwerte der Anlage      -> Steuerelemente
 #   sensor      Anzeigewerte der Anlage       -> Sensoren
 #   config      interne Schreibbefehle        -> Konfiguration
@@ -280,7 +280,7 @@ def active_ids(model: str, box: bool) -> frozenset[str]:
 
 def default_on(device_key: str, point: dict[str, Any]) -> bool:
     """Ob die Entitaet beim Anlegen aktiv ist."""
-    if device_key == "pm5":
+    if device_key == "poolmanager":
         return bool(point.get("standard") or point.get("open"))
     return bool(point.get("active"))
 
