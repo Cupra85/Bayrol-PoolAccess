@@ -7,10 +7,9 @@
 Home-Assistant-Integration für BAYROL-Poolsteuerungen, die mit dem Portal
 PoolAccess verbunden sind.
 
-> **Stand 0.5.0-beta.1.** Geladen und durchgespielt in Home Assistant 2026.2 gegen ein
-> **simuliertes** Gerät. Das Schreibformat ist an einer echten Automatic SALT mit einem
-> Zahlenwert und einem Schaltwert geprüft. Am PoolManager 5 ist noch nichts an einer
-> echten Anlage geprüft, auch nicht das Schreiben von Uhrzeiten, Texten und Wochentagen.
+> **Stand 0.5.1.** Geladen und in Home Assistant 2026.2 durchgespielt. Das Schreibformat ist
+> an realer Hardware geprüft: an einer Automatic SALT sowie über alle Datenpunkte eines
+> PoolManager — Lesen und Schreiben, einschließlich Uhrzeiten, Texten und Wochentagen.
 
 ## Unterstützte Geräte
 
