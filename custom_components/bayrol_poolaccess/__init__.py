@@ -67,6 +67,8 @@ class BayrolData:
     write_enabled: bool
     extra: bool
     discovered: set[str] = field(default_factory=set)
+    # PoolManager 5: passt laut Geraet nicht zur Ausstattung ("valid":false)
+    invalid: set[str] = field(default_factory=set)
     # Erkennung sichern oder verwerfen, gesetzt bei der Einrichtung
     save: Callable[[], Awaitable[None]] | None = None
     forget: Callable[[], None] | None = None
@@ -121,6 +123,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: BayrolConfigEntry) -> bo
         write_enabled=options.get(CONF_ENABLE_WRITE, DEFAULT_ENABLE_WRITE),
         extra=options.get(CONF_EXTRA, DEFAULT_EXTRA),
         discovered=set(saved.get("ids", ())),
+        invalid=set(saved.get("invalid", ())),
     )
     # Ohne die Option bleiben weitere Datenpunkte unbeachtet
     known = {point["id"] for point in tables["points"]} if data.extra else set()
@@ -137,11 +140,17 @@ async def async_setup_entry(hass: HomeAssistant, entry: BayrolConfigEntry) -> bo
     scan = {"complete": bool(saved.get("complete")), "last": 0.0}
     # Schon abgefragt, damit ein Neustart die Erstabfrage nur fortsetzt
     asked: set[str] = set(saved.get("asked", ()))
+    # Vor 0.5.0 fehlt die Angabe, was zur Ausstattung passt: einmal neu abfragen
+    recheck = device_key == "pm5" and bool(saved) and "invalid" not in saved
+    if recheck:
+        scan["complete"] = False
+        asked.clear()
 
     @callback
     def _snapshot() -> dict[str, Any]:
         return {
             "ids": sorted(data.discovered),
+            **({} if recheck else {"invalid": sorted(data.invalid)}),
             "complete": scan["complete"],
             "asked": [] if scan["complete"] else sorted(asked),
         }
@@ -152,6 +161,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: BayrolConfigEntry) -> bo
     @callback
     def _forget() -> None:
         data.discovered.clear()
+        data.invalid.clear()
         asked.clear()
         scan["complete"] = False
 
@@ -164,6 +174,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: BayrolConfigEntry) -> bo
 
     @callback
     def _new_id(topic_id: str) -> None:
+        if device_key == "pm5" and topic_id in known:
+            fits = (hub.payload(topic_id) or {}).get("valid") is not False
+            (data.invalid.discard if fits else data.invalid.add)(topic_id)
         if topic_id in known and topic_id not in data.discovered:
             data.discovered.add(topic_id)
             store.async_delay_save(_snapshot, 30)
@@ -187,11 +200,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: BayrolConfigEntry) -> bo
             await _refresh_extra()
 
     async def _refresh_extra() -> None:
+        nonlocal recheck
         scan["last"] = hass.loop.time()
         rest = [
             point["id"]
             for point in tables["points"]
-            if point["id"] not in data.discovered
+            if (recheck or point["id"] not in data.discovered)
             and point["id"] not in asked
             and point["id"] not in ALWAYS
             and point["id"] not in needed
@@ -201,7 +215,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: BayrolConfigEntry) -> bo
         if await hub.async_scan(rest, EXTRA_RATE, _block_done):
             await asyncio.sleep(10)
             scan["complete"] = True
+            recheck = False
             await _save()
+            if device_key == "pm5":
+                _enable_defaults(hass, entry)
             _LOGGER.info("%d Datenpunkte haben geantwortet", len(data.discovered))
 
     refresh_task: asyncio.Task | None = None
@@ -235,6 +252,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: BayrolConfigEntry) -> bo
 
     entry.runtime_data = data
     _remove_stale_entities(hass, entry)
+    if device_key != "pm5":
+        # Beim PoolManager 5 erst nach der Erstabfrage
+        _enable_defaults(hass, entry)
     if entry.data.get(CONF_APPLY_DEFAULTS):
         _apply_defaults(hass, entry)
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
@@ -278,24 +298,25 @@ def _apply_defaults(hass: HomeAssistant, entry: BayrolConfigEntry) -> None:
     beim erneuten Hinzufuegen die frueher aktiven Entitaeten zurueck.
     """
     data = entry.runtime_data
-    if data.device_key == "automatic":
-        registry = er.async_get(hass)
-        for point in _points(data):
-            key = (point["platform"], DOMAIN, unique_id(data.hub.serial, point))
-            disabled_by = (
-                None
-                if default_on(data.device_key, point)
-                else er.RegistryEntryDisabler.INTEGRATION
+    registry = er.async_get(hass)
+    for point in _points(data):
+        key = (point["platform"], DOMAIN, unique_id(data.hub.serial, point))
+        # Was beim PoolManager 5 zur Ausstattung passt, zeigt erst die Erstabfrage
+        unknown = data.device_key == "pm5" and not point.get("standard")
+        disabled_by = (
+            None
+            if default_on(data.device_key, point)
+            and not (unknown and point["id"] not in data.discovered)
+            and point["id"] not in data.invalid
+            else er.RegistryEntryDisabler.INTEGRATION
+        )
+        if entity_id := registry.async_get_entity_id(*key):
+            registry.async_update_entity(entity_id, disabled_by=disabled_by)
+        elif hasattr(deleted := registry.deleted_entities.get(key), "disabled_by"):
+            # Eigene Namen und IDs bleiben erhalten
+            registry.deleted_entities[key] = attr.evolve(
+                deleted, disabled_by=disabled_by
             )
-            if entity_id := registry.async_get_entity_id(*key):
-                registry.async_update_entity(entity_id, disabled_by=disabled_by)
-            elif hasattr(
-                deleted := registry.deleted_entities.get(key), "disabled_by"
-            ):
-                # Eigene Namen und IDs bleiben erhalten
-                registry.deleted_entities[key] = attr.evolve(
-                    deleted, disabled_by=disabled_by
-                )
     hass.config_entries.async_update_entry(
         entry,
         data={k: v for k, v in entry.data.items() if k != CONF_APPLY_DEFAULTS},
@@ -308,19 +329,29 @@ def _remove_stale_entities(hass: HomeAssistant, entry: BayrolConfigEntry) -> Non
     data = entry.runtime_data
     points = _points(data)
     valid = {(p["platform"], unique_id(data.hub.serial, p)) for p in points}
-    active = {
-        unique_id(data.hub.serial, p) for p in points if default_on(data.device_key, p)
-    }
     registry = er.async_get(hass)
     for item in er.async_entries_for_config_entry(registry, entry.entry_id):
         if (item.domain, item.unique_id) not in valid:
             registry.async_remove(item.entity_id)
-        elif (
+
+
+@callback
+def _enable_defaults(hass: HomeAssistant, entry: BayrolConfigEntry) -> None:
+    """Schaltet ein, was seit dieser Version ab Werk aktiv ist."""
+    data = entry.runtime_data
+    active = {
+        unique_id(data.hub.serial, p)
+        for p in _points(data)
+        if default_on(data.device_key, p) and p["id"] not in data.invalid
+    }
+    registry = er.async_get(hass)
+    for item in er.async_entries_for_config_entry(registry, entry.entry_id):
+        if (
             item.unique_id in active
             and item.disabled_by is er.RegistryEntryDisabler.INTEGRATION
         ):
-            # Seit dieser Version ab Werk aktiv. Vom Nutzer deaktivierte
-            # Entitaeten tragen eine andere Kennung und bleiben aus.
+            # Vom Nutzer deaktivierte Entitaeten tragen eine andere Kennung und
+            # bleiben aus.
             registry.async_update_entity(item.entity_id, disabled_by=None)
 
 

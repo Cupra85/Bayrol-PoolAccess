@@ -56,12 +56,12 @@ Beschriftungen: **2510** aus der Gerätefirmware, **226** aus dem internen Bezei
 | `4.3046` | `br_lower_cal_value` | 2. Kalibrier-Wert Brom (Nullpunkt) | 2nd Cal. Value Bromine (zero point) | Firmware | number | mg/l | 0.0 … 9.99 | 0.0 | ja | – | – | both |
 | `4.3047` | `br_slope` | Elektrodensteilheit Brom | Bromine Electrode slope | Firmware | number | µA/mg/l | 1.0 … 250.0 | 50.0 | ja | – | – | both |
 | `4.3048` | `br_offset` | Nullpunkt-Verschiebung Brom | Offset Bromine | Firmware | number | mg/l | -1.0 … 1.0 | 0.0 | ja | – | – | both |
-| `4.3049` | `mv_setpoint_cl` | Sollwert Redox (mV) (mv setpoint cl) | Setpoint Redox (mV) (mv setpoint cl) | Firmware | number | mV | 0 … 999 | 650 | ja | ja | ja | both |
-| `4.3050` | `mv_setpoint_br` | Sollwert Redox (mV) (mv setpoint br) | Setpoint Redox (mV) (mv setpoint br) | Firmware | number | mV | 0 … 999 | 650 | ja | ja | ja | both |
-| `4.3051` | `mv_lower_al_cl` | Untere Alarmgrenze Redox (mV) (mv lower al cl) | Lower Alarm threshold (mV) | Firmware | number | mV | 0 … 999 | 600 | ja | ja | ja | both |
-| `4.3052` | `mv_lower_al_br` | Untere Alarmgrenze Redox (mV) (mv lower al br) | Lower Alarm threshold Redox (mV) | Firmware | number | mV | 0 … 999 | 600 | ja | ja | ja | both |
-| `4.3053` | `mv_upper_al_cl` | Obere Alarmgrenze Redox (mV) (mv upper al cl) | Upper Alarm threshold (mV) (mv upper al cl) | Firmware | number | mV | 0 … 999 | 700 | ja | ja | ja | both |
-| `4.3054` | `mv_upper_al_br` | Obere Alarmgrenze Redox (mV) (mv upper al br) | Upper Alarm threshold (mV) (mv upper al br) | Firmware | number | mV | 0 … 999 | 700 | ja | ja | ja | both |
+| `4.3049` | `mv_setpoint_cl` | Redox Sollwert | Redox setpoint | Firmware | number | mV | 0 … 999 | 650 | ja | ja | ja | both |
+| `4.3050` | `mv_setpoint_br` | Redox Sollwert (Brom) | Redox setpoint (bromine) | Firmware | number | mV | 0 … 999 | 650 | ja | ja | ja | both |
+| `4.3051` | `mv_lower_al_cl` | Untere Alarmgrenze Redox | Lower alarm threshold redox | Firmware | number | mV | 0 … 999 | 600 | ja | ja | ja | both |
+| `4.3052` | `mv_lower_al_br` | Untere Alarmgrenze Redox (Brom) | Lower alarm threshold redox (bromine) | Firmware | number | mV | 0 … 999 | 600 | ja | ja | ja | both |
+| `4.3053` | `mv_upper_al_cl` | Obere Alarmgrenze Redox | Upper alarm threshold redox | Firmware | number | mV | 0 … 999 | 700 | ja | ja | ja | both |
+| `4.3054` | `mv_upper_al_br` | Obere Alarmgrenze Redox (Brom) | Upper alarm threshold redox (bromine) | Firmware | number | mV | 0 … 999 | 700 | ja | ja | ja | both |
 | `4.3055` | `mv_max_dostime_cl` | Intervall Dosierüberwachung mV (mv max dostime cl) | Interval dosing monitoring mV (mv max dostime cl) | Firmware | number | min | 0 … 999 | 120 | ja | – | – | both |
 | `4.3056` | `mv_max_dostime_br` | Intervall Dosierüberwachung mV (mv max dostime br) | Interval dosing monitoring mV (mv max dostime br) | Firmware | number | min | 0 … 999 | 120 | ja | – | – | both |
 | `4.3057` | `mv_cal_int` | Kalibrier-Intervall Redox (mV) | Calibration IntervalRedox (mV) | Firmware | number | months | 0 … 60 | 0 | ja | – | – | both |
@@ -221,7 +221,7 @@ Beschriftungen: **2510** aus der Gerätefirmware, **226** aus dem internen Bezei
 | `4.3231` | `salt_current_off` | Min.-Strom (bei 0% Dosierleistung) (salt current off) | Minimum current (at 0% dosing rate) (salt current off) | Firmware | number | mA | 0.0 … 20.0 | 4.0 | ja | – | – | both |
 | `4.3232` | `salt_current_max` | Max.-Strom (bei 100% Dosierleistung) (salt current max) | Maximum current (at 100% dosing rate) (salt current max) | Firmware | number | mA | 0.0 … 20.0 | 20.0 | ja | – | – | both |
 | `4.3233` | `cond_lower_al` | Untere Alarmgrenze Leitfähigkeit | Lower Alarm Conductivity | Firmware | number | mS/cm | 0.0 … 10.0 | 0.0 | ja | ja | ja | both |
-| `4.3234` | `cond_upper_al` | Obere Alarmrenze Leitfähigkeit | Upper Alarm Conductivity | Firmware | number | mS/cm | 0.0 … 10.0 | 1.0 | ja | ja | ja | both |
+| `4.3234` | `cond_upper_al` | Obere Alarmgrenze Leitfähigkeit | Upper Alarm Conductivity | Firmware | number | mS/cm | 0.0 … 10.0 | 1.0 | ja | ja | ja | both |
 | `4.3235` | `cond_cal_value` | Kalibrier-Wert Leitfähigkeit | Calibration value Conductivity | Firmware | number | mS/cm | 0.0 … 10.0 | 0.0 | ja | – | – | both |
 | `4.3236` | `cond_slope` | Zellensteilheit | Cell slope | Firmware | number | mA/mS/cm | 1.0 … 10.0 | 5.0 | ja | – | – | both |
 | `4.3237` | `can_address` | CAN-Geräte-Adresse | CAN address | Firmware | sensor |  | 1 … 1 | 1 | ja | – | – | both |
@@ -787,19 +787,19 @@ Beschriftungen: **2510** aus der Gerätefirmware, **226** aus dem internen Bezei
 | `4.4012` | `cl_cal_signal` | Aktuelles Messsignal Chlor (cl cal signal) | Current Signal Chlorine (cl cal signal) | Firmware | sensor | µA | 0.0 … 2.0 | 0.36 | – | – | – | both |
 | `4.4013` | `cl_upper_cal_signal` | Aktuelles Messsignal Chlor (cl upper cal signal) | Current Signal Chlorine (cl upper cal signal) | Firmware | sensor | µA | 0.0 … 2.0 | 0.36 | – | – | – | both |
 | `4.4014` | `cl_lower_cal_signal` | Aktuelles Messsignal Chlor (cl lower cal signal) | Current Signal Chlorine (cl lower cal signal) | Firmware | sensor | µA | 0.0 … 2.0 | 0.1 | – | – | – | both |
-| `4.4015` | `br` | Br (br) | Br (br) | Firmware | sensor | mg/l | 0.0 … 9.99 | 0.6 | – | ja | ja | both |
+| `4.4015` | `br` | Brom | Bromine | Firmware | sensor | mg/l | 0.0 … 9.99 | 0.6 | – | ja | ja | both |
 | `4.4016` | `br_cal_var` | Aktueller Messwert Brom (br cal var) | Current Value Bromine (br cal var) | Firmware | sensor | mg/l | 0.0 … 9.99 | 0.65 | – | – | – | both |
 | `4.4017` | `br_upper_cal_var` | Aktueller Messwert Brom (br upper cal var) | Current Value Bromine (br upper cal var) | Firmware | sensor | mg/l | 0.0 … 9.99 | 0.65 | – | – | – | both |
 | `4.4018` | `br_lower_cal_var` | Aktueller Messwert Brom (br lower cal var) | Current Value Bromine (br lower cal var) | Firmware | sensor | mg/l | 0.0 … 9.99 | 0.0 | – | – | – | both |
 | `4.4019` | `br_cal_signal` | Aktuelles Messsignal Brom (br cal signal) | Current Signal Bromine (br cal signal) | Firmware | sensor | µA | 0.0 … 2.0 | 0.36 | – | – | – | both |
 | `4.4020` | `br_upper_cal_signal` | Aktuelles Messsignal Brom (br upper cal signal) | Current Signal Bromine (br upper cal signal) | Firmware | sensor | µA | 0.0 … 2.0 | 0.36 | – | – | – | both |
 | `4.4021` | `br_lower_cal_signal` | Aktuelles Messsignal Brom (br lower cal signal) | Current Signal Bromine (br lower cal signal) | Firmware | sensor | µA | 0.0 … 2.0 | 0.1 | – | – | – | both |
-| `4.4022` | `redox` | mV | mV | Firmware | sensor | mV | 0 … 999 | 640 | – | ja | ja | both |
+| `4.4022` | `redox` | Redox | Redox | Firmware | sensor | mV | 0 … 999 | 640 | – | ja | ja | both |
 | `4.4023` | `mv_cal_var` | Aktueller Messwert mV (Redox) | Current Value mV | Firmware | sensor | mV | 0 … 999 | 650 | – | – | – | both |
-| `4.4024` | `o2` | O2 (o2) | O2 (o2) | Firmware | sensor | l | 0.0 … 10.0 | 1.5 | – | ja | ja | both |
+| `4.4024` | `o2` | O2 (BayroSoft) | O2 (BayroSoft) | Firmware | sensor | l | 0.0 … 10.0 | 1.5 | – | ja | ja | both |
 | `4.4025` | `o2_current_dos_total` | Gesamtmenge | Total amount | Firmware | sensor | l | 0.0 … 10.0 | 1.5 | – | – | – | both |
 | `4.4026` | `o2_current_dos_rest` | Restmenge | Rem. amount | Firmware | sensor | l | 0.0 … 10.0 | 1.5 | – | – | – | both |
-| `4.4027` | `o2_dosed_amount` | O2 (o2 dosed amount) | O2 (o2 dosed amount) | Firmware | sensor | l | 0.0 … 10.0 | 0.0 | – | ja | ja | both |
+| `4.4027` | `o2_dosed_amount` | O2 dosierte Menge | O2 dosed amount | Firmware | sensor | l | 0.0 … 10.0 | 0.0 | – | ja | ja | both |
 | `4.4028` | `o2_remaining_time` | Restzeit (o2 remaining time) | Remaining Time (o2 remaining time) | Firmware | sensor | min | 0 … 100 | 15 | – | – | – | both |
 | `4.4029` | `o2_t_1` | Temperatur-Mittelwert (1/3) | Average Temp. 1/3 | Firmware | sensor | °C | 10.0 … 50.0 | 25.0 | – | – | – | both |
 | `4.4030` | `o2_t_2` | Temperatur-Mittelwert (2/3) | Average Temp. 2/3 | Firmware | sensor | °C | 10.0 … 50.0 | 25.0 | – | – | – | both |
@@ -841,13 +841,13 @@ Beschriftungen: **2510** aus der Gerätefirmware, **226** aus dem internen Bezei
 | `4.4066` | `hw_cal_t3_0` | T3 25.0 (1000 Ohm) | T3 25.0 (1000 Ohm) | Firmware | sensor | °C | 10.0 … 50.0 | 0.0 | – | – | – | both |
 | `4.4067` | `hw_cal_t3_25` | T3 37.0 (1100 Ohm) | T3 37.0 (1100 Ohm) | Firmware | sensor | °C | 10.0 … 50.0 | 25.0 | – | – | – | both |
 | `4.4068` | `hw_cal_t3_50` | T3 50.0 (1200 Ohm) | T3 50.0 (1200 Ohm) | Firmware | sensor | °C | 10.0 … 50.0 | 50.0 | – | – | – | both |
-| `4.4069` | `t2` | T2 | T2 | Firmware | sensor | °C | -20.0 … 50.0 | 25.0 | – | ja | ja | both |
+| `4.4069` | `t2` | Temperatur T2 | Temperature T2 | Firmware | sensor | °C | -20.0 … 50.0 | 25.0 | – | ja | ja | both |
 | `4.4070` | `t2_cal_var` | Aktuelle Temperatur T2 | Current value T2 | Firmware | sensor | °C | -20.0 … 50.0 | 25.0 | – | – | – | both |
-| `4.4071` | `t3` | T3 | T3 | Firmware | sensor | °C | -20.0 … 99.9 | 25.0 | – | ja | ja | both |
+| `4.4071` | `t3` | Temperatur T3 | Temperature T3 | Firmware | sensor | °C | -20.0 … 99.9 | 25.0 | – | ja | ja | both |
 | `4.4072` | `t3_cal_var` | Aktuelle Temperatur T3 | Current value T3 | Firmware | sensor | °C | -20.0 … 99.9 | 25.0 | – | – | – | both |
 | `4.4073` | `cl1` | Akt. Messwert Cl x1 | Current Value Chlorine x1 | Firmware | sensor | mg/l | 0.0 … 9.99 | 0.65 | – | – | – | both |
 | `4.4074` | `cl1_cal_signal` | Akt. Messsignal Cl x1 | Current Signal Chlorine x1 | Firmware | sensor | µA | 0.0 … 2.0 | 0.36 | – | – | – | both |
-| `4.4075` | `cond` | Aktueller Messwert Leitfähigkeit | Current Value Conductivity | Firmware | sensor | mS/cm | 0.0 … 20.0 | 5.0 | – | ja | ja | both |
+| `4.4075` | `cond` | Leitfähigkeit | Conductivity | Firmware | sensor | mS/cm | 0.0 … 20.0 | 5.0 | – | ja | ja | both |
 | `4.4076` | `cond_cal_signal` | Aktuelles Messsignal Leitfähigkeit | Current Signal Conductivity | Firmware | sensor | mA | 0.0 … 20.0 | 0.0 | – | – | – | both |
 | `4.4077` | `o2_current` | O2 (o2 current) | O2 (o2 current) | Firmware | sensor | l | 0.0 … 99.9 | 2.0 | – | – | – | both |
 | `4.4078` | `mode_out1` | Betriebsart OUT 1 | Operation mode OUT 1 | Firmware | sensor |  | 0 … 4 | 0 | – | – | – | both |
@@ -878,10 +878,10 @@ Beschriftungen: **2510** aus der Gerätefirmware, **226** aus dem internen Bezei
 | `4.4103` | `t_cal_var` | Aktuelle Temperatur T | Current Temperature T | Firmware | sensor | °C | -20.0 … 50.0 | 25.0 | – | – | – | both |
 | `4.4104` | `o2_dosed_amount_scale` | Dosierte Menge (o2 dosed amount scale) | Dosed amount (o2 dosed amount scale) | Firmware | sensor | l | 0.0 … 10.0 | 0.0 | – | – | – | both |
 | `4.4105` | `clt_cal_signal` | Aktuelles Messsignal Gesamtchlor | Current Signal Total Chlorine | Firmware | sensor | mA | 0.0 … 200.0 | 7.2 | – | – | – | both |
-| `4.4106` | `clt` | Cl-T | Cl-T | Firmware | sensor | mg/l | 0.0 … 10.0 | 0.7 | – | ja | ja | both |
+| `4.4106` | `clt` | Gesamtchlor | Total chlorine | Firmware | sensor | mg/l | 0.0 … 10.0 | 0.7 | – | ja | ja | both |
 | `4.4107` | `clt_cal_var` | Aktueller Messwert Gesamtchlor | Current Value Total Chlorine | Firmware | sensor | mg/l | 0.0 … 10.0 | 0.7 | – | – | – | both |
 | `4.4108` | `clc` | CLC-Modul | CLC module | abgeleitet | sensor | mg/l | 0.0 … 10.0 | 0.2 | – | ja | ja | both |
-| `4.4109` | `cl_act` | Cl act. | Cl act. | Firmware | sensor | mg/l | 0.0 … 10.0 | 0.6 | – | ja | ja | both |
+| `4.4109` | `cl_act` | Aktives Chlor | Active chlorine | Firmware | sensor | mg/l | 0.0 … 10.0 | 0.6 | – | ja | ja | both |
 | `4.4110` | `mode_out5` | Betriebsart OUT 5 | Operation mode OUT 5 | Firmware | sensor |  | 0 … 4 | 0 | – | – | – | both |
 | `4.4111` | `status_out5` | Status OUT 5 | Status OUT 5 | Firmware | sensor |  | 0 … 4 | 0 | – | – | – | both |
 | `4.4112` | `mode_out6` | Betriebsart OUT 6 | Operation mode OUT 6 | Firmware | sensor |  | 0 … 4 | 0 | – | – | – | both |
@@ -896,15 +896,15 @@ Beschriftungen: **2510** aus der Gerätefirmware, **226** aus dem internen Bezei
 | `4.4121` | `status_out10` | Status OUT 10 | Status OUT 10 | Firmware | sensor |  | 0 … 4 | 0 | – | – | – | both |
 | `4.4122` | `mode_salt_level` | Betriebsart salt level | Operation mode salt level | Firmware | sensor |  | 0 … 4 | 0 | – | – | – | both |
 | `4.4123` | `status_salt_level` | Status salt level | Status salt level | Firmware | sensor |  | 0 … 4 | 0 | – | – | – | both |
-| `4.4124` | `salt_level` | Aktueller Salz-Gehalt (NaCl) | Current level of Salt (NaCl) | Firmware | sensor | g/l | 0.0 … 15.0 | 3.0 | – | ja | ja | both |
+| `4.4124` | `salt_level` | Salzgehalt | Salt level | Firmware | sensor | g/l | 0.0 … 15.0 | 3.0 | – | ja | ja | both |
 | `4.4125` | `salt_amount` | Fehlende Salzmenge | Missing salt amount for desired level | Firmware | sensor | kg | 0 … 200 | 0 | – | – | – | both |
 | `4.4126` | `sig_plugin0` | Signal Plugin 0 | Signal Plugin 0 | Firmware | sensor | mV | 0 … 3300 | 0 | – | – | – | both |
 | `4.4127` | `sig_plugin1` | Signal Plugin 1 | Signal Plugin 1 | Firmware | sensor | mV | 0 … 3300 | 0 | – | – | – | both |
 | `4.4128` | `sig_plugin2` | Signal Plugin 2 | Signal Plugin 2 | Firmware | sensor | mV | 0 … 3300 | 0 | – | – | – | both |
-| `4.4129` | `btc_level` | Aktuell gemessener Füllstand (btc level) | Measured water level (btc level) | Firmware | sensor | cm | 0 … 200 | 50 | – | ja | ja | both |
+| `4.4129` | `btc_level` | Schwallwasserbehälter Füllstand | Balance tank level | Firmware | sensor | cm | 0 … 200 | 50 | – | ja | ja | both |
 | `4.4130` | `btc_cal_var` | Aktuell gemessener Füllstand (btc cal var) | Measured water level (btc cal var) | Firmware | sensor | cm | 0 … 200 | 50 | – | – | – | both |
 | `4.4131` | `btc_cal_signal` | Aktuelles Signal vom Füllstandssensor | Current level probe signal | Firmware | sensor | mA | 0.0 … 2.0 | 4.5 | – | – | – | both |
-| `4.4132` | `no_of_active_alarms` | Number of active alarms | Number of active alarms | Firmware | sensor |  | 0 … 100 | 0 | – | ja | ja | both |
+| `4.4132` | `no_of_active_alarms` | Anzahl aktiver Alarme | Number of active alarms | Firmware | sensor |  | 0 … 100 | 0 | – | ja | ja | both |
 | `4.4133` | `mqtt_test_messages` | MQTT-Testnachrichten | MQTT test messages | abgeleitet | sensor |  | 0 … 20 | 0 | – | ja | ja | both |
 | `5.5001` | `al_cfg_quitt_flow_analyt` | Quittierung Flow-Alarm (al cfg quitt flow analyt) | Acknowledge Flow Alarm (al cfg quitt flow analyt) | Firmware | select |  |  | 7007 | ja | – | – | both |
 | `5.5002` | `al_cfg_quitt_flow_pm` | Quittierung Flow-Alarm (al cfg quitt flow pm) | Acknowledge Flow Alarm (al cfg quitt flow pm) | Firmware | select |  |  | 7007 | ja | – | – | both |
@@ -946,17 +946,17 @@ Beschriftungen: **2510** aus der Gerätefirmware, **226** aus dem internen Bezei
 | `5.5038` | `t2_sensor` | Temperatur-Sensor T2 [4] (-20°C-50°C) | Temperature Sensor T2 [4] (-20°C-50°C) | Firmware | select |  |  | 7157 | ja | – | – | both |
 | `5.5039` | `t3_sensor` | Temperatur-Sensor T3 [5] (-20°C-99°C) | Temperature Sensor T3 [5] (-20°C-99°C) | Firmware | select |  |  | 7157 | ja | – | – | both |
 | `5.5040` | `cl_br` | Pflegemethode Desinfektion | Care method disinfection | Firmware | select |  |  | 7141 | ja | – | – | both |
-| `5.5041` | `o2_t_comp` | Temperatur-Kompensation | Temperature Compensation | Firmware | select |  |  | 7020 | ja | ja | ja | both |
+| `5.5041` | `o2_t_comp` | O2 Temperatur-Kompensation | O2 temperature compensation | Firmware | select |  |  | 7020 | ja | ja | ja | both |
 | `5.5042` | `o2_6s_dos` | 6s-Dosierung | 6s Dosing | Firmware | switch |  |  | 7005 | ja | – | – | both |
 | `5.5043` | `o2_dos_day` | Haupt-Dosiertag O2 (BayroSoft) | Dosing Day O2 (BayroSoft) | Firmware | select |  |  | 7026 | ja | – | – | both |
 | `5.5044` | `o2_addon_days` | Wochentage | Days of Week | Firmware | sensor |  |  | 7546 | ja | – | – | both |
 | `5.5045` | `o2_manual_dos_config` | Hand-Dosiermenge | Manual Dosing Amount | Firmware | select |  |  | 7160 | ja | – | – | both |
-| `5.5046` | `out1_day_of_week_1` | Wochentage (1) (Ausgang 1) | Days of the Week (1) (Output 1) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5047` | `out1_day_of_week_2` | Wochentage (2) (Ausgang 1) | Days of the Week (2) (Output 1) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5048` | `out1_day_of_week_3` | Wochentage (3) (Ausgang 1) | Days of the Week (3) (Output 1) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5049` | `out2_day_of_week_1` | Wochentage (1) (Ausgang 2) | Days of the Week (1) (Output 2) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5050` | `out2_day_of_week_2` | Wochentage (2) (Ausgang 2) | Days of the Week (2) (Output 2) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5051` | `out2_day_of_week_3` | Wochentage (3) (Ausgang 2) | Days of the Week (3) (Output 2) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
+| `5.5046` | `out1_day_of_week_1` | Ausgang 1 Zeitschaltuhr 1: Wochentage | Output 1 timer 1: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5047` | `out1_day_of_week_2` | Ausgang 1 Zeitschaltuhr 2: Wochentage | Output 1 timer 2: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5048` | `out1_day_of_week_3` | Ausgang 1 Zeitschaltuhr 3: Wochentage | Output 1 timer 3: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5049` | `out2_day_of_week_1` | Ausgang 2 Zeitschaltuhr 1: Wochentage | Output 2 timer 1: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5050` | `out2_day_of_week_2` | Ausgang 2 Zeitschaltuhr 2: Wochentage | Output 2 timer 2: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5051` | `out2_day_of_week_3` | Ausgang 2 Zeitschaltuhr 3: Wochentage | Output 2 timer 3: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
 | `5.5052` | `out1_mode` | Betriebsart (Ausgang 1) [5.5052] | Mode of Operation (Output 1) [5.5052] | Firmware | select |  |  | 7006 | ja | – | – | both |
 | `5.5053` | `out2_mode` | Betriebsart (Ausgang 2) [5.5053] | Mode of Operation (Output 2) [5.5053] | Firmware | select |  |  | 7006 | ja | – | – | both |
 | `5.5054` | `out1_flow_blocking` | Blockierung bei fehlendem Durchfluss (Ausgang 1) | Blocked if missing flow (Output 1) | Firmware | switch |  |  | 7003 | ja | – | – | both |
@@ -1023,12 +1023,12 @@ Beschriftungen: **2510** aus der Gerätefirmware, **226** aus dem internen Bezei
 | `5.5115` | `select_config_on_usb` | Auswahl der Konfiguration | Select Configuration | Firmware | select |  |  | 7212 | ja | – | – | both |
 | `5.5116` | `graph_store_period` | Automatischer Speicher-Zyklus | Automatic storage cycle | Firmware | select |  |  | 7203 | ja | – | – | both |
 | `5.5117` | `user_image_to_be_replaced` | Zu ersetzendes Hintergrundbild | Background image to be replaced | Firmware | select |  |  | 7213 | ja | – | – | both |
-| `5.5118` | `out3_day_of_week_1` | Wochentage (1) (Ausgang 3) | Days of the Week (1) (Output 3) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5119` | `out3_day_of_week_2` | Wochentage (2) (Ausgang 3) | Days of the Week (2) (Output 3) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5120` | `out3_day_of_week_3` | Wochentage (3) (Ausgang 3) | Days of the Week (3) (Output 3) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5121` | `out4_day_of_week_1` | Wochentage (1) (Ausgang 4) | Days of the Week (1) (Output 4) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5122` | `out4_day_of_week_2` | Wochentage (2) (Ausgang 4) | Days of the Week (2) (Output 4) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5123` | `out4_day_of_week_3` | Wochentage (3) (Ausgang 4) | Days of the Week (3) (Output 4) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
+| `5.5118` | `out3_day_of_week_1` | Ausgang 3 Zeitschaltuhr 1: Wochentage | Output 3 timer 1: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5119` | `out3_day_of_week_2` | Ausgang 3 Zeitschaltuhr 2: Wochentage | Output 3 timer 2: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5120` | `out3_day_of_week_3` | Ausgang 3 Zeitschaltuhr 3: Wochentage | Output 3 timer 3: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5121` | `out4_day_of_week_1` | Ausgang 4 Zeitschaltuhr 1: Wochentage | Output 4 timer 1: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5122` | `out4_day_of_week_2` | Ausgang 4 Zeitschaltuhr 2: Wochentage | Output 4 timer 2: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5123` | `out4_day_of_week_3` | Ausgang 4 Zeitschaltuhr 3: Wochentage | Output 4 timer 3: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
 | `5.5124` | `out3_mode` | Betriebsart (Ausgang 3) [5.5124] | Mode of Operation (Output 3) [5.5124] | Firmware | select |  |  | 7006 | ja | – | – | both |
 | `5.5125` | `out4_mode` | Betriebsart (Ausgang 4) [5.5125] | Mode of Operation (Output 4) [5.5125] | Firmware | select |  |  | 7006 | ja | – | – | both |
 | `5.5126` | `out3_flow_blocking` | Blockierung bei fehlendem Durchfluss (Ausgang 3) | Blocked if missing flow (Output 3) | Firmware | switch |  |  | 7003 | ja | – | – | both |
@@ -1089,12 +1089,12 @@ Beschriftungen: **2510** aus der Gerätefirmware, **226** aus dem internen Bezei
 | `5.5181` | `pump_button1` | Funktion des externen Tasters 1 | External push button 1 function | Firmware | select |  |  | 7296 | ja | – | – | both |
 | `5.5182` | `pump_control` | Ansteuerung der Filter-Pumpe | Filter pump control interface | Firmware | select |  |  | 7243 | ja | – | – | both |
 | `5.5183` | `pump_current_out` | Stromausgang Filterpumpe | Used current output filter pump | Firmware | select |  |  | 7238 | ja | – | – | both |
-| `5.5184` | `pump_mode_1` | Betriebsart der Filterpumpe (1) | Filter pump mode (1) | Firmware | select |  |  | 7240 | ja | ja | ja | both |
-| `5.5185` | `pump_mode_2` | Betriebsart der Filterpumpe (2) | Filter pump mode (2) | Firmware | select |  |  | 7240 | ja | ja | ja | both |
-| `5.5186` | `pump_mode_3` | Betriebsart der Filterpumpe (3) | Filter pump mode (3) | Firmware | select |  |  | 7240 | ja | ja | ja | both |
-| `5.5187` | `pump_mode_4` | Betriebsart der Filterpumpe (4) | Filter pump mode (4) | Firmware | select |  |  | 7240 | ja | ja | ja | both |
-| `5.5188` | `pump_mode_5` | Betriebsart der Filterpumpe (5) | Filter pump mode (5) | Firmware | select |  |  | 7240 | ja | ja | ja | both |
-| `5.5189` | `pump_mode_6` | Betriebsart der Filterpumpe (6) | Filter pump mode (6) | Firmware | select |  |  | 7240 | ja | ja | ja | both |
+| `5.5184` | `pump_mode_1` | Filterpumpe Zeitschaltuhr 1: Betriebsart | Filter pump timer 1: mode | Firmware | select |  |  | 7240 | ja | ja | ja | both |
+| `5.5185` | `pump_mode_2` | Filterpumpe Zeitschaltuhr 2: Betriebsart | Filter pump timer 2: mode | Firmware | select |  |  | 7240 | ja | ja | ja | both |
+| `5.5186` | `pump_mode_3` | Filterpumpe Zeitschaltuhr 3: Betriebsart | Filter pump timer 3: mode | Firmware | select |  |  | 7240 | ja | ja | ja | both |
+| `5.5187` | `pump_mode_4` | Filterpumpe Zeitschaltuhr 4: Betriebsart | Filter pump timer 4: mode | Firmware | select |  |  | 7240 | ja | ja | ja | both |
+| `5.5188` | `pump_mode_5` | Filterpumpe Zeitschaltuhr 5: Betriebsart | Filter pump timer 5: mode | Firmware | select |  |  | 7240 | ja | ja | ja | both |
+| `5.5189` | `pump_mode_6` | Filterpumpe Zeitschaltuhr 6: Betriebsart | Filter pump timer 6: mode | Firmware | select |  |  | 7240 | ja | ja | ja | both |
 | `5.5190` | `eco_active` | Eco-Betrieb (eco active) | Eco mode (eco active) | Firmware | switch |  |  | 7006 | ja | – | – | both |
 | `5.5191` | `eco_mode` | Betriebsart Eco-Betrieb (eco mode) | Eco Mode Mode of Operation | Firmware | select |  |  | 7006 | ja | – | – | both |
 | `5.5192` | `eco_on_off_x` | Eco-Betrieb (eco on off x) | Eco mode (eco on off x) | Firmware | switch |  |  | 7001 | ja | – | – | both |
@@ -1108,19 +1108,19 @@ Beschriftungen: **2510** aus der Gerätefirmware, **226** aus dem internen Bezei
 | `5.5200` | `flock_day_of_week_1` | Wochentage (1) (flock day of week 1) | Days of the Week (1) (flock day of week 1) | Firmware | sensor |  |  | 7546 | ja | – | – | both |
 | `5.5201` | `flock_day_of_week_2` | Wochentage (2) (flock day of week 2) | Days of Week (2) | Firmware | sensor |  |  | 7546 | ja | – | – | both |
 | `5.5202` | `flock_day_of_week_3` | Wochentage (3) (flock day of week 3) | Days of the Week (3) (flock day of week 3) | Firmware | sensor |  |  | 7546 | ja | – | – | both |
-| `5.5203` | `pump_day_of_week_1` | Wochentage (1) (pump day of week 1) | Days of the Week (1) (pump day of week 1) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5204` | `pump_day_of_week_2` | Wochentage (2) (pump day of week 2) | Days of the Week (2) (pump day of week 2) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5205` | `pump_day_of_week_3` | Wochentage (3) (pump day of week 3) | Days of the Week (3) (pump day of week 3) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5206` | `pump_day_of_week_4` | Wochentage (4) (pump day of week 4) | Days of the Week (4) (pump day of week 4) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5207` | `pump_day_of_week_5` | Wochentage (5) (pump day of week 5) | Days of the Week (5) (pump day of week 5) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5208` | `pump_day_of_week_6` | Wochentage (6) (pump day of week 6) | Days of the Week (6) (pump day of week 6) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
+| `5.5203` | `pump_day_of_week_1` | Filterpumpe Zeitschaltuhr 1: Wochentage | Filter pump timer 1: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5204` | `pump_day_of_week_2` | Filterpumpe Zeitschaltuhr 2: Wochentage | Filter pump timer 2: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5205` | `pump_day_of_week_3` | Filterpumpe Zeitschaltuhr 3: Wochentage | Filter pump timer 3: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5206` | `pump_day_of_week_4` | Filterpumpe Zeitschaltuhr 4: Wochentage | Filter pump timer 4: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5207` | `pump_day_of_week_5` | Filterpumpe Zeitschaltuhr 5: Wochentage | Filter pump timer 5: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5208` | `pump_day_of_week_6` | Filterpumpe Zeitschaltuhr 6: Wochentage | Filter pump timer 6: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
 | `5.5209` | `eco_day_of_week_1` | Wochentage (1) (eco day of week 1) | Days of the Week (1) (eco day of week 1) | Firmware | sensor |  |  | 7546 | ja | – | – | both |
 | `5.5210` | `eco_day_of_week_2` | Wochentage (2) (eco day of week 2) | Days of the Week (2) (eco day of week 2) | Firmware | sensor |  |  | 7546 | ja | – | – | both |
 | `5.5211` | `eco_day_of_week_3` | Wochentage (3) (eco day of week 3) | Days of the Week (3) (eco day of week 3) | Firmware | sensor |  |  | 7546 | ja | – | – | both |
 | `5.5212` | `heating_active` | Beckenheizung | Use Heating | Firmware | switch |  |  | 7006 | ja | – | – | both |
 | `5.5213` | `heating_mode` | Betriebsart Beckenheizung | Heating Mode of Operation | Firmware | select |  |  | 7006 | ja | ja | ja | both |
 | `5.5214` | `heating_on_off_x` | Heizung (heating on off x) | Heating (heating on off x) | Firmware | switch |  |  | 7001 | ja | – | – | both |
-| `5.5215` | `heating_t_input` | Temperatur-Eingang Becken (heating t input) | Pool temperature input (heating t input) | Firmware | select |  |  | 7260 | ja | ja | ja | both |
+| `5.5215` | `heating_t_input` | Heizung: Temperatur-Eingang Becken | Heating: pool temperature input | Firmware | select |  |  | 7260 | ja | ja | ja | both |
 | `5.5216` | `heating_on_output` | Relais-Ausgang 'Heizen' (heating on output) | Relay output 'Heating' | Firmware | select |  |  | 7292 | ja | – | – | both |
 | `5.5217` | `heating_off_output` | Relais-Ausgang 'Nicht heizen' (heating off output) | Relay output 'No heating' (heating off output) | Firmware | select |  |  | 7292 | ja | – | – | both |
 | `5.5218` | `heating_switch_input` | Externer Schalter (Heizung) | External switch (Heating) | Firmware | select |  |  | 7231 | ja | – | – | both |
@@ -1224,9 +1224,9 @@ Beschriftungen: **2510** aus der Gerätefirmware, **226** aus dem internen Bezei
 | `5.5316` | `out1_blocking_output` | Blockierung durch Ausgang (Ausgang 1) | Blocking by output (Output 1) | Firmware | select |  |  | 7292 | ja | – | – | both |
 | `5.5317` | `out1_blocking_input_state` | Blockierung wenn… (Ausgang 1) [5.5317] | Blocked if… (Output 1) [5.5317] | Firmware | select |  |  | 7288 | ja | – | – | both |
 | `5.5318` | `out1_blocking_output_state` | Blockierung wenn… (Ausgang 1) [5.5318] | Blocked if… (Output 1) [5.5318] | Firmware | select |  |  | 7291 | ja | – | – | both |
-| `5.5319` | `out1_day_of_week_4` | Wochentage (4) (Ausgang 1) | Days of the Week (4) (Output 1) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5320` | `out1_day_of_week_5` | Wochentage (5) (Ausgang 1) | Days of the Week (5) (Output 1) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5321` | `out1_day_of_week_6` | Wochentage (6) (Ausgang 1) | Days of the Week (6) (Output 1) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
+| `5.5319` | `out1_day_of_week_4` | Ausgang 1 Zeitschaltuhr 4: Wochentage | Output 1 timer 4: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5320` | `out1_day_of_week_5` | Ausgang 1 Zeitschaltuhr 5: Wochentage | Output 1 timer 5: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5321` | `out1_day_of_week_6` | Ausgang 1 Zeitschaltuhr 6: Wochentage | Output 1 timer 6: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
 | `5.5322` | `out1_4_interval` | Intervall-Betrieb (4) (Ausgang 1) | Interval mode (4) (Output 1) | Firmware | switch |  |  | 7006 | ja | – | – | both |
 | `5.5323` | `out1_5_interval` | Intervall-Betrieb (5) (Ausgang 1) | Interval mode (5) (Output 1) | Firmware | switch |  |  | 7006 | ja | – | – | both |
 | `5.5324` | `out1_6_interval` | Intervall-Betrieb (6) (Ausgang 1) | Interval mode (6) (Output 1) | Firmware | switch |  |  | 7006 | ja | – | – | both |
@@ -1237,9 +1237,9 @@ Beschriftungen: **2510** aus der Gerätefirmware, **226** aus dem internen Bezei
 | `5.5329` | `out2_blocking_output` | Blockierung durch Ausgang (Ausgang 2) | Blocking by output (Output 2) | Firmware | select |  |  | 7292 | ja | – | – | both |
 | `5.5330` | `out2_blocking_input_state` | Blockierung wenn… (Ausgang 2) [5.5330] | Blocked if… (Output 2) [5.5330] | Firmware | select |  |  | 7288 | ja | – | – | both |
 | `5.5331` | `out2_blocking_output_state` | Blockierung wenn… (Ausgang 2) [5.5331] | Blocked if… (Output 2) [5.5331] | Firmware | select |  |  | 7291 | ja | – | – | both |
-| `5.5332` | `out2_day_of_week_4` | Wochentage (4) (Ausgang 2) | Days of the Week (4) (Output 2) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5333` | `out2_day_of_week_5` | Wochentage (5) (Ausgang 2) | Days of the Week (5) (Output 2) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5334` | `out2_day_of_week_6` | Wochentage (6) (Ausgang 2) | Days of the Week (6) (Output 2) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
+| `5.5332` | `out2_day_of_week_4` | Ausgang 2 Zeitschaltuhr 4: Wochentage | Output 2 timer 4: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5333` | `out2_day_of_week_5` | Ausgang 2 Zeitschaltuhr 5: Wochentage | Output 2 timer 5: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5334` | `out2_day_of_week_6` | Ausgang 2 Zeitschaltuhr 6: Wochentage | Output 2 timer 6: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
 | `5.5335` | `out2_4_interval` | Intervall-Betrieb (4) (Ausgang 2) | Interval mode (4) (Output 2) | Firmware | switch |  |  | 7006 | ja | – | – | both |
 | `5.5336` | `out2_5_interval` | Intervall-Betrieb (5) (Ausgang 2) | Interval mode (5) (Output 2) | Firmware | switch |  |  | 7006 | ja | – | – | both |
 | `5.5337` | `out2_6_interval` | Intervall-Betrieb (6) (Ausgang 2) | Interval mode (6) (Output 2) | Firmware | switch |  |  | 7006 | ja | – | – | both |
@@ -1250,9 +1250,9 @@ Beschriftungen: **2510** aus der Gerätefirmware, **226** aus dem internen Bezei
 | `5.5342` | `out3_blocking_output` | Blockierung durch Ausgang (Ausgang 3) | Blocking by output (Output 3) | Firmware | select |  |  | 7292 | ja | – | – | both |
 | `5.5343` | `out3_blocking_input_state` | Blockierung wenn… (Ausgang 3) [5.5343] | Blocked if… (Output 3) [5.5343] | Firmware | select |  |  | 7288 | ja | – | – | both |
 | `5.5344` | `out3_blocking_output_state` | Blockierung wenn… (Ausgang 3) [5.5344] | Blocked if… (Output 3) [5.5344] | Firmware | select |  |  | 7291 | ja | – | – | both |
-| `5.5345` | `out3_day_of_week_4` | Wochentage (4) (Ausgang 3) | Days of the Week (4) (Output 3) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5346` | `out3_day_of_week_5` | Wochentage (5) (Ausgang 3) | Days of the Week (5) (Output 3) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5347` | `out3_day_of_week_6` | Wochentage (6) (Ausgang 3) | Days of the Week (6) (Output 3) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
+| `5.5345` | `out3_day_of_week_4` | Ausgang 3 Zeitschaltuhr 4: Wochentage | Output 3 timer 4: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5346` | `out3_day_of_week_5` | Ausgang 3 Zeitschaltuhr 5: Wochentage | Output 3 timer 5: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5347` | `out3_day_of_week_6` | Ausgang 3 Zeitschaltuhr 6: Wochentage | Output 3 timer 6: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
 | `5.5348` | `out3_4_interval` | Intervall-Betrieb (4) (Ausgang 3) | Interval mode (4) (Output 3) | Firmware | switch |  |  | 7006 | ja | – | – | both |
 | `5.5349` | `out3_5_interval` | Intervall-Betrieb (5) (Ausgang 3) | Interval mode (5) (Output 3) | Firmware | switch |  |  | 7006 | ja | – | – | both |
 | `5.5350` | `out3_6_interval` | Intervall-Betrieb (6) (Ausgang 3) | Interval mode (6) (Output 3) | Firmware | switch |  |  | 7006 | ja | – | – | both |
@@ -1263,9 +1263,9 @@ Beschriftungen: **2510** aus der Gerätefirmware, **226** aus dem internen Bezei
 | `5.5355` | `out4_blocking_output` | Blockierung durch Ausgang (Ausgang 4) | Blocking by output (Output 4) | Firmware | select |  |  | 7292 | ja | – | – | both |
 | `5.5356` | `out4_blocking_input_state` | Blockierung wenn… (Ausgang 4) [5.5356] | Blocked if… (Output 4) [5.5356] | Firmware | select |  |  | 7288 | ja | – | – | both |
 | `5.5357` | `out4_blocking_output_state` | Blockierung wenn… (Ausgang 4) [5.5357] | Blocked if… (Output 4) [5.5357] | Firmware | select |  |  | 7291 | ja | – | – | both |
-| `5.5358` | `out4_day_of_week_4` | Wochentage (4) (Ausgang 4) | Days of the Week (4) (Output 4) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5359` | `out4_day_of_week_5` | Wochentage (5) (Ausgang 4) | Days of the Week (5) (Output 4) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5360` | `out4_day_of_week_6` | Wochentage (6) (Ausgang 4) | Days of the Week (6) (Output 4) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
+| `5.5358` | `out4_day_of_week_4` | Ausgang 4 Zeitschaltuhr 4: Wochentage | Output 4 timer 4: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5359` | `out4_day_of_week_5` | Ausgang 4 Zeitschaltuhr 5: Wochentage | Output 4 timer 5: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5360` | `out4_day_of_week_6` | Ausgang 4 Zeitschaltuhr 6: Wochentage | Output 4 timer 6: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
 | `5.5361` | `out4_4_interval` | Intervall-Betrieb (4) (Ausgang 4) | Interval mode (4) (Output 4) | Firmware | switch |  |  | 7006 | ja | – | – | both |
 | `5.5362` | `out4_5_interval` | Intervall-Betrieb (5) (Ausgang 4) | Interval mode (5) (Output 4) | Firmware | switch |  |  | 7006 | ja | – | – | both |
 | `5.5363` | `out4_6_interval` | Intervall-Betrieb (6) (Ausgang 4) | Interval mode (6) (Output 4) | Firmware | switch |  |  | 7006 | ja | – | – | both |
@@ -1338,10 +1338,10 @@ Beschriftungen: **2510** aus der Gerätefirmware, **226** aus dem internen Bezei
 | `5.5430` | `pump_normal_high` | Betriebsart Filterpumpe (pump normal high) | Filter pump Mode of Operation (pump normal high) | Firmware | select |  |  | 7393 | ja | – | – | both |
 | `5.5431` | `pump_eco` | Betriebsart Filterpumpe (pump eco) | Filter pump Mode of Operation (pump eco) | Firmware | select |  |  | 7393 | ja | – | – | both |
 | `5.5432` | `pump_normal` | Betriebsart Filterpumpe (pump normal) | Filter pump Mode of Operation (pump normal) | Firmware | select |  |  | 7393 | ja | – | – | both |
-| `5.5433` | `out1_buttons` | Betriebsart (Ausgang 1) [5.5433] | Mode of Operation (Output 1) [5.5433] | Firmware | select |  |  | 7407 | ja | ja | ja | both |
-| `5.5434` | `out2_buttons` | Betriebsart (Ausgang 2) [5.5434] | Mode of Operation (Output 2) [5.5434] | Firmware | select |  |  | 7407 | ja | ja | ja | both |
-| `5.5435` | `out3_buttons` | Betriebsart (Ausgang 3) [5.5435] | Mode of Operation (Output 3) [5.5435] | Firmware | select |  |  | 7407 | ja | ja | ja | both |
-| `5.5436` | `out4_buttons` | Betriebsart (Ausgang 4) [5.5436] | Mode of Operation (Output 4) [5.5436] | Firmware | select |  |  | 7407 | ja | ja | ja | both |
+| `5.5433` | `out1_buttons` | Ausgang 1 Betriebsart | Output 1 mode | Firmware | select |  |  | 7407 | ja | ja | ja | both |
+| `5.5434` | `out2_buttons` | Ausgang 2 Betriebsart | Output 2 mode | Firmware | select |  |  | 7407 | ja | ja | ja | both |
+| `5.5435` | `out3_buttons` | Ausgang 3 Betriebsart | Output 3 mode | Firmware | select |  |  | 7407 | ja | ja | ja | both |
+| `5.5436` | `out4_buttons` | Ausgang 4 Betriebsart | Output 4 mode | Firmware | select |  |  | 7407 | ja | ja | ja | both |
 | `5.5437` | `flock_buttons` | Betriebsart Flockmatic (flock buttons) | Flockmatic Mode of Operation (flock buttons) | Firmware | select |  |  | 7407 | ja | – | – | both |
 | `5.5438` | `menu_filter_pump_code` | Code für Menü Filterpumpe | Code for filter pump menu | Firmware | switch |  |  | 7003 | ja | – | – | both |
 | `5.5439` | `pump_buttons_in_context_menu` | Schnell-Schaltflächen im Kontext-Menü (pump buttons in context menu) | Show Quick Buttons in context menu (pump buttons in context menu) | Firmware | switch |  |  | 7003 | ja | – | – | both |
@@ -1369,7 +1369,7 @@ Beschriftungen: **2510** aus der Gerätefirmware, **226** aus dem internen Bezei
 | `5.5461` | `context_menu_user_level` | Benutzer-Level für Kontext-Menüs | User level for context menus | Firmware | select |  |  | 7207 | ja | – | – | both |
 | `5.5462` | `graph_email_cycle` | Übertragungszyklus | Transmission cycle | Firmware | select |  |  | 7006 | ja | – | – | both |
 | `5.5463` | `email_security` | Sicherheit (Verschlüsselung) | Security (encryption) | Firmware | select |  |  | 7431 | ja | – | – | both |
-| `5.5464` | `out4_whirlpool_buttons` | Betriebsart (Ausgang 4) [5.5464] | Mode of Operation (Output 4) [5.5464] | Firmware | select |  |  | 7407 | ja | ja | ja | both |
+| `5.5464` | `out4_whirlpool_buttons` | Ausgang 4 Betriebsart (Whirlpool) | Output 4 mode (Whirlpool) | Firmware | select |  |  | 7407 | ja | ja | ja | both |
 | `5.5465` | `out4_heating_1` | Whirlpool aufheizen (1) | Heat whirlpool (1) | Firmware | switch |  |  | 7004 | ja | – | – | both |
 | `5.5466` | `out4_heating_2` | Whirlpool aufheizen (2) | Heat whirlpool (2) | Firmware | switch |  |  | 7004 | ja | – | – | both |
 | `5.5467` | `out4_heating_3` | Whirlpool aufheizen (3) | Heat whirlpool (3) | Firmware | switch |  |  | 7004 | ja | – | – | both |
@@ -1390,7 +1390,7 @@ Beschriftungen: **2510** aus der Gerätefirmware, **226** aus dem internen Bezei
 | `5.5482` | `pump_switch_on_if_off_3` | Pumpe einschalten, falls aus (pump switch on if off 3) | Switch pump ON, if OFF (pump switch on if off 3) | Firmware | switch |  |  | 7003 | ja | – | – | both |
 | `5.5483` | `heating_on_output_2` | 2. Relais-Ausgang 'Heizen' | 2. Relay output 'Heating' | Firmware | select |  |  | 7292 | ja | – | – | both |
 | `5.5484` | `out5_active` | Verwende (Ausgang 5) | Use (Output 5) | Firmware | switch |  |  | 7006 | ja | – | – | both |
-| `5.5485` | `out5_buttons` | Betriebsart (Ausgang 5) | Mode of Operation (Output 5) | Firmware | select |  |  | 7407 | ja | ja | ja | both |
+| `5.5485` | `out5_buttons` | Ausgang 5 Betriebsart | Output 5 mode | Firmware | select |  |  | 7407 | ja | ja | ja | both |
 | `5.5486` | `out5_output` | Relais-Ausgang (5) | Relay output (5) | Firmware | select |  |  | 7292 | ja | – | – | both |
 | `5.5487` | `out5_p1_input` | Verwendeter Schalt-Eingang (Ausgang 5) [5.5487] | Used switch input (Output 5) [5.5487] | Firmware | select |  |  | 7231 | ja | – | – | both |
 | `5.5488` | `out5_p1_switch_type` | Typ des externen Schalters / Tasters (Ausgang 5) | Type of external switch (Output 5) | Firmware | select |  |  | 7217 | ja | – | – | both |
@@ -1406,12 +1406,12 @@ Beschriftungen: **2510** aus der Gerätefirmware, **226** aus dem internen Bezei
 | `5.5498` | `out5_blocking_pump_eco` | Blockierung bei 'Eco-Betrieb' (Ausgang 5) | Blocked in Eco mode (Output 5) | Firmware | switch |  |  | 7004 | ja | – | – | both |
 | `5.5499` | `out5_blocking_pump_normal` | Blockierung bei 'Normal-Betrieb' (Ausgang 5) | Blocked in Normal mode (Output 5) | Firmware | switch |  |  | 7004 | ja | – | – | both |
 | `5.5500` | `out5_blocking_pump_high` | Blockierung bei 'Erhöhter Leistung' (Ausgang 5) | Blocked in Increased mode (Output 5) | Firmware | switch |  |  | 7004 | ja | – | – | both |
-| `5.5501` | `out5_day_of_week_1` | Wochentage (1) (Ausgang 5) | Days of the Week (1) (Output 5) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5502` | `out5_day_of_week_2` | Wochentage (2) (Ausgang 5) | Days of the Week (2) (Output 5) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5503` | `out5_day_of_week_3` | Wochentage (3) (Ausgang 5) | Days of the Week (3) (Output 5) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5504` | `out5_day_of_week_4` | Wochentage (4) (Ausgang 5) | Days of the Week (4) (Output 5) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5505` | `out5_day_of_week_5` | Wochentage (5) (Ausgang 5) | Days of the Week (5) (Output 5) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5506` | `out5_day_of_week_6` | Wochentage (6) (Ausgang 5) | Days of the Week (6) (Output 5) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
+| `5.5501` | `out5_day_of_week_1` | Ausgang 5 Zeitschaltuhr 1: Wochentage | Output 5 timer 1: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5502` | `out5_day_of_week_2` | Ausgang 5 Zeitschaltuhr 2: Wochentage | Output 5 timer 2: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5503` | `out5_day_of_week_3` | Ausgang 5 Zeitschaltuhr 3: Wochentage | Output 5 timer 3: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5504` | `out5_day_of_week_4` | Ausgang 5 Zeitschaltuhr 4: Wochentage | Output 5 timer 4: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5505` | `out5_day_of_week_5` | Ausgang 5 Zeitschaltuhr 5: Wochentage | Output 5 timer 5: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5506` | `out5_day_of_week_6` | Ausgang 5 Zeitschaltuhr 6: Wochentage | Output 5 timer 6: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
 | `5.5507` | `out5_1_interval` | Intervall-Betrieb (1) (Ausgang 5) | Interval mode (1) (Output 5) | Firmware | switch |  |  | 7006 | ja | – | – | both |
 | `5.5508` | `out5_2_interval` | Intervall-Betrieb (2) (Ausgang 5) | Interval mode (2) (Output 5) | Firmware | switch |  |  | 7006 | ja | – | – | both |
 | `5.5509` | `out5_3_interval` | Intervall-Betrieb (3) (Ausgang 5) | Interval mode (3) (Output 5) | Firmware | switch |  |  | 7006 | ja | – | – | both |
@@ -1424,7 +1424,7 @@ Beschriftungen: **2510** aus der Gerätefirmware, **226** aus dem internen Bezei
 | `5.5516` | `menu_out5_code` | Code für Konfig. Menü (menu out5 code) | Code for configuration menu (menu out5 code) | Firmware | switch |  |  | 7003 | ja | – | – | both |
 | `5.5517` | `out5_buttons_in_context_menu` | Schnell-Schaltflächen im Kontext-Menü (Ausgang 5) | Show Quick Buttons in context menu (Output 5) | Firmware | switch |  |  | 7003 | ja | – | – | both |
 | `5.5518` | `out6_active` | Verwende (Ausgang 6) | Use (Output 6) | Firmware | switch |  |  | 7006 | ja | – | – | both |
-| `5.5519` | `out6_buttons` | Betriebsart (Ausgang 6) | Mode of Operation (Output 6) | Firmware | select |  |  | 7407 | ja | ja | ja | both |
+| `5.5519` | `out6_buttons` | Ausgang 6 Betriebsart | Output 6 mode | Firmware | select |  |  | 7407 | ja | ja | ja | both |
 | `5.5520` | `out6_output` | Relais-Ausgang (6) | Relay output (6) | Firmware | select |  |  | 7292 | ja | – | – | both |
 | `5.5521` | `out6_p1_input` | Verwendeter Schalt-Eingang (Ausgang 6) [5.5521] | Used switch input (Output 6) [5.5521] | Firmware | select |  |  | 7231 | ja | – | – | both |
 | `5.5522` | `out6_p1_switch_type` | Typ des externen Schalters / Tasters (Ausgang 6) | Type of external switch (Output 6) | Firmware | select |  |  | 7217 | ja | – | – | both |
@@ -1440,12 +1440,12 @@ Beschriftungen: **2510** aus der Gerätefirmware, **226** aus dem internen Bezei
 | `5.5532` | `out6_blocking_pump_eco` | Blockierung bei 'Eco-Betrieb' (Ausgang 6) | Blocked in Eco mode (Output 6) | Firmware | switch |  |  | 7004 | ja | – | – | both |
 | `5.5533` | `out6_blocking_pump_normal` | Blockierung bei 'Normal-Betrieb' (Ausgang 6) | Blocked in Normal mode (Output 6) | Firmware | switch |  |  | 7004 | ja | – | – | both |
 | `5.5534` | `out6_blocking_pump_high` | Blockierung bei 'Erhöhter Leistung' (Ausgang 6) | Blocked in Increased mode (Output 6) | Firmware | switch |  |  | 7004 | ja | – | – | both |
-| `5.5535` | `out6_day_of_week_1` | Wochentage (1) (Ausgang 6) | Days of the Week (1) (Output 6) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5536` | `out6_day_of_week_2` | Wochentage (2) (Ausgang 6) | Days of the Week (2) (Output 6) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5537` | `out6_day_of_week_3` | Wochentage (3) (Ausgang 6) | Days of the Week (3) (Output 6) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5538` | `out6_day_of_week_4` | Wochentage (4) (Ausgang 6) | Days of the Week (4) (Output 6) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5539` | `out6_day_of_week_5` | Wochentage (5) (Ausgang 6) | Days of the Week (5) (Output 6) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5540` | `out6_day_of_week_6` | Wochentage (6) (Ausgang 6) | Days of the Week (6) (Output 6) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
+| `5.5535` | `out6_day_of_week_1` | Ausgang 6 Zeitschaltuhr 1: Wochentage | Output 6 timer 1: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5536` | `out6_day_of_week_2` | Ausgang 6 Zeitschaltuhr 2: Wochentage | Output 6 timer 2: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5537` | `out6_day_of_week_3` | Ausgang 6 Zeitschaltuhr 3: Wochentage | Output 6 timer 3: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5538` | `out6_day_of_week_4` | Ausgang 6 Zeitschaltuhr 4: Wochentage | Output 6 timer 4: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5539` | `out6_day_of_week_5` | Ausgang 6 Zeitschaltuhr 5: Wochentage | Output 6 timer 5: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5540` | `out6_day_of_week_6` | Ausgang 6 Zeitschaltuhr 6: Wochentage | Output 6 timer 6: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
 | `5.5541` | `out6_1_interval` | Intervall-Betrieb (1) (Ausgang 6) | Interval mode (1) (Output 6) | Firmware | switch |  |  | 7006 | ja | – | – | both |
 | `5.5542` | `out6_2_interval` | Intervall-Betrieb (2) (Ausgang 6) | Interval mode (2) (Output 6) | Firmware | switch |  |  | 7006 | ja | – | – | both |
 | `5.5543` | `out6_3_interval` | Intervall-Betrieb (3) (Ausgang 6) | Interval mode (3) (Output 6) | Firmware | switch |  |  | 7006 | ja | – | – | both |
@@ -1458,7 +1458,7 @@ Beschriftungen: **2510** aus der Gerätefirmware, **226** aus dem internen Bezei
 | `5.5550` | `menu_out6_code` | Code für Konfig. Menü (menu out6 code) | Code for configuration menu (menu out6 code) | Firmware | switch |  |  | 7003 | ja | – | – | both |
 | `5.5551` | `out6_buttons_in_context_menu` | Schnell-Schaltflächen im Kontext-Menü (Ausgang 6) | Show Quick Buttons in context menu (Output 6) | Firmware | switch |  |  | 7003 | ja | – | – | both |
 | `5.5552` | `out7_active` | Verwende (Ausgang 7) | Use (Output 7) | Firmware | switch |  |  | 7006 | ja | – | – | both |
-| `5.5553` | `out7_buttons` | Betriebsart (Ausgang 7) | Mode of Operation (Output 7) | Firmware | select |  |  | 7407 | ja | ja | ja | both |
+| `5.5553` | `out7_buttons` | Ausgang 7 Betriebsart | Output 7 mode | Firmware | select |  |  | 7407 | ja | ja | ja | both |
 | `5.5554` | `out7_output` | Relais-Ausgang (7) | Relay output (7) | Firmware | select |  |  | 7292 | ja | – | – | both |
 | `5.5555` | `out7_p1_input` | Verwendeter Schalt-Eingang (Ausgang 7) [5.5555] | Used switch input (Output 7) [5.5555] | Firmware | select |  |  | 7231 | ja | – | – | both |
 | `5.5556` | `out7_p1_switch_type` | Typ des externen Schalters / Tasters (Ausgang 7) | Type of external switch (Output 7) | Firmware | select |  |  | 7217 | ja | – | – | both |
@@ -1474,12 +1474,12 @@ Beschriftungen: **2510** aus der Gerätefirmware, **226** aus dem internen Bezei
 | `5.5566` | `out7_blocking_pump_eco` | Blockierung bei 'Eco-Betrieb' (Ausgang 7) | Blocked in Eco mode (Output 7) | Firmware | switch |  |  | 7004 | ja | – | – | both |
 | `5.5567` | `out7_blocking_pump_normal` | Blockierung bei 'Normal-Betrieb' (Ausgang 7) | Blocked in Normal mode (Output 7) | Firmware | switch |  |  | 7004 | ja | – | – | both |
 | `5.5568` | `out7_blocking_pump_high` | Blockierung bei 'Erhöhter Leistung' (Ausgang 7) | Blocked in Increased mode (Output 7) | Firmware | switch |  |  | 7004 | ja | – | – | both |
-| `5.5569` | `out7_day_of_week_1` | Wochentage (1) (Ausgang 7) | Days of the Week (1) (Output 7) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5570` | `out7_day_of_week_2` | Wochentage (2) (Ausgang 7) | Days of the Week (2) (Output 7) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5571` | `out7_day_of_week_3` | Wochentage (3) (Ausgang 7) | Days of the Week (3) (Output 7) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5572` | `out7_day_of_week_4` | Wochentage (4) (Ausgang 7) | Days of the Week (4) (Output 7) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5573` | `out7_day_of_week_5` | Wochentage (5) (Ausgang 7) | Days of the Week (5) (Output 7) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5574` | `out7_day_of_week_6` | Wochentage (6) (Ausgang 7) | Days of the Week (6) (Output 7) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
+| `5.5569` | `out7_day_of_week_1` | Ausgang 7 Zeitschaltuhr 1: Wochentage | Output 7 timer 1: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5570` | `out7_day_of_week_2` | Ausgang 7 Zeitschaltuhr 2: Wochentage | Output 7 timer 2: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5571` | `out7_day_of_week_3` | Ausgang 7 Zeitschaltuhr 3: Wochentage | Output 7 timer 3: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5572` | `out7_day_of_week_4` | Ausgang 7 Zeitschaltuhr 4: Wochentage | Output 7 timer 4: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5573` | `out7_day_of_week_5` | Ausgang 7 Zeitschaltuhr 5: Wochentage | Output 7 timer 5: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5574` | `out7_day_of_week_6` | Ausgang 7 Zeitschaltuhr 6: Wochentage | Output 7 timer 6: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
 | `5.5575` | `out7_1_interval` | Intervall-Betrieb (1) (Ausgang 7) | Interval mode (1) (Output 7) | Firmware | switch |  |  | 7006 | ja | – | – | both |
 | `5.5576` | `out7_2_interval` | Intervall-Betrieb (2) (Ausgang 7) | Interval mode (2) (Output 7) | Firmware | switch |  |  | 7006 | ja | – | – | both |
 | `5.5577` | `out7_3_interval` | Intervall-Betrieb (3) (Ausgang 7) | Interval mode (3) (Output 7) | Firmware | switch |  |  | 7006 | ja | – | – | both |
@@ -1492,7 +1492,7 @@ Beschriftungen: **2510** aus der Gerätefirmware, **226** aus dem internen Bezei
 | `5.5584` | `menu_out7_code` | Code für Konfig. Menü (menu out7 code) | Code for configuration menu (menu out7 code) | Firmware | switch |  |  | 7003 | ja | – | – | both |
 | `5.5585` | `out7_buttons_in_context_menu` | Schnell-Schaltflächen im Kontext-Menü (Ausgang 7) | Show Quick Buttons in context menu (Output 7) | Firmware | switch |  |  | 7003 | ja | – | – | both |
 | `5.5586` | `out8_active` | Verwende (Ausgang 8) | Use (Output 8) | Firmware | switch |  |  | 7006 | ja | – | – | both |
-| `5.5587` | `out8_buttons` | Betriebsart (Ausgang 8) | Mode of Operation (Output 8) | Firmware | select |  |  | 7407 | ja | ja | ja | both |
+| `5.5587` | `out8_buttons` | Ausgang 8 Betriebsart | Output 8 mode | Firmware | select |  |  | 7407 | ja | ja | ja | both |
 | `5.5588` | `out8_output` | Relais-Ausgang (8) | Relay output (8) | Firmware | select |  |  | 7292 | ja | – | – | both |
 | `5.5589` | `out8_p1_input` | Verwendeter Schalt-Eingang (Ausgang 8) [5.5589] | Used switch input (Output 8) [5.5589] | Firmware | select |  |  | 7231 | ja | – | – | both |
 | `5.5590` | `out8_p1_switch_type` | Typ des externen Schalters / Tasters (Ausgang 8) | Type of external switch (Output 8) | Firmware | select |  |  | 7217 | ja | – | – | both |
@@ -1508,12 +1508,12 @@ Beschriftungen: **2510** aus der Gerätefirmware, **226** aus dem internen Bezei
 | `5.5600` | `out8_blocking_pump_eco` | Blockierung bei 'Eco-Betrieb' (Ausgang 8) | Blocked in Eco mode (Output 8) | Firmware | switch |  |  | 7004 | ja | – | – | both |
 | `5.5601` | `out8_blocking_pump_normal` | Blockierung bei 'Normal-Betrieb' (Ausgang 8) | Blocked in Normal mode (Output 8) | Firmware | switch |  |  | 7004 | ja | – | – | both |
 | `5.5602` | `out8_blocking_pump_high` | Blockierung bei 'Erhöhter Leistung' (Ausgang 8) | Blocked in Increased mode (Output 8) | Firmware | switch |  |  | 7004 | ja | – | – | both |
-| `5.5603` | `out8_day_of_week_1` | Wochentage (1) (Ausgang 8) | Days of the Week (1) (Output 8) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5604` | `out8_day_of_week_2` | Wochentage (2) (Ausgang 8) | Days of the Week (2) (Output 8) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5605` | `out8_day_of_week_3` | Wochentage (3) (Ausgang 8) | Days of the Week (3) (Output 8) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5606` | `out8_day_of_week_4` | Wochentage (4) (Ausgang 8) | Days of the Week (4) (Output 8) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5607` | `out8_day_of_week_5` | Wochentage (5) (Ausgang 8) | Days of the Week (5) (Output 8) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5608` | `out8_day_of_week_6` | Wochentage (6) (Ausgang 8) | Days of the Week (6) (Output 8) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
+| `5.5603` | `out8_day_of_week_1` | Ausgang 8 Zeitschaltuhr 1: Wochentage | Output 8 timer 1: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5604` | `out8_day_of_week_2` | Ausgang 8 Zeitschaltuhr 2: Wochentage | Output 8 timer 2: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5605` | `out8_day_of_week_3` | Ausgang 8 Zeitschaltuhr 3: Wochentage | Output 8 timer 3: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5606` | `out8_day_of_week_4` | Ausgang 8 Zeitschaltuhr 4: Wochentage | Output 8 timer 4: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5607` | `out8_day_of_week_5` | Ausgang 8 Zeitschaltuhr 5: Wochentage | Output 8 timer 5: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5608` | `out8_day_of_week_6` | Ausgang 8 Zeitschaltuhr 6: Wochentage | Output 8 timer 6: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
 | `5.5609` | `out8_1_interval` | Intervall-Betrieb (1) (Ausgang 8) | Interval mode (1) (Output 8) | Firmware | switch |  |  | 7006 | ja | – | – | both |
 | `5.5610` | `out8_2_interval` | Intervall-Betrieb (2) (Ausgang 8) | Interval mode (2) (Output 8) | Firmware | switch |  |  | 7006 | ja | – | – | both |
 | `5.5611` | `out8_3_interval` | Intervall-Betrieb (3) (Ausgang 8) | Interval mode (3) (Output 8) | Firmware | switch |  |  | 7006 | ja | – | – | both |
@@ -1526,7 +1526,7 @@ Beschriftungen: **2510** aus der Gerätefirmware, **226** aus dem internen Bezei
 | `5.5618` | `menu_out8_code` | Code für Konfig. Menü (menu out8 code) | Code for configuration menu (menu out8 code) | Firmware | switch |  |  | 7003 | ja | – | – | both |
 | `5.5619` | `out8_buttons_in_context_menu` | Schnell-Schaltflächen im Kontext-Menü (Ausgang 8) | Show Quick Buttons in context menu (Output 8) | Firmware | switch |  |  | 7003 | ja | – | – | both |
 | `5.5620` | `out9_active` | Verwende (Ausgang 9) | Use (Output 9) | Firmware | switch |  |  | 7006 | ja | – | – | both |
-| `5.5621` | `out9_buttons` | Betriebsart (Ausgang 9) | Mode of Operation (Output 9) | Firmware | select |  |  | 7407 | ja | ja | ja | both |
+| `5.5621` | `out9_buttons` | Ausgang 9 Betriebsart | Output 9 mode | Firmware | select |  |  | 7407 | ja | ja | ja | both |
 | `5.5622` | `out9_output` | Relais-Ausgang (9) | Relay output (9) | Firmware | select |  |  | 7292 | ja | – | – | both |
 | `5.5623` | `out9_p1_input` | Verwendeter Schalt-Eingang (Ausgang 9) [5.5623] | Used switch input (Output 9) [5.5623] | Firmware | select |  |  | 7231 | ja | – | – | both |
 | `5.5624` | `out9_p1_switch_type` | Typ des externen Schalters / Tasters (Ausgang 9) | Type of external switch (Output 9) | Firmware | select |  |  | 7217 | ja | – | – | both |
@@ -1542,12 +1542,12 @@ Beschriftungen: **2510** aus der Gerätefirmware, **226** aus dem internen Bezei
 | `5.5634` | `out9_blocking_pump_eco` | Blockierung bei 'Eco-Betrieb' (Ausgang 9) | Blocked in Eco mode (Output 9) | Firmware | switch |  |  | 7004 | ja | – | – | both |
 | `5.5635` | `out9_blocking_pump_normal` | Blockierung bei 'Normal-Betrieb' (Ausgang 9) | Blocked in Normal mode (Output 9) | Firmware | switch |  |  | 7004 | ja | – | – | both |
 | `5.5636` | `out9_blocking_pump_high` | Blockierung bei 'Erhöhter Leistung' (Ausgang 9) | Blocked in Increased mode (Output 9) | Firmware | switch |  |  | 7004 | ja | – | – | both |
-| `5.5637` | `out9_day_of_week_1` | Wochentage (1) (Ausgang 9) | Days of the Week (1) (Output 9) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5638` | `out9_day_of_week_2` | Wochentage (2) (Ausgang 9) | Days of the Week (2) (Output 9) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5639` | `out9_day_of_week_3` | Wochentage (3) (Ausgang 9) | Days of the Week (3) (Output 9) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5640` | `out9_day_of_week_4` | Wochentage (4) (Ausgang 9) | Days of the Week (4) (Output 9) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5641` | `out9_day_of_week_5` | Wochentage (5) (Ausgang 9) | Days of the Week (5) (Output 9) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5642` | `out9_day_of_week_6` | Wochentage (6) (Ausgang 9) | Days of the Week (6) (Output 9) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
+| `5.5637` | `out9_day_of_week_1` | Ausgang 9 Zeitschaltuhr 1: Wochentage | Output 9 timer 1: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5638` | `out9_day_of_week_2` | Ausgang 9 Zeitschaltuhr 2: Wochentage | Output 9 timer 2: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5639` | `out9_day_of_week_3` | Ausgang 9 Zeitschaltuhr 3: Wochentage | Output 9 timer 3: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5640` | `out9_day_of_week_4` | Ausgang 9 Zeitschaltuhr 4: Wochentage | Output 9 timer 4: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5641` | `out9_day_of_week_5` | Ausgang 9 Zeitschaltuhr 5: Wochentage | Output 9 timer 5: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5642` | `out9_day_of_week_6` | Ausgang 9 Zeitschaltuhr 6: Wochentage | Output 9 timer 6: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
 | `5.5643` | `out9_1_interval` | Intervall-Betrieb (1) (Ausgang 9) | Interval mode (1) (Output 9) | Firmware | switch |  |  | 7006 | ja | – | – | both |
 | `5.5644` | `out9_2_interval` | Intervall-Betrieb (2) (Ausgang 9) | Interval mode (2) (Output 9) | Firmware | switch |  |  | 7006 | ja | – | – | both |
 | `5.5645` | `out9_3_interval` | Intervall-Betrieb (3) (Ausgang 9) | Interval mode (3) (Output 9) | Firmware | switch |  |  | 7006 | ja | – | – | both |
@@ -1560,7 +1560,7 @@ Beschriftungen: **2510** aus der Gerätefirmware, **226** aus dem internen Bezei
 | `5.5652` | `menu_out9_code` | Code für Konfig. Menü (menu out9 code) | Code for configuration menu (menu out9 code) | Firmware | switch |  |  | 7003 | ja | – | – | both |
 | `5.5653` | `out9_buttons_in_context_menu` | Schnell-Schaltflächen im Kontext-Menü (Ausgang 9) | Show Quick Buttons in context menu (Output 9) | Firmware | switch |  |  | 7003 | ja | – | – | both |
 | `5.5654` | `out10_active` | Verwende (Ausgang 10) | Use (Output 10) | Firmware | switch |  |  | 7006 | ja | – | – | both |
-| `5.5655` | `out10_buttons` | Betriebsart (Ausgang 10) | Mode of Operation (Output 10) | Firmware | select |  |  | 7407 | ja | ja | ja | both |
+| `5.5655` | `out10_buttons` | Ausgang 10 Betriebsart | Output 10 mode | Firmware | select |  |  | 7407 | ja | ja | ja | both |
 | `5.5656` | `out10_output` | Relais-Ausgang (10) | Relay output (10) | Firmware | select |  |  | 7292 | ja | – | – | both |
 | `5.5657` | `out10_p1_input` | Verwendeter Schalt-Eingang (Ausgang 10) [5.5657] | Used switch input (Output 10) [5.5657] | Firmware | select |  |  | 7231 | ja | – | – | both |
 | `5.5658` | `out10_p1_switch_type` | Typ des externen Schalters / Tasters (Ausgang 10) | Type of external switch (Output 10) | Firmware | select |  |  | 7217 | ja | – | – | both |
@@ -1576,12 +1576,12 @@ Beschriftungen: **2510** aus der Gerätefirmware, **226** aus dem internen Bezei
 | `5.5668` | `out10_blocking_pump_eco` | Blockierung bei 'Eco-Betrieb' (Ausgang 10) | Blocked in Eco mode (Output 10) | Firmware | switch |  |  | 7004 | ja | – | – | both |
 | `5.5669` | `out10_blocking_pump_normal` | Blockierung bei 'Normal-Betrieb' (Ausgang 10) | Blocked in Normal mode (Output 10) | Firmware | switch |  |  | 7004 | ja | – | – | both |
 | `5.5670` | `out10_blocking_pump_high` | Blockierung bei 'Erhöhter Leistung' (Ausgang 10) | Blocked in Increased mode (Output 10) | Firmware | switch |  |  | 7004 | ja | – | – | both |
-| `5.5671` | `out10_day_of_week_1` | Wochentage (1) (Ausgang 10) | Days of the Week (1) (Output 10) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5672` | `out10_day_of_week_2` | Wochentage (2) (Ausgang 10) | Days of the Week (2) (Output 10) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5673` | `out10_day_of_week_3` | Wochentage (3) (Ausgang 10) | Days of the Week (3) (Output 10) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5674` | `out10_day_of_week_4` | Wochentage (4) (Ausgang 10) | Days of the Week (4) (Output 10) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5675` | `out10_day_of_week_5` | Wochentage (5) (Ausgang 10) | Days of the Week (5) (Output 10) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
-| `5.5676` | `out10_day_of_week_6` | Wochentage (6) (Ausgang 10) | Days of the Week (6) (Output 10) | Firmware | sensor |  |  | 7546 | ja | ja | ja | both |
+| `5.5671` | `out10_day_of_week_1` | Ausgang 10 Zeitschaltuhr 1: Wochentage | Output 10 timer 1: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5672` | `out10_day_of_week_2` | Ausgang 10 Zeitschaltuhr 2: Wochentage | Output 10 timer 2: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5673` | `out10_day_of_week_3` | Ausgang 10 Zeitschaltuhr 3: Wochentage | Output 10 timer 3: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5674` | `out10_day_of_week_4` | Ausgang 10 Zeitschaltuhr 4: Wochentage | Output 10 timer 4: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5675` | `out10_day_of_week_5` | Ausgang 10 Zeitschaltuhr 5: Wochentage | Output 10 timer 5: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
+| `5.5676` | `out10_day_of_week_6` | Ausgang 10 Zeitschaltuhr 6: Wochentage | Output 10 timer 6: weekdays | Firmware | text |  |  | 7546 | ja | ja | ja | both |
 | `5.5677` | `out10_1_interval` | Intervall-Betrieb (1) (Ausgang 10) | Interval mode (1) (Output 10) | Firmware | switch |  |  | 7006 | ja | – | – | both |
 | `5.5678` | `out10_2_interval` | Intervall-Betrieb (2) (Ausgang 10) | Interval mode (2) (Output 10) | Firmware | switch |  |  | 7006 | ja | – | – | both |
 | `5.5679` | `out10_3_interval` | Intervall-Betrieb (3) (Ausgang 10) | Interval mode (3) (Output 10) | Firmware | switch |  |  | 7006 | ja | – | – | both |
@@ -1911,7 +1911,7 @@ Beschriftungen: **2510** aus der Gerätefirmware, **226** aus dem internen Bezei
 | `5.6011` | `o2_current_dos_dir` | Dosierrichtung O2 (BayroSoft) | Dosing direction O2 (BayroSoft) | Firmware | sensor |  |  | 7121 | – | – | – | both |
 | `5.6012` | `ph_pump_on` | Pumpe pH | Pump pH | Firmware | sensor |  |  | 7002 | – | ja | ja | both |
 | `5.6013` | `cl_pump_on` | Pumpe Chlor | Pump Chlorine | Firmware | sensor |  |  | 7002 | – | ja | ja | both |
-| `5.6014` | `br_pump_on` | Dosierung Brom | Dosing Bromine | Firmware | sensor |  |  | 7002 | – | ja | ja | both |
+| `5.6014` | `br_pump_on` | Pumpe Brom | Pump Bromine | Firmware | sensor |  |  | 7002 | – | ja | ja | both |
 | `5.6015` | `mv_pump_on` | Pumpe Redox (mV) | Pump Redox (mV) | Firmware | sensor |  |  | 7002 | – | ja | ja | both |
 | `5.6016` | `o2_pump_on` | Pumpe O2 (BayroSoft) | Pump O2 (BayroSoft) | Firmware | sensor |  |  | 7002 | – | ja | ja | both |
 | `5.6017` | `level_disinf` | Niveau Desinfektion [BNC] | Level Disinfection [BNC] | Firmware | sensor |  |  | 7002 | – | – | – | both |
@@ -1925,10 +1925,10 @@ Beschriftungen: **2510** aus der Gerätefirmware, **226** aus dem internen Bezei
 | `5.6025` | `t_op_status` | Heizung (t op status) | Heating (t op status) | Firmware | sensor |  |  | 7002 | – | – | – | both |
 | `5.6026` | `t_dos_status` | Heizung (t dos status) | Heating (t dos status) | Firmware | sensor |  |  | 7006 | – | – | – | both |
 | `5.6027` | `heating_on_off` | Heizen | Heating (heating on off) | Firmware | sensor |  |  | 7002 | – | – | – | both |
-| `5.6028` | `out1_on_off` | Out 1 (Ausgang 1) [5.6028] | Out 1 (Output 1) [5.6028] | Firmware | sensor |  |  | 7001 | – | ja | ja | both |
-| `5.6029` | `out2_on_off` | Out 2 (Ausgang 2) [5.6029] | Out 2 (Output 2) [5.6029] | Firmware | sensor |  |  | 7001 | – | ja | ja | both |
-| `5.6030` | `out3_on_off` | Out 3 (Ausgang 3) [5.6030] | Out 3 (Output 3) [5.6030] | Firmware | sensor |  |  | 7001 | – | ja | ja | both |
-| `5.6031` | `out4_on_off` | Out 4 (Ausgang 4) [5.6031] | Out 4 (Output 4) [5.6031] | Firmware | sensor |  |  | 7001 | – | ja | ja | both |
+| `5.6028` | `out1_on_off` | Ausgang 1 Schaltzustand | Output 1 state | Firmware | sensor |  |  | 7001 | – | ja | ja | both |
+| `5.6029` | `out2_on_off` | Ausgang 2 Schaltzustand | Output 2 state | Firmware | sensor |  |  | 7001 | – | ja | ja | both |
+| `5.6030` | `out3_on_off` | Ausgang 3 Schaltzustand | Output 3 state | Firmware | sensor |  |  | 7001 | – | ja | ja | both |
+| `5.6031` | `out4_on_off` | Ausgang 4 Schaltzustand | Output 4 state | Firmware | sensor |  |  | 7001 | – | ja | ja | both |
 | `5.6032` | `ph_on_off` | pH (ph on off) | pH (ph on off) | Firmware | sensor |  |  | 7001 | – | – | – | both |
 | `5.6033` | `cl_on_off` | Cl (cl on off) | Cl (cl on off) | Firmware | sensor |  |  | 7001 | – | – | – | both |
 | `5.6034` | `br_on_off` | Br (br on off) | Br (br on off) | Firmware | sensor |  |  | 7001 | – | – | – | both |
@@ -1936,8 +1936,8 @@ Beschriftungen: **2510** aus der Gerätefirmware, **226** aus dem internen Bezei
 | `5.6036` | `o2_on_off` | O2 (o2 on off) | O2 (o2 on off) | Firmware | sensor |  |  | 7001 | – | – | – | both |
 | `5.6037` | `pump_on_off` | Filterpumpe (pump on off) | Filterpumpe | Firmware | sensor |  |  | 7001 | – | – | – | both |
 | `5.6038` | `flock_on_off` | Flockmatic (flock on off) | Flockmatic (flock on off) | Firmware | sensor |  |  | 7001 | – | – | – | both |
-| `5.6039` | `t_on` | Heizung (t on) | Heizung | Firmware | sensor |  |  | 7001 | – | ja | ja | both |
-| `5.6040` | `solar_on` | Solar (solar on) | Solar (solar on) | Firmware | sensor |  |  | 7001 | – | ja | ja | both |
+| `5.6039` | `t_on` | Heizung | Heating | Firmware | sensor |  |  | 7001 | – | ja | ja | both |
+| `5.6040` | `solar_on` | Solarheizung | Solar heating | Firmware | sensor |  |  | 7001 | – | ja | ja | both |
 | `5.6041` | `salt_on_off` | Salz-Elektrolyse (salt on off) | Salz-Elektrolyse | Firmware | sensor |  |  | 7001 | – | – | – | both |
 | `5.6042` | `eco_on_off` | Eco-Betrieb (eco on off) | Eco-Betrieb | Firmware | sensor |  |  | 7001 | – | – | – | both |
 | `5.6043` | `master_on_off` | Master on/off (master on off) | Master on/off (master on off) | Firmware | sensor |  |  | 7001 | – | – | – | both |
@@ -1955,21 +1955,21 @@ Beschriftungen: **2510** aus der Gerätefirmware, **226** aus dem internen Bezei
 | `5.6055` | `webportal_status_o2` | Portalstatus Sauerstoff | Portal status Oxygen | abgeleitet | sensor |  |  | 7436 | – | – | – | both |
 | `5.6056` | `webportal_status_global` | Portalstatus gesamt | Portal status overall | abgeleitet | sensor |  |  | 7436 | – | – | – | both |
 | `5.6057` | `webportal_connection_status` | Verbindungs-Status | Connection status | Firmware | sensor |  |  | 7454 | – | – | – | both |
-| `5.6058` | `out5_on_off` | Out 5 | Out 5 | Firmware | sensor |  |  | 7001 | – | ja | ja | both |
-| `5.6059` | `out6_on_off` | Out 6 | Out 6 | Firmware | sensor |  |  | 7001 | – | ja | ja | both |
-| `5.6060` | `out7_on_off` | Out 7 | Out 7 | Firmware | sensor |  |  | 7001 | – | ja | ja | both |
-| `5.6061` | `out8_on_off` | Out 8 | Out 8 | Firmware | sensor |  |  | 7001 | – | ja | ja | both |
-| `5.6062` | `out9_on_off` | Out 9 | Out 9 | Firmware | sensor |  |  | 7001 | – | ja | ja | both |
-| `5.6063` | `out10_on_off` | Out 10 | Out 10 | Firmware | sensor |  |  | 7001 | – | ja | ja | both |
-| `5.6064` | `ph_canister_level` | Fill level in the pH canister | Fill level in the pH canister | Firmware | sensor |  |  | 7521 | – | ja | ja | both |
-| `5.6065` | `ph_status` | Status of the pH module | Status of the pH module | Firmware | sensor |  |  | 7524 | – | ja | ja | both |
-| `5.6066` | `cl_canister_level` | Fill level in the chlorine (Cl) canister | Fill level in the chlorine (Cl) canister | Firmware | sensor |  |  | 7521 | – | ja | ja | both |
-| `5.6067` | `cl_status` | Status of the chlorine (Cl) module | Status of the chlorine (Cl) module | Firmware | sensor |  |  | 7524 | – | ja | ja | both |
-| `5.6068` | `mv_canister_level` | Fill level in the chlorine (Cl) canister (redox control) | Fill level in the chlorine (Cl) canister (redox control) | Firmware | sensor |  |  | 7521 | – | ja | ja | both |
-| `5.6069` | `mv_status` | Status of the redox module | Status of the redox module | Firmware | sensor |  |  | 7524 | – | ja | ja | both |
-| `5.6070` | `o2_canister_level` | Fill level in the Bayrosoft (O2) canister | Fill level in the Bayrosoft (O2) canister | Firmware | sensor |  |  | 7521 | – | ja | ja | both |
-| `5.6071` | `o2_status` | Status of the Bayrosoft (O2) module | Status of the Bayrosoft (O2) module | Firmware | sensor |  |  | 7524 | – | ja | ja | both |
-| `5.6072` | `br_status` | Status of the bromine (Br) module | Status of the bromine (Br) module | Firmware | sensor |  |  | 7524 | – | ja | ja | both |
+| `5.6058` | `out5_on_off` | Ausgang 5 Schaltzustand | Output 5 state | Firmware | sensor |  |  | 7001 | – | ja | ja | both |
+| `5.6059` | `out6_on_off` | Ausgang 6 Schaltzustand | Output 6 state | Firmware | sensor |  |  | 7001 | – | ja | ja | both |
+| `5.6060` | `out7_on_off` | Ausgang 7 Schaltzustand | Output 7 state | Firmware | sensor |  |  | 7001 | – | ja | ja | both |
+| `5.6061` | `out8_on_off` | Ausgang 8 Schaltzustand | Output 8 state | Firmware | sensor |  |  | 7001 | – | ja | ja | both |
+| `5.6062` | `out9_on_off` | Ausgang 9 Schaltzustand | Output 9 state | Firmware | sensor |  |  | 7001 | – | ja | ja | both |
+| `5.6063` | `out10_on_off` | Ausgang 10 Schaltzustand | Output 10 state | Firmware | sensor |  |  | 7001 | – | ja | ja | both |
+| `5.6064` | `ph_canister_level` | pH Kanister | pH canister | Firmware | sensor |  |  | 7521 | – | ja | ja | both |
+| `5.6065` | `ph_status` | pH Status | pH status | Firmware | sensor |  |  | 7524 | – | ja | ja | both |
+| `5.6066` | `cl_canister_level` | Chlor Kanister | Chlorine canister | Firmware | sensor |  |  | 7521 | – | ja | ja | both |
+| `5.6067` | `cl_status` | Chlor Status | Chlorine status | Firmware | sensor |  |  | 7524 | – | ja | ja | both |
+| `5.6068` | `mv_canister_level` | Chlor Kanister (Redox) | Chlorine canister (redox) | Firmware | sensor |  |  | 7521 | – | ja | ja | both |
+| `5.6069` | `mv_status` | Redox Status | Redox status | Firmware | sensor |  |  | 7524 | – | ja | ja | both |
+| `5.6070` | `o2_canister_level` | O2 Kanister | O2 canister | Firmware | sensor |  |  | 7521 | – | ja | ja | both |
+| `5.6071` | `o2_status` | O2 Status | O2 status | Firmware | sensor |  |  | 7524 | – | ja | ja | both |
+| `5.6072` | `br_status` | Brom Status | Bromine status | Firmware | sensor |  |  | 7524 | – | ja | ja | both |
 | `5.6073` | `out1_status` | Status of function OUT1 (Universal 1) | Status of function OUT1 (Universal 1) | Firmware | sensor |  |  | 7524 | – | – | – | both |
 | `5.6074` | `out2_status` | Status of function OUT2 (Universal 2) | Status of function OUT2 (Universal 2) | Firmware | sensor |  |  | 7524 | – | – | – | both |
 | `5.6075` | `out3_status` | Status of function OUT3 (Universal 3) | Status of function OUT3 (Universal 3) | Firmware | sensor |  |  | 7524 | – | – | – | both |
@@ -1980,13 +1980,13 @@ Beschriftungen: **2510** aus der Gerätefirmware, **226** aus dem internen Bezei
 | `5.6080` | `out8_status` | Status of function OUT8 (Universal 8) | Status of function OUT8 (Universal 8) | Firmware | sensor |  |  | 7524 | – | – | – | both |
 | `5.6081` | `out9_status` | Status of function OUT9 (Universal 9) | Status of function OUT9 (Universal 9) | Firmware | sensor |  |  | 7524 | – | – | – | both |
 | `5.6082` | `out10_status` | Status of function OUT10 (Universal 10) | Status of function OUT10 (Universal 10) | Firmware | sensor |  |  | 7524 | – | – | – | both |
-| `5.6083` | `pump_current_speed` | Current speed of the filter pump (or OFF) | Current speed of the filter pump (or OFF) | Firmware | sensor |  |  | 7239 | – | ja | ja | both |
-| `5.6084` | `pump_available_speeds` | Available speeds for the filter pump | Available speeds for the filter pump | Firmware | sensor |  |  | 7240 | – | ja | ja | both |
-| `5.6085` | `btc_status` | Status of the Balance Tank Control module | Status of the Balance Tank Control module | Firmware | sensor |  |  | 7524 | – | ja | ja | both |
-| `5.6086` | `btc_current_mode` | Current mode of the Balance Tank Control | Current mode of the Balance Tank Control | Firmware | sensor |  |  | 7528 | – | ja | ja | both |
+| `5.6083` | `pump_current_speed` | Filterpumpe aktuelle Drehzahl | Filter pump current speed | Firmware | sensor |  |  | 7239 | – | ja | ja | both |
+| `5.6084` | `pump_available_speeds` | Filterpumpe verfügbare Drehzahlen | Filter pump available speeds | Firmware | sensor |  |  | 7240 | – | ja | ja | both |
+| `5.6085` | `btc_status` | Schwallwasserbehälter Status | Balance tank status | Firmware | sensor |  |  | 7524 | – | ja | ja | both |
+| `5.6086` | `btc_current_mode` | Schwallwasserbehälter Betriebsart | Balance tank mode | Firmware | sensor |  |  | 7528 | – | ja | ja | both |
 | `5.6087` | `whirlpool_status` | Status of the Whirlpool module | Status of the Whirlpool module | Firmware | sensor |  |  | 7524 | – | – | – | both |
-| `5.6088` | `whirlpool_on_off` | Whirlpool function ON / OFF | Whirlpool function ON / OFF | Firmware | sensor |  |  | 7002 | – | ja | ja | both |
-| `5.6089` | `whirlpool_heating_on_off` | Whirlpool heating ON / OFF | Whirlpool heating ON / OFF | Firmware | sensor |  |  | 7002 | – | ja | ja | both |
+| `5.6088` | `whirlpool_on_off` | Whirlpool | Whirlpool | Firmware | sensor |  |  | 7002 | – | ja | ja | both |
+| `5.6089` | `whirlpool_heating_on_off` | Whirlpool Heizung | Whirlpool heating | Firmware | sensor |  |  | 7002 | – | ja | ja | both |
 | `5.6090` | `ph_available` | pH vorhanden | pH available | abgeleitet | sensor |  |  | 7003 | – | ja | ja | both |
 | `5.6091` | `cl_available` | Chlor vorhanden | Chlorine available | abgeleitet | sensor |  |  | 7003 | – | ja | ja | both |
 | `5.6092` | `br_available` | Brom vorhanden | Bromine available | abgeleitet | sensor |  |  | 7003 | – | ja | ja | both |
@@ -2277,72 +2277,72 @@ Beschriftungen: **2510** aus der Gerätefirmware, **226** aus dem internen Bezei
 | `5.22257` | `out9_p3_t_limit_input` | Temperatureingang für Grenzwert (Ausgang 9) [5.22257] | Temperature input for limit (Output 9) [5.22257] | Firmware | select |  |  | 7006 | ja | – | – | both |
 | `5.22258` | `out9_p3_t_below_limit` | Messwert < Grenzwert (Ausgang 9) [5.22258] | Reading < limit (Output 9) [5.22258] | Firmware | select |  |  | 7234 | ja | – | – | both |
 | `5.22259` | `out9_p3_t_above_limit` | Messwert ≥ Grenzwert (Ausgang 9) [5.22259] | Reading ≥ limit (Output 9) [5.22259] | Firmware | select |  |  | 7234 | ja | – | – | both |
-| `5.22260` | `out1_t1_active` | Zeitschaltuhr aktiv (Ausgang 1, T1) | Clock timer active (Output 1, T1) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22261` | `out1_t2_active` | Zeitschaltuhr aktiv (Ausgang 1, T2) | Clock timer active (Output 1, T2) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22262` | `out1_t3_active` | Zeitschaltuhr aktiv (Ausgang 1, T3) | Clock timer active (Output 1, T3) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22263` | `out1_t4_active` | Zeitschaltuhr aktiv (Ausgang 1, T4) | Clock timer active (Output 1, T4) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22264` | `out1_t5_active` | Zeitschaltuhr aktiv (Ausgang 1, T5) | Clock timer active (Output 1, T5) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22265` | `out1_t6_active` | Zeitschaltuhr aktiv (Ausgang 1, T6) | Clock timer active (Output 1, T6) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22266` | `out2_t1_active` | Zeitschaltuhr aktiv (Ausgang 2, T1) | Clock timer active (Output 2, T1) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22267` | `out2_t2_active` | Zeitschaltuhr aktiv (Ausgang 2, T2) | Clock timer active (Output 2, T2) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22268` | `out2_t3_active` | Zeitschaltuhr aktiv (Ausgang 2, T3) | Clock timer active (Output 2, T3) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22269` | `out2_t4_active` | Zeitschaltuhr aktiv (Ausgang 2, T4) | Clock timer active (Output 2, T4) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22270` | `out2_t5_active` | Zeitschaltuhr aktiv (Ausgang 2, T5) | Clock timer active (Output 2, T5) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22271` | `out2_t6_active` | Zeitschaltuhr aktiv (Ausgang 2, T6) | Clock timer active (Output 2, T6) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22272` | `out3_t1_active` | Zeitschaltuhr aktiv (Ausgang 3, T1) | Clock timer active (Output 3, T1) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22273` | `out3_t2_active` | Zeitschaltuhr aktiv (Ausgang 3, T2) | Clock timer active (Output 3, T2) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22274` | `out3_t3_active` | Zeitschaltuhr aktiv (Ausgang 3, T3) | Clock timer active (Output 3, T3) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22275` | `out3_t4_active` | Zeitschaltuhr aktiv (Ausgang 3, T4) | Clock timer active (Output 3, T4) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22276` | `out3_t5_active` | Zeitschaltuhr aktiv (Ausgang 3, T5) | Clock timer active (Output 3, T5) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22277` | `out3_t6_active` | Zeitschaltuhr aktiv (Ausgang 3, T6) | Clock timer active (Output 3, T6) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22278` | `out4_t1_active` | Zeitschaltuhr aktiv (Ausgang 4, T1) | Clock timer active (Output 4, T1) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22279` | `out4_t2_active` | Zeitschaltuhr aktiv (Ausgang 4, T2) | Clock timer active (Output 4, T2) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22280` | `out4_t3_active` | Zeitschaltuhr aktiv (Ausgang 4, T3) | Clock timer active (Output 4, T3) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22281` | `out4_t4_active` | Zeitschaltuhr aktiv (Ausgang 4, T4) | Clock timer active (Output 4, T4) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22282` | `out4_t5_active` | Zeitschaltuhr aktiv (Ausgang 4, T5) | Clock timer active (Output 4, T5) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22283` | `out4_t6_active` | Zeitschaltuhr aktiv (Ausgang 4, T6) | Clock timer active (Output 4, T6) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22284` | `out5_t1_active` | Zeitschaltuhr aktiv (Ausgang 5, T1) | Clock timer active (Output 5, T1) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22285` | `out5_t2_active` | Zeitschaltuhr aktiv (Ausgang 5, T2) | Clock timer active (Output 5, T2) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22286` | `out5_t3_active` | Zeitschaltuhr aktiv (Ausgang 5, T3) | Clock timer active (Output 5, T3) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22287` | `out5_t4_active` | Zeitschaltuhr aktiv (Ausgang 5, T4) | Clock timer active (Output 5, T4) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22288` | `out5_t5_active` | Zeitschaltuhr aktiv (Ausgang 5, T5) | Clock timer active (Output 5, T5) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22289` | `out5_t6_active` | Zeitschaltuhr aktiv (Ausgang 5, T6) | Clock timer active (Output 5, T6) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22290` | `out6_t1_active` | Zeitschaltuhr aktiv (Ausgang 6, T1) | Clock timer active (Output 6, T1) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22291` | `out6_t2_active` | Zeitschaltuhr aktiv (Ausgang 6, T2) | Clock timer active (Output 6, T2) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22292` | `out6_t3_active` | Zeitschaltuhr aktiv (Ausgang 6, T3) | Clock timer active (Output 6, T3) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22293` | `out6_t4_active` | Zeitschaltuhr aktiv (Ausgang 6, T4) | Clock timer active (Output 6, T4) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22294` | `out6_t5_active` | Zeitschaltuhr aktiv (Ausgang 6, T5) | Clock timer active (Output 6, T5) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22295` | `out6_t6_active` | Zeitschaltuhr aktiv (Ausgang 6, T6) | Clock timer active (Output 6, T6) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22296` | `out7_t1_active` | Zeitschaltuhr aktiv (Ausgang 7, T1) | Clock timer active (Output 7, T1) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22297` | `out7_t2_active` | Zeitschaltuhr aktiv (Ausgang 7, T2) | Clock timer active (Output 7, T2) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22298` | `out7_t3_active` | Zeitschaltuhr aktiv (Ausgang 7, T3) | Clock timer active (Output 7, T3) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22299` | `out7_t4_active` | Zeitschaltuhr aktiv (Ausgang 7, T4) | Clock timer active (Output 7, T4) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22300` | `out7_t5_active` | Zeitschaltuhr aktiv (Ausgang 7, T5) | Clock timer active (Output 7, T5) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22301` | `out7_t6_active` | Zeitschaltuhr aktiv (Ausgang 7, T6) | Clock timer active (Output 7, T6) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22302` | `out8_t1_active` | Zeitschaltuhr aktiv (Ausgang 8, T1) | Clock timer active (Output 8, T1) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22303` | `out8_t2_active` | Zeitschaltuhr aktiv (Ausgang 8, T2) | Clock timer active (Output 8, T2) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22304` | `out8_t3_active` | Zeitschaltuhr aktiv (Ausgang 8, T3) | Clock timer active (Output 8, T3) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22305` | `out8_t4_active` | Zeitschaltuhr aktiv (Ausgang 8, T4) | Clock timer active (Output 8, T4) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22306` | `out8_t5_active` | Zeitschaltuhr aktiv (Ausgang 8, T5) | Clock timer active (Output 8, T5) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22307` | `out8_t6_active` | Zeitschaltuhr aktiv (Ausgang 8, T6) | Clock timer active (Output 8, T6) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22308` | `out9_t1_active` | Zeitschaltuhr aktiv (Ausgang 9, T1) | Clock timer active (Output 9, T1) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22309` | `out9_t2_active` | Zeitschaltuhr aktiv (Ausgang 9, T2) | Clock timer active (Output 9, T2) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22310` | `out9_t3_active` | Zeitschaltuhr aktiv (Ausgang 9, T3) | Clock timer active (Output 9, T3) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22311` | `out9_t4_active` | Zeitschaltuhr aktiv (Ausgang 9, T4) | Clock timer active (Output 9, T4) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22312` | `out9_t5_active` | Zeitschaltuhr aktiv (Ausgang 9, T5) | Clock timer active (Output 9, T5) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22313` | `out9_t6_active` | Zeitschaltuhr aktiv (Ausgang 9, T6) | Clock timer active (Output 9, T6) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22314` | `out10_t1_active` | Zeitschaltuhr aktiv (Ausgang 10, T1) | Clock timer active (Output 10, T1) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22315` | `out10_t2_active` | Zeitschaltuhr aktiv (Ausgang 10, T2) | Clock timer active (Output 10, T2) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22316` | `out10_t3_active` | Zeitschaltuhr aktiv (Ausgang 10, T3) | Clock timer active (Output 10, T3) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22317` | `out10_t4_active` | Zeitschaltuhr aktiv (Ausgang 10, T4) | Clock timer active (Output 10, T4) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22318` | `out10_t5_active` | Zeitschaltuhr aktiv (Ausgang 10, T5) | Clock timer active (Output 10, T5) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22319` | `out10_t6_active` | Zeitschaltuhr aktiv (Ausgang 10, T6) | Clock timer active (Output 10, T6) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22320` | `pump_t1_active` | Zeitschaltuhr aktiv (pump t1 active) | Clock timer active (pump t1 active) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22321` | `pump_t2_active` | Zeitschaltuhr aktiv (pump t2 active) | Clock timer active (pump t2 active) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22322` | `pump_t3_active` | Zeitschaltuhr aktiv (pump t3 active) | Clock timer active (pump t3 active) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22323` | `pump_t4_active` | Zeitschaltuhr aktiv (pump t4 active) | Clock timer active (pump t4 active) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22324` | `pump_t5_active` | Zeitschaltuhr aktiv (pump t5 active) | Clock timer active (pump t5 active) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
-| `5.22325` | `pump_t6_active` | Zeitschaltuhr aktiv (pump t6 active) | Clock timer active (pump t6 active) | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22260` | `out1_t1_active` | Ausgang 1 Zeitschaltuhr 1: aktiv | Output 1 timer 1: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22261` | `out1_t2_active` | Ausgang 1 Zeitschaltuhr 2: aktiv | Output 1 timer 2: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22262` | `out1_t3_active` | Ausgang 1 Zeitschaltuhr 3: aktiv | Output 1 timer 3: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22263` | `out1_t4_active` | Ausgang 1 Zeitschaltuhr 4: aktiv | Output 1 timer 4: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22264` | `out1_t5_active` | Ausgang 1 Zeitschaltuhr 5: aktiv | Output 1 timer 5: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22265` | `out1_t6_active` | Ausgang 1 Zeitschaltuhr 6: aktiv | Output 1 timer 6: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22266` | `out2_t1_active` | Ausgang 2 Zeitschaltuhr 1: aktiv | Output 2 timer 1: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22267` | `out2_t2_active` | Ausgang 2 Zeitschaltuhr 2: aktiv | Output 2 timer 2: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22268` | `out2_t3_active` | Ausgang 2 Zeitschaltuhr 3: aktiv | Output 2 timer 3: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22269` | `out2_t4_active` | Ausgang 2 Zeitschaltuhr 4: aktiv | Output 2 timer 4: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22270` | `out2_t5_active` | Ausgang 2 Zeitschaltuhr 5: aktiv | Output 2 timer 5: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22271` | `out2_t6_active` | Ausgang 2 Zeitschaltuhr 6: aktiv | Output 2 timer 6: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22272` | `out3_t1_active` | Ausgang 3 Zeitschaltuhr 1: aktiv | Output 3 timer 1: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22273` | `out3_t2_active` | Ausgang 3 Zeitschaltuhr 2: aktiv | Output 3 timer 2: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22274` | `out3_t3_active` | Ausgang 3 Zeitschaltuhr 3: aktiv | Output 3 timer 3: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22275` | `out3_t4_active` | Ausgang 3 Zeitschaltuhr 4: aktiv | Output 3 timer 4: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22276` | `out3_t5_active` | Ausgang 3 Zeitschaltuhr 5: aktiv | Output 3 timer 5: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22277` | `out3_t6_active` | Ausgang 3 Zeitschaltuhr 6: aktiv | Output 3 timer 6: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22278` | `out4_t1_active` | Ausgang 4 Zeitschaltuhr 1: aktiv | Output 4 timer 1: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22279` | `out4_t2_active` | Ausgang 4 Zeitschaltuhr 2: aktiv | Output 4 timer 2: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22280` | `out4_t3_active` | Ausgang 4 Zeitschaltuhr 3: aktiv | Output 4 timer 3: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22281` | `out4_t4_active` | Ausgang 4 Zeitschaltuhr 4: aktiv | Output 4 timer 4: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22282` | `out4_t5_active` | Ausgang 4 Zeitschaltuhr 5: aktiv | Output 4 timer 5: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22283` | `out4_t6_active` | Ausgang 4 Zeitschaltuhr 6: aktiv | Output 4 timer 6: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22284` | `out5_t1_active` | Ausgang 5 Zeitschaltuhr 1: aktiv | Output 5 timer 1: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22285` | `out5_t2_active` | Ausgang 5 Zeitschaltuhr 2: aktiv | Output 5 timer 2: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22286` | `out5_t3_active` | Ausgang 5 Zeitschaltuhr 3: aktiv | Output 5 timer 3: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22287` | `out5_t4_active` | Ausgang 5 Zeitschaltuhr 4: aktiv | Output 5 timer 4: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22288` | `out5_t5_active` | Ausgang 5 Zeitschaltuhr 5: aktiv | Output 5 timer 5: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22289` | `out5_t6_active` | Ausgang 5 Zeitschaltuhr 6: aktiv | Output 5 timer 6: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22290` | `out6_t1_active` | Ausgang 6 Zeitschaltuhr 1: aktiv | Output 6 timer 1: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22291` | `out6_t2_active` | Ausgang 6 Zeitschaltuhr 2: aktiv | Output 6 timer 2: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22292` | `out6_t3_active` | Ausgang 6 Zeitschaltuhr 3: aktiv | Output 6 timer 3: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22293` | `out6_t4_active` | Ausgang 6 Zeitschaltuhr 4: aktiv | Output 6 timer 4: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22294` | `out6_t5_active` | Ausgang 6 Zeitschaltuhr 5: aktiv | Output 6 timer 5: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22295` | `out6_t6_active` | Ausgang 6 Zeitschaltuhr 6: aktiv | Output 6 timer 6: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22296` | `out7_t1_active` | Ausgang 7 Zeitschaltuhr 1: aktiv | Output 7 timer 1: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22297` | `out7_t2_active` | Ausgang 7 Zeitschaltuhr 2: aktiv | Output 7 timer 2: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22298` | `out7_t3_active` | Ausgang 7 Zeitschaltuhr 3: aktiv | Output 7 timer 3: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22299` | `out7_t4_active` | Ausgang 7 Zeitschaltuhr 4: aktiv | Output 7 timer 4: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22300` | `out7_t5_active` | Ausgang 7 Zeitschaltuhr 5: aktiv | Output 7 timer 5: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22301` | `out7_t6_active` | Ausgang 7 Zeitschaltuhr 6: aktiv | Output 7 timer 6: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22302` | `out8_t1_active` | Ausgang 8 Zeitschaltuhr 1: aktiv | Output 8 timer 1: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22303` | `out8_t2_active` | Ausgang 8 Zeitschaltuhr 2: aktiv | Output 8 timer 2: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22304` | `out8_t3_active` | Ausgang 8 Zeitschaltuhr 3: aktiv | Output 8 timer 3: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22305` | `out8_t4_active` | Ausgang 8 Zeitschaltuhr 4: aktiv | Output 8 timer 4: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22306` | `out8_t5_active` | Ausgang 8 Zeitschaltuhr 5: aktiv | Output 8 timer 5: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22307` | `out8_t6_active` | Ausgang 8 Zeitschaltuhr 6: aktiv | Output 8 timer 6: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22308` | `out9_t1_active` | Ausgang 9 Zeitschaltuhr 1: aktiv | Output 9 timer 1: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22309` | `out9_t2_active` | Ausgang 9 Zeitschaltuhr 2: aktiv | Output 9 timer 2: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22310` | `out9_t3_active` | Ausgang 9 Zeitschaltuhr 3: aktiv | Output 9 timer 3: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22311` | `out9_t4_active` | Ausgang 9 Zeitschaltuhr 4: aktiv | Output 9 timer 4: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22312` | `out9_t5_active` | Ausgang 9 Zeitschaltuhr 5: aktiv | Output 9 timer 5: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22313` | `out9_t6_active` | Ausgang 9 Zeitschaltuhr 6: aktiv | Output 9 timer 6: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22314` | `out10_t1_active` | Ausgang 10 Zeitschaltuhr 1: aktiv | Output 10 timer 1: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22315` | `out10_t2_active` | Ausgang 10 Zeitschaltuhr 2: aktiv | Output 10 timer 2: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22316` | `out10_t3_active` | Ausgang 10 Zeitschaltuhr 3: aktiv | Output 10 timer 3: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22317` | `out10_t4_active` | Ausgang 10 Zeitschaltuhr 4: aktiv | Output 10 timer 4: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22318` | `out10_t5_active` | Ausgang 10 Zeitschaltuhr 5: aktiv | Output 10 timer 5: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22319` | `out10_t6_active` | Ausgang 10 Zeitschaltuhr 6: aktiv | Output 10 timer 6: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22320` | `pump_t1_active` | Filterpumpe Zeitschaltuhr 1: aktiv | Filter pump timer 1: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22321` | `pump_t2_active` | Filterpumpe Zeitschaltuhr 2: aktiv | Filter pump timer 2: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22322` | `pump_t3_active` | Filterpumpe Zeitschaltuhr 3: aktiv | Filter pump timer 3: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22323` | `pump_t4_active` | Filterpumpe Zeitschaltuhr 4: aktiv | Filter pump timer 4: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22324` | `pump_t5_active` | Filterpumpe Zeitschaltuhr 5: aktiv | Filter pump timer 5: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
+| `5.22325` | `pump_t6_active` | Filterpumpe Zeitschaltuhr 6: aktiv | Filter pump timer 6: active | Firmware | switch |  |  | 7005 | ja | ja | ja | both |
 | `5.22326` | `mqtt_active` | MQTT Datenkommunikation für App verwenden | Use MQTT data communication for App | Firmware | switch |  |  | 7005 | ja | – | – | both |
 | `5.22327` | `btc_buttons` | Betriebsart Schwallwasserbehälter | Balance Tank Control Mode of Operation | Firmware | select |  |  | 7407 | ja | – | – | both |
 | `5.22328` | `btc_mode_menu` | Schwallwasserbehältersteuerung (btc mode menu) | Balance Tank Control (btc mode menu) | Firmware | switch |  |  | 7003 | ja | – | – | both |
@@ -2381,8 +2381,8 @@ Beschriftungen: **2510** aus der Gerätefirmware, **226** aus dem internen Bezei
 | `6.10531` | `local_user_3` | Benutzername 3 (Menü-Zugriff) | Username 3 (menu access) | Firmware | sensor |  |  |  | ja | – | – | both |
 | `6.10532` | `local_user_4` | Benutzername 4 (Menü-Zugriff) | Username 4 (menu access) | Firmware | sensor |  |  |  | ja | – | – | both |
 | `6.10533` | `pc_name` | Geräte-Name | Controller Name | Firmware | sensor |  |  |  | ja | – | – | both |
-| `6.10534` | `out1_name` | Name (1) | Name (1) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `6.10535` | `out2_name` | Name (2) | Name (2) | Firmware | sensor |  |  |  | ja | ja | ja | both |
+| `6.10534` | `out1_name` | Ausgang 1 Name | Output 1 name | Firmware | text |  |  |  | ja | ja | ja | both |
+| `6.10535` | `out2_name` | Ausgang 2 Name | Output 2 name | Firmware | text |  |  |  | ja | ja | ja | both |
 | `6.10536` | `serial_no_prefix` | Serien-Nr. (Prefix) | Serial No. (Prefix) | Firmware | sensor |  |  |  | ja | – | – | both |
 | `6.10537` | `ip_address` | Lokale IP-(Netzwerk-) Adresse (ip address) | Local IP (network) address (ip address) | Firmware | sensor |  |  |  | ja | – | – | both |
 | `6.10538` | `ip_netmask` | Subnetzmaske (ip netmask) | Subnet mask (ip netmask) | Firmware | sensor |  |  |  | ja | – | – | both |
@@ -2405,8 +2405,8 @@ Beschriftungen: **2510** aus der Gerätefirmware, **226** aus dem internen Bezei
 | `6.10555` | `my_image_2` | Name für 'My Image 2' | Name for 'My Image 2' | Firmware | sensor |  |  |  | ja | – | – | both |
 | `6.10556` | `my_image_3` | Name für 'My Image 3' | Name for 'My Image 3' | Firmware | sensor |  |  |  | ja | – | – | both |
 | `6.10557` | `my_image_4` | Name für 'My Image 4' | Name for 'My Image 4' | Firmware | sensor |  |  |  | ja | – | – | both |
-| `6.10558` | `out3_name` | Name (3) | Name (3) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `6.10559` | `out4_name` | Name (4) | Name (4) | Firmware | sensor |  |  |  | ja | ja | ja | both |
+| `6.10558` | `out3_name` | Ausgang 3 Name | Output 3 name | Firmware | text |  |  |  | ja | ja | ja | both |
+| `6.10559` | `out4_name` | Ausgang 4 Name | Output 4 name | Firmware | text |  |  |  | ja | ja | ja | both |
 | `6.10560` | `eventlog_name_on_usb` | Dateiname auf dem USB-Stick (eventlog name on usb) | Filename on USB stick (eventlog name on usb) | Firmware | sensor |  |  |  | ja | – | – | both |
 | `6.10561` | `local_user_5` | Benutzername 5 (Menü-Zugriff) | Username 5 (menu access) | Firmware | sensor |  |  |  | ja | – | – | both |
 | `6.10562` | `config_name` | Name der System-Konfiguration | System configuration name | Firmware | sensor |  |  |  | ja | – | – | both |
@@ -2414,12 +2414,12 @@ Beschriftungen: **2510** aus der Gerätefirmware, **226** aus dem internen Bezei
 | `6.10564` | `webportal_pin` | Webportal-PIN | Web portal PIN | Firmware | sensor |  |  |  | ja | – | – | both |
 | `6.10565` | `webportal_url` | Webportal-URL | Web portal URL | Firmware | sensor |  |  |  | ja | – | – | both |
 | `6.10566` | `webportal_port` | Webportal Port (VPN) | Web portal Port (VPN) | Firmware | sensor |  |  |  | ja | – | – | both |
-| `6.10567` | `out5_name` | Name (5) | Name (5) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `6.10568` | `out6_name` | Name (6) | Name (6) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `6.10569` | `out7_name` | Name (7) | Name (7) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `6.10570` | `out8_name` | Name (8) | Name (8) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `6.10571` | `out9_name` | Name (9) | Name (9) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `6.10572` | `out10_name` | Name (10) | Name (10) | Firmware | sensor |  |  |  | ja | ja | ja | both |
+| `6.10567` | `out5_name` | Ausgang 5 Name | Output 5 name | Firmware | text |  |  |  | ja | ja | ja | both |
+| `6.10568` | `out6_name` | Ausgang 6 Name | Output 6 name | Firmware | text |  |  |  | ja | ja | ja | both |
+| `6.10569` | `out7_name` | Ausgang 7 Name | Output 7 name | Firmware | text |  |  |  | ja | ja | ja | both |
+| `6.10570` | `out8_name` | Ausgang 8 Name | Output 8 name | Firmware | text |  |  |  | ja | ja | ja | both |
+| `6.10571` | `out9_name` | Ausgang 9 Name | Output 9 name | Firmware | text |  |  |  | ja | ja | ja | both |
+| `6.10572` | `out10_name` | Ausgang 10 Name | Output 10 name | Firmware | text |  |  |  | ja | ja | ja | both |
 | `6.10573` | `backwash_name` | Name | Name | Firmware | sensor |  |  |  | ja | – | – | both |
 | `6.10574` | `url_password_1` | Passwort für Login per URL (url password 1) | Password for login with URL (url password 1) | Firmware | sensor |  |  |  | ja | – | – | both |
 | `6.10575` | `url_password_2` | Passwort für Login per URL (url password 2) | Password for login with URL (url password 2) | Firmware | sensor |  |  |  | ja | – | – | both |
@@ -2431,10 +2431,10 @@ Beschriftungen: **2510** aus der Gerätefirmware, **226** aus dem internen Bezei
 | `6.10581` | `email_smtp_password_wp` | Webportal E-Mail Passwort | Web portal e-mail password | Firmware | sensor |  |  |  | ja | – | – | both |
 | `6.10582` | `email_sender_address_wp` | Webportal E-Mail Adresse | Web portal e-mail address | Firmware | sensor |  |  |  | ja | – | – | both |
 | `6.10583` | `webportal_url_new` | Webportal-URL (neu) | Web portal URL (new) | Firmware | sensor |  |  |  | ja | – | – | both |
-| `6.10584` | `in1_name` | Bezeichnung für Eingang IN 1 | Name for input IN 1 | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `6.10585` | `in2_name` | Bezeichnung für Eingang IN 2 | Name for input IN 2 | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `6.10586` | `in3_name` | Bezeichnung für Eingang IN 3 | Name for input IN 3 | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `6.10587` | `in4_name` | Bezeichnung für Eingang IN 4 | Name for input IN 4 | Firmware | sensor |  |  |  | ja | ja | ja | both |
+| `6.10584` | `in1_name` | Bezeichnung für Eingang IN 1 | Name for input IN 1 | Firmware | text |  |  |  | ja | ja | ja | both |
+| `6.10585` | `in2_name` | Bezeichnung für Eingang IN 2 | Name for input IN 2 | Firmware | text |  |  |  | ja | ja | ja | both |
+| `6.10586` | `in3_name` | Bezeichnung für Eingang IN 3 | Name for input IN 3 | Firmware | text |  |  |  | ja | ja | ja | both |
+| `6.10587` | `in4_name` | Bezeichnung für Eingang IN 4 | Name for input IN 4 | Firmware | text |  |  |  | ja | ja | ja | both |
 | `8.2002` | `al_delay` | Alarm Startverzögerung | Alarm start delay | abgeleitet | binary_sensor |  |  |  | – | ja | ja | both |
 | `8.2003` | `al_flow` | Alarm Durchfluss | Alarm flow | abgeleitet | binary_sensor |  |  |  | – | ja | ja | both |
 | `8.2004` | `al_circulation` | Alarm Umwälzung | Alarm circulation | abgeleitet | binary_sensor |  |  |  | – | ja | ja | both |
@@ -2590,157 +2590,157 @@ Beschriftungen: **2510** aus der Gerätefirmware, **226** aus dem internen Bezei
 | `8.2186` | `al_backwash_failed_pump` | Alarm Rückspülung fehlgeschlagen (Pumpe) | Alarm Backwash failed (pump) | abgeleitet | binary_sensor |  |  |  | – | – | – | both |
 | `8.2187` | `al_backwash_failed_pool_tank` | Alarm Rückspülung fehlgeschlagen (Schwallwasserbehälter) | Alarm Backwash failed (surge tank) | abgeleitet | binary_sensor |  |  |  | – | – | – | both |
 | `25.8501` | `current` | Uhrzeit | Time | Firmware | sensor |  |  |  | ja | – | – | both |
-| `25.8502` | `out1_on_time_1` | Einschaltzeit (1) (Ausgang 1) | Switch-on time (1) (Output 1) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8503` | `out1_on_time_2` | Einschaltzeit (2) (Ausgang 1) | Switch-on time (2) (Output 1) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8504` | `out1_on_time_3` | Einschaltzeit (3) (Ausgang 1) | Switch-on time (3) (Output 1) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8505` | `out1_off_time_1` | Ausschaltzeit (1) (Ausgang 1) | Switch-off time (1) (Output 1) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8506` | `out1_off_time_2` | Ausschaltzeit (2) (Ausgang 1) | Switch-off time (2) (Output 1) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8507` | `out1_off_time_3` | Ausschaltzeit (3) (Ausgang 1) | Switch-off time (3) (Output 1) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8508` | `out2_on_time_1` | Einschaltzeit (1) (Ausgang 2) | Switch-on time (1) (Output 2) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8509` | `out2_on_time_2` | Einschaltzeit (2) (Ausgang 2) | Switch-on time (2) (Output 2) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8510` | `out2_on_time_3` | Einschaltzeit (3) (Ausgang 2) | Switch-on time (3) (Output 2) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8511` | `out2_off_time_1` | Ausschaltzeit (1) (Ausgang 2) | Switch-off time (1) (Output 2) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8512` | `out2_off_time_2` | Ausschaltzeit (2) (Ausgang 2) | Switch-off time (2) (Output 2) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8513` | `out2_off_time_3` | Ausschaltzeit (3) (Ausgang 2) | Switch-off time (3) (Output 2) | Firmware | sensor |  |  |  | ja | ja | ja | both |
+| `25.8502` | `out1_on_time_1` | Ausgang 1 Zeitschaltuhr 1: Einschaltzeit | Output 1 timer 1: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8503` | `out1_on_time_2` | Ausgang 1 Zeitschaltuhr 2: Einschaltzeit | Output 1 timer 2: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8504` | `out1_on_time_3` | Ausgang 1 Zeitschaltuhr 3: Einschaltzeit | Output 1 timer 3: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8505` | `out1_off_time_1` | Ausgang 1 Zeitschaltuhr 1: Ausschaltzeit | Output 1 timer 1: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8506` | `out1_off_time_2` | Ausgang 1 Zeitschaltuhr 2: Ausschaltzeit | Output 1 timer 2: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8507` | `out1_off_time_3` | Ausgang 1 Zeitschaltuhr 3: Ausschaltzeit | Output 1 timer 3: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8508` | `out2_on_time_1` | Ausgang 2 Zeitschaltuhr 1: Einschaltzeit | Output 2 timer 1: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8509` | `out2_on_time_2` | Ausgang 2 Zeitschaltuhr 2: Einschaltzeit | Output 2 timer 2: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8510` | `out2_on_time_3` | Ausgang 2 Zeitschaltuhr 3: Einschaltzeit | Output 2 timer 3: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8511` | `out2_off_time_1` | Ausgang 2 Zeitschaltuhr 1: Ausschaltzeit | Output 2 timer 1: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8512` | `out2_off_time_2` | Ausgang 2 Zeitschaltuhr 2: Ausschaltzeit | Output 2 timer 2: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8513` | `out2_off_time_3` | Ausgang 2 Zeitschaltuhr 3: Ausschaltzeit | Output 2 timer 3: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
 | `25.8514` | `o2_addon_time` | Uhrzeit Zusatz-Dosierungen | Clock time | Firmware | sensor |  |  |  | ja | – | – | both |
-| `25.8515` | `out3_on_time_1` | Einschaltzeit (1) (Ausgang 3) | Switch-on time (1) (Output 3) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8516` | `out3_on_time_2` | Einschaltzeit (2) (Ausgang 3) | Switch-on time (2) (Output 3) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8517` | `out3_on_time_3` | Einschaltzeit (3) (Ausgang 3) | Switch-on time (3) (Output 3) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8518` | `out3_off_time_1` | Ausschaltzeit (1) (Ausgang 3) | Switch-off time (1) (Output 3) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8519` | `out3_off_time_2` | Ausschaltzeit (2) (Ausgang 3) | Switch-off time (2) (Output 3) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8520` | `out3_off_time_3` | Ausschaltzeit (3) (Ausgang 3) | Switch-off time (3) (Output 3) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8521` | `out4_on_time_1` | Einschaltzeit (1) (Ausgang 4) | Switch-on time (1) (Output 4) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8522` | `out4_on_time_2` | Einschaltzeit (2) (Ausgang 4) | Switch-on time (2) (Output 4) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8523` | `out4_on_time_3` | Einschaltzeit (3) (Ausgang 4) | Switch-on time (3) (Output 4) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8524` | `out4_off_time_1` | Ausschaltzeit (1) (Ausgang 4) | Switch-off time (1) (Output 4) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8525` | `out4_off_time_2` | Ausschaltzeit (2) (Ausgang 4) | Switch-off time (2) (Output 4) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8526` | `out4_off_time_3` | Ausschaltzeit (3) (Ausgang 4) | Switch-off time (3) (Output 4) | Firmware | sensor |  |  |  | ja | ja | ja | both |
+| `25.8515` | `out3_on_time_1` | Ausgang 3 Zeitschaltuhr 1: Einschaltzeit | Output 3 timer 1: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8516` | `out3_on_time_2` | Ausgang 3 Zeitschaltuhr 2: Einschaltzeit | Output 3 timer 2: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8517` | `out3_on_time_3` | Ausgang 3 Zeitschaltuhr 3: Einschaltzeit | Output 3 timer 3: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8518` | `out3_off_time_1` | Ausgang 3 Zeitschaltuhr 1: Ausschaltzeit | Output 3 timer 1: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8519` | `out3_off_time_2` | Ausgang 3 Zeitschaltuhr 2: Ausschaltzeit | Output 3 timer 2: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8520` | `out3_off_time_3` | Ausgang 3 Zeitschaltuhr 3: Ausschaltzeit | Output 3 timer 3: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8521` | `out4_on_time_1` | Ausgang 4 Zeitschaltuhr 1: Einschaltzeit | Output 4 timer 1: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8522` | `out4_on_time_2` | Ausgang 4 Zeitschaltuhr 2: Einschaltzeit | Output 4 timer 2: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8523` | `out4_on_time_3` | Ausgang 4 Zeitschaltuhr 3: Einschaltzeit | Output 4 timer 3: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8524` | `out4_off_time_1` | Ausgang 4 Zeitschaltuhr 1: Ausschaltzeit | Output 4 timer 1: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8525` | `out4_off_time_2` | Ausgang 4 Zeitschaltuhr 2: Ausschaltzeit | Output 4 timer 2: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8526` | `out4_off_time_3` | Ausgang 4 Zeitschaltuhr 3: Ausschaltzeit | Output 4 timer 3: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
 | `25.8527` | `flock_on_time_1` | Einschaltzeit (1) (flock on time 1) | Switch-on time (1) (flock on time 1) | Firmware | sensor |  |  |  | ja | – | – | both |
 | `25.8528` | `flock_on_time_2` | Einschaltzeit (2) (flock on time 2) | Switch-on time (2) (flock on time 2) | Firmware | sensor |  |  |  | ja | – | – | both |
 | `25.8529` | `flock_on_time_3` | Einschaltzeit (3) (flock on time 3) | Switch-on time (3) (flock on time 3) | Firmware | sensor |  |  |  | ja | – | – | both |
 | `25.8530` | `flock_off_time_1` | Ausschaltzeit (1) (flock off time 1) | Switch-off time (1) (flock off time 1) | Firmware | sensor |  |  |  | ja | – | – | both |
 | `25.8531` | `flock_off_time_2` | Ausschaltzeit (2) (flock off time 2) | Switch-off time (2) (flock off time 2) | Firmware | sensor |  |  |  | ja | – | – | both |
 | `25.8532` | `flock_off_time_3` | Ausschaltzeit (3) (flock off time 3) | Switch-off time (3) (flock off time 3) | Firmware | sensor |  |  |  | ja | – | – | both |
-| `25.8533` | `pump_on_time_1` | Einschaltzeit (1) (pump on time 1) | Switch-on time (1) (pump on time 1) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8534` | `pump_on_time_2` | Einschaltzeit (2) (pump on time 2) | Switch-on time (2) (pump on time 2) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8535` | `pump_on_time_3` | Einschaltzeit (3) (pump on time 3) | Switch-on time (3) (pump on time 3) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8536` | `pump_off_time_1` | Ausschaltzeit (1) (pump off time 1) | Switch-off time (1) (pump off time 1) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8537` | `pump_off_time_2` | Ausschaltzeit (2) (pump off time 2) | Switch-off time (2) (pump off time 2) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8538` | `pump_off_time_3` | Ausschaltzeit (3) (pump off time 3) | Switch-off time (3) (pump off time 3) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8539` | `pump_on_time_4` | Einschaltzeit (4) (pump on time 4) | Switch-on time (4) (pump on time 4) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8540` | `pump_on_time_5` | Einschaltzeit (5) (pump on time 5) | Switch-on time (5) (pump on time 5) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8541` | `pump_on_time_6` | Einschaltzeit (6) (pump on time 6) | Switch-on time (6) (pump on time 6) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8542` | `pump_off_time_4` | Ausschaltzeit (4) (pump off time 4) | Switch-off time (4) (pump off time 4) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8543` | `pump_off_time_5` | Ausschaltzeit (5) (pump off time 5) | Switch-off time (5) (pump off time 5) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8544` | `pump_off_time_6` | Ausschaltzeit (6) (pump off time 6) | Switch-off time (6) (pump off time 6) | Firmware | sensor |  |  |  | ja | ja | ja | both |
+| `25.8533` | `pump_on_time_1` | Filterpumpe Zeitschaltuhr 1: Einschaltzeit | Filter pump timer 1: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8534` | `pump_on_time_2` | Filterpumpe Zeitschaltuhr 2: Einschaltzeit | Filter pump timer 2: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8535` | `pump_on_time_3` | Filterpumpe Zeitschaltuhr 3: Einschaltzeit | Filter pump timer 3: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8536` | `pump_off_time_1` | Filterpumpe Zeitschaltuhr 1: Ausschaltzeit | Filter pump timer 1: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8537` | `pump_off_time_2` | Filterpumpe Zeitschaltuhr 2: Ausschaltzeit | Filter pump timer 2: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8538` | `pump_off_time_3` | Filterpumpe Zeitschaltuhr 3: Ausschaltzeit | Filter pump timer 3: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8539` | `pump_on_time_4` | Filterpumpe Zeitschaltuhr 4: Einschaltzeit | Filter pump timer 4: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8540` | `pump_on_time_5` | Filterpumpe Zeitschaltuhr 5: Einschaltzeit | Filter pump timer 5: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8541` | `pump_on_time_6` | Filterpumpe Zeitschaltuhr 6: Einschaltzeit | Filter pump timer 6: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8542` | `pump_off_time_4` | Filterpumpe Zeitschaltuhr 4: Ausschaltzeit | Filter pump timer 4: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8543` | `pump_off_time_5` | Filterpumpe Zeitschaltuhr 5: Ausschaltzeit | Filter pump timer 5: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8544` | `pump_off_time_6` | Filterpumpe Zeitschaltuhr 6: Ausschaltzeit | Filter pump timer 6: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
 | `25.8545` | `eco_on_time_1` | Einschaltzeit (1) (eco on time 1) | Switch-on time (1) (eco on time 1) | Firmware | sensor |  |  |  | ja | – | – | both |
 | `25.8546` | `eco_on_time_2` | Einschaltzeit (2) (eco on time 2) | Switch-on time (2) (eco on time 2) | Firmware | sensor |  |  |  | ja | – | – | both |
 | `25.8547` | `eco_on_time_3` | Einschaltzeit (3) (eco on time 3) | Switch-on time (3) (eco on time 3) | Firmware | sensor |  |  |  | ja | – | – | both |
 | `25.8548` | `eco_off_time_1` | Ausschaltzeit (1) (eco off time 1) | Switch-off time (1) (eco off time 1) | Firmware | sensor |  |  |  | ja | – | – | both |
 | `25.8549` | `eco_off_time_2` | Ausschaltzeit (2) (eco off time 2) | Switch-off time (2) (eco off time 2) | Firmware | sensor |  |  |  | ja | – | – | both |
 | `25.8550` | `eco_off_time_3` | Ausschaltzeit (3) (eco off time 3) | Switch-off time (3) (eco off time 3) | Firmware | sensor |  |  |  | ja | – | – | both |
-| `25.8551` | `out1_on_time_4` | Einschaltzeit (4) (Ausgang 1) | Switch-on time (4) (Output 1) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8552` | `out1_on_time_5` | Einschaltzeit (5) (Ausgang 1) | Switch-on time (5) (Output 1) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8553` | `out1_on_time_6` | Einschaltzeit (6) (Ausgang 1) | Switch-on time (6) (Output 1) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8554` | `out1_off_time_4` | Ausschaltzeit (4) (Ausgang 1) | Switch-off time (4) (Output 1) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8555` | `out1_off_time_5` | Ausschaltzeit (5) (Ausgang 1) | Switch-off time (5) (Output 1) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8556` | `out1_off_time_6` | Ausschaltzeit (6) (Ausgang 1) | Switch-off time (6) (Output 1) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8557` | `out2_on_time_4` | Einschaltzeit (4) (Ausgang 2) | Switch-on time (4) (Output 2) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8558` | `out2_on_time_5` | Einschaltzeit (5) (Ausgang 2) | Switch-on time (5) (Output 2) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8559` | `out2_on_time_6` | Einschaltzeit (6) (Ausgang 2) | Switch-on time (6) (Output 2) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8560` | `out2_off_time_4` | Ausschaltzeit (4) (Ausgang 2) | Switch-off time (4) (Output 2) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8561` | `out2_off_time_5` | Ausschaltzeit (5) (Ausgang 2) | Switch-off time (5) (Output 2) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8562` | `out2_off_time_6` | Ausschaltzeit (6) (Ausgang 2) | Switch-off time (6) (Output 2) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8563` | `out3_on_time_4` | Einschaltzeit (4) (Ausgang 3) | Switch-on time (4) (Output 3) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8564` | `out3_on_time_5` | Einschaltzeit (5) (Ausgang 3) | Switch-on time (5) (Output 3) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8565` | `out3_on_time_6` | Einschaltzeit (6) (Ausgang 3) | Switch-on time (6) (Output 3) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8566` | `out3_off_time_4` | Ausschaltzeit (4) (Ausgang 3) | Switch-off time (4) (Output 3) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8567` | `out3_off_time_5` | Ausschaltzeit (5) (Ausgang 3) | Switch-off time (5) (Output 3) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8568` | `out3_off_time_6` | Ausschaltzeit (6) (Ausgang 3) | Switch-off time (6) (Output 3) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8569` | `out4_on_time_4` | Einschaltzeit (4) (Ausgang 4) | Switch-on time (4) (Output 4) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8570` | `out4_on_time_5` | Einschaltzeit (5) (Ausgang 4) | Switch-on time (5) (Output 4) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8571` | `out4_on_time_6` | Einschaltzeit (6) (Ausgang 4) | Switch-on time (6) (Output 4) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8572` | `out4_off_time_4` | Ausschaltzeit (4) (Ausgang 4) | Switch-off time (4) (Output 4) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8573` | `out4_off_time_5` | Ausschaltzeit (5) (Ausgang 4) | Switch-off time (5) (Output 4) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8574` | `out4_off_time_6` | Ausschaltzeit (6) (Ausgang 4) | Switch-off time (6) (Output 4) | Firmware | sensor |  |  |  | ja | ja | ja | both |
+| `25.8551` | `out1_on_time_4` | Ausgang 1 Zeitschaltuhr 4: Einschaltzeit | Output 1 timer 4: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8552` | `out1_on_time_5` | Ausgang 1 Zeitschaltuhr 5: Einschaltzeit | Output 1 timer 5: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8553` | `out1_on_time_6` | Ausgang 1 Zeitschaltuhr 6: Einschaltzeit | Output 1 timer 6: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8554` | `out1_off_time_4` | Ausgang 1 Zeitschaltuhr 4: Ausschaltzeit | Output 1 timer 4: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8555` | `out1_off_time_5` | Ausgang 1 Zeitschaltuhr 5: Ausschaltzeit | Output 1 timer 5: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8556` | `out1_off_time_6` | Ausgang 1 Zeitschaltuhr 6: Ausschaltzeit | Output 1 timer 6: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8557` | `out2_on_time_4` | Ausgang 2 Zeitschaltuhr 4: Einschaltzeit | Output 2 timer 4: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8558` | `out2_on_time_5` | Ausgang 2 Zeitschaltuhr 5: Einschaltzeit | Output 2 timer 5: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8559` | `out2_on_time_6` | Ausgang 2 Zeitschaltuhr 6: Einschaltzeit | Output 2 timer 6: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8560` | `out2_off_time_4` | Ausgang 2 Zeitschaltuhr 4: Ausschaltzeit | Output 2 timer 4: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8561` | `out2_off_time_5` | Ausgang 2 Zeitschaltuhr 5: Ausschaltzeit | Output 2 timer 5: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8562` | `out2_off_time_6` | Ausgang 2 Zeitschaltuhr 6: Ausschaltzeit | Output 2 timer 6: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8563` | `out3_on_time_4` | Ausgang 3 Zeitschaltuhr 4: Einschaltzeit | Output 3 timer 4: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8564` | `out3_on_time_5` | Ausgang 3 Zeitschaltuhr 5: Einschaltzeit | Output 3 timer 5: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8565` | `out3_on_time_6` | Ausgang 3 Zeitschaltuhr 6: Einschaltzeit | Output 3 timer 6: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8566` | `out3_off_time_4` | Ausgang 3 Zeitschaltuhr 4: Ausschaltzeit | Output 3 timer 4: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8567` | `out3_off_time_5` | Ausgang 3 Zeitschaltuhr 5: Ausschaltzeit | Output 3 timer 5: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8568` | `out3_off_time_6` | Ausgang 3 Zeitschaltuhr 6: Ausschaltzeit | Output 3 timer 6: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8569` | `out4_on_time_4` | Ausgang 4 Zeitschaltuhr 4: Einschaltzeit | Output 4 timer 4: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8570` | `out4_on_time_5` | Ausgang 4 Zeitschaltuhr 5: Einschaltzeit | Output 4 timer 5: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8571` | `out4_on_time_6` | Ausgang 4 Zeitschaltuhr 6: Einschaltzeit | Output 4 timer 6: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8572` | `out4_off_time_4` | Ausgang 4 Zeitschaltuhr 4: Ausschaltzeit | Output 4 timer 4: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8573` | `out4_off_time_5` | Ausgang 4 Zeitschaltuhr 5: Ausschaltzeit | Output 4 timer 5: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8574` | `out4_off_time_6` | Ausgang 4 Zeitschaltuhr 6: Ausschaltzeit | Output 4 timer 6: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
 | `25.8575` | `eco_on_time_4` | Einschaltzeit (4) (eco on time 4) | Switch-on time (4) (eco on time 4) | Firmware | sensor |  |  |  | ja | – | – | both |
 | `25.8576` | `eco_on_time_5` | Einschaltzeit (5) (eco on time 5) | Switch-on time (5) (eco on time 5) | Firmware | sensor |  |  |  | ja | – | – | both |
 | `25.8577` | `eco_on_time_6` | Einschaltzeit (6) (eco on time 6) | Switch-on time (6) (eco on time 6) | Firmware | sensor |  |  |  | ja | – | – | both |
 | `25.8578` | `eco_off_time_4` | Ausschaltzeit (4) (eco off time 4) | Switch-off time (4) (eco off time 4) | Firmware | sensor |  |  |  | ja | – | – | both |
 | `25.8579` | `eco_off_time_5` | Ausschaltzeit (5) (eco off time 5) | Switch-off time (5) (eco off time 5) | Firmware | sensor |  |  |  | ja | – | – | both |
 | `25.8580` | `eco_off_time_6` | Ausschaltzeit (6) (eco off time 6) | Switch-off time(6) | Firmware | sensor |  |  |  | ja | – | – | both |
-| `25.8581` | `out5_on_time_1` | Einschaltzeit (1) (Ausgang 5) | Switch-on time (1) (Output 5) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8582` | `out5_on_time_2` | Einschaltzeit (2) (Ausgang 5) | Switch-on time (2) (Output 5) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8583` | `out5_on_time_3` | Einschaltzeit (3) (Ausgang 5) | Switch-on time (3) (Output 5) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8584` | `out5_on_time_4` | Einschaltzeit (4) (Ausgang 5) | Switch-on time (4) (Output 5) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8585` | `out5_on_time_5` | Einschaltzeit (5) (Ausgang 5) | Switch-on time (5) (Output 5) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8586` | `out5_on_time_6` | Einschaltzeit (6) (Ausgang 5) | Switch-on time (6) (Output 5) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8587` | `out5_off_time_1` | Ausschaltzeit (1) (Ausgang 5) | Switch-off time (1) (Output 5) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8588` | `out5_off_time_2` | Ausschaltzeit (2) (Ausgang 5) | Switch-off time (2) (Output 5) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8589` | `out5_off_time_3` | Ausschaltzeit (3) (Ausgang 5) | Switch-off time (3) (Output 5) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8590` | `out5_off_time_4` | Ausschaltzeit (4) (Ausgang 5) | Switch-off time (4) (Output 5) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8591` | `out5_off_time_5` | Ausschaltzeit (5) (Ausgang 5) | Switch-off time (5) (Output 5) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8592` | `out5_off_time_6` | Ausschaltzeit (6) (Ausgang 5) | Switch-off time (6) (Output 5) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8593` | `out6_on_time_1` | Einschaltzeit (1) (Ausgang 6) | Switch-on time (1) (Output 6) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8594` | `out6_on_time_2` | Einschaltzeit (2) (Ausgang 6) | Switch-on time (2) (Output 6) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8595` | `out6_on_time_3` | Einschaltzeit (3) (Ausgang 6) | Switch-on time (3) (Output 6) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8596` | `out6_on_time_4` | Einschaltzeit (4) (Ausgang 6) | Switch-on time (4) (Output 6) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8597` | `out6_on_time_5` | Einschaltzeit (5) (Ausgang 6) | Switch-on time (5) (Output 6) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8598` | `out6_on_time_6` | Einschaltzeit (6) (Ausgang 6) | Switch-on time (6) (Output 6) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8599` | `out6_off_time_1` | Ausschaltzeit (1) (Ausgang 6) | Switch-off time (1) (Output 6) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8600` | `out6_off_time_2` | Ausschaltzeit (2) (Ausgang 6) | Switch-off time (2) (Output 6) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8601` | `out6_off_time_3` | Ausschaltzeit (3) (Ausgang 6) | Switch-off time (3) (Output 6) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8602` | `out6_off_time_4` | Ausschaltzeit (4) (Ausgang 6) | Switch-off time (4) (Output 6) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8603` | `out6_off_time_5` | Ausschaltzeit (5) (Ausgang 6) | Switch-off time (5) (Output 6) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8604` | `out6_off_time_6` | Ausschaltzeit (6) (Ausgang 6) | Switch-off time (6) (Output 6) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8605` | `out7_on_time_1` | Einschaltzeit (1) (Ausgang 7) | Switch-on time (1) (Output 7) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8606` | `out7_on_time_2` | Einschaltzeit (2) (Ausgang 7) | Switch-on time (2) (Output 7) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8607` | `out7_on_time_3` | Einschaltzeit (3) (Ausgang 7) | Switch-on time (3) (Output 7) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8608` | `out7_on_time_4` | Einschaltzeit (4) (Ausgang 7) | Switch-on time (4) (Output 7) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8609` | `out7_on_time_5` | Einschaltzeit (5) (Ausgang 7) | Switch-on time (5) (Output 7) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8610` | `out7_on_time_6` | Einschaltzeit (6) (Ausgang 7) | Switch-on time (6) (Output 7) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8611` | `out7_off_time_1` | Ausschaltzeit (1) (Ausgang 7) | Switch-off time (1) (Output 7) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8612` | `out7_off_time_2` | Ausschaltzeit (2) (Ausgang 7) | Switch-off time (2) (Output 7) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8613` | `out7_off_time_3` | Ausschaltzeit (3) (Ausgang 7) | Switch-off time (3) (Output 7) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8614` | `out7_off_time_4` | Ausschaltzeit (4) (Ausgang 7) | Switch-off time (4) (Output 7) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8615` | `out7_off_time_5` | Ausschaltzeit (5) (Ausgang 7) | Switch-off time (5) (Output 7) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8616` | `out7_off_time_6` | Ausschaltzeit (6) (Ausgang 7) | Switch-off time (6) (Output 7) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8617` | `out8_on_time_1` | Einschaltzeit (1) (Ausgang 8) | Switch-on time (1) (Output 8) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8618` | `out8_on_time_2` | Einschaltzeit (2) (Ausgang 8) | Switch-on time (2) (Output 8) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8619` | `out8_on_time_3` | Einschaltzeit (3) (Ausgang 8) | Switch-on time (3) (Output 8) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8620` | `out8_on_time_4` | Einschaltzeit (4) (Ausgang 8) | Switch-on time (4) (Output 8) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8621` | `out8_on_time_5` | Einschaltzeit (5) (Ausgang 8) | Switch-on time (5) (Output 8) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8622` | `out8_on_time_6` | Einschaltzeit (6) (Ausgang 8) | Switch-on time (6) (Output 8) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8623` | `out8_off_time_1` | Ausschaltzeit (1) (Ausgang 8) | Switch-off time (1) (Output 8) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8624` | `out8_off_time_2` | Ausschaltzeit (2) (Ausgang 8) | Switch-off time (2) (Output 8) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8625` | `out8_off_time_3` | Ausschaltzeit (3) (Ausgang 8) | Switch-off time (3) (Output 8) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8626` | `out8_off_time_4` | Ausschaltzeit (4) (Ausgang 8) | Switch-off time (4) (Output 8) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8627` | `out8_off_time_5` | Ausschaltzeit (5) (Ausgang 8) | Switch-off time (5) (Output 8) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8628` | `out8_off_time_6` | Ausschaltzeit (6) (Ausgang 8) | Switch-off time (6) (Output 8) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8629` | `out9_on_time_1` | Einschaltzeit (1) (Ausgang 9) | Switch-on time (1) (Output 9) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8630` | `out9_on_time_2` | Einschaltzeit (2) (Ausgang 9) | Switch-on time (2) (Output 9) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8631` | `out9_on_time_3` | Einschaltzeit (3) (Ausgang 9) | Switch-on time (3) (Output 9) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8632` | `out9_on_time_4` | Einschaltzeit (4) (Ausgang 9) | Switch-on time (4) (Output 9) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8633` | `out9_on_time_5` | Einschaltzeit (5) (Ausgang 9) | Switch-on time (5) (Output 9) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8634` | `out9_on_time_6` | Einschaltzeit (6) (Ausgang 9) | Switch-on time (6) (Output 9) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8635` | `out9_off_time_1` | Ausschaltzeit (1) (Ausgang 9) | Switch-off time (1) (Output 9) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8636` | `out9_off_time_2` | Ausschaltzeit (2) (Ausgang 9) | Switch-off time (2) (Output 9) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8637` | `out9_off_time_3` | Ausschaltzeit (3) (Ausgang 9) | Switch-off time (3) (Output 9) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8638` | `out9_off_time_4` | Ausschaltzeit (4) (Ausgang 9) | Switch-off time (4) (Output 9) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8639` | `out9_off_time_5` | Ausschaltzeit (5) (Ausgang 9) | Switch-off time (5) (Output 9) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8640` | `out9_off_time_6` | Ausschaltzeit (6) (Ausgang 9) | Switch-off time (6) (Output 9) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8641` | `out10_on_time_1` | Einschaltzeit (1) (Ausgang 10) | Switch-on time (1) (Output 10) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8642` | `out10_on_time_2` | Einschaltzeit (2) (Ausgang 10) | Switch-on time (2) (Output 10) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8643` | `out10_on_time_3` | Einschaltzeit (3) (Ausgang 10) | Switch-on time (3) (Output 10) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8644` | `out10_on_time_4` | Einschaltzeit (4) (Ausgang 10) | Switch-on time (4) (Output 10) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8645` | `out10_on_time_5` | Einschaltzeit (5) (Ausgang 10) | Switch-on time (5) (Output 10) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8646` | `out10_on_time_6` | Einschaltzeit (6) (Ausgang 10) | Switch-on time (6) (Output 10) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8647` | `out10_off_time_1` | Ausschaltzeit (1) (Ausgang 10) | Switch-off time (1) (Output 10) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8648` | `out10_off_time_2` | Ausschaltzeit (2) (Ausgang 10) | Switch-off time (2) (Output 10) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8649` | `out10_off_time_3` | Ausschaltzeit (3) (Ausgang 10) | Switch-off time (3) (Output 10) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8650` | `out10_off_time_4` | Ausschaltzeit (4) (Ausgang 10) | Switch-off time (4) (Output 10) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8651` | `out10_off_time_5` | Ausschaltzeit (5) (Ausgang 10) | Switch-off time (5) (Output 10) | Firmware | sensor |  |  |  | ja | ja | ja | both |
-| `25.8652` | `out10_off_time_6` | Ausschaltzeit (6) (Ausgang 10) | Switch-off time (6) (Output 10) | Firmware | sensor |  |  |  | ja | ja | ja | both |
+| `25.8581` | `out5_on_time_1` | Ausgang 5 Zeitschaltuhr 1: Einschaltzeit | Output 5 timer 1: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8582` | `out5_on_time_2` | Ausgang 5 Zeitschaltuhr 2: Einschaltzeit | Output 5 timer 2: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8583` | `out5_on_time_3` | Ausgang 5 Zeitschaltuhr 3: Einschaltzeit | Output 5 timer 3: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8584` | `out5_on_time_4` | Ausgang 5 Zeitschaltuhr 4: Einschaltzeit | Output 5 timer 4: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8585` | `out5_on_time_5` | Ausgang 5 Zeitschaltuhr 5: Einschaltzeit | Output 5 timer 5: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8586` | `out5_on_time_6` | Ausgang 5 Zeitschaltuhr 6: Einschaltzeit | Output 5 timer 6: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8587` | `out5_off_time_1` | Ausgang 5 Zeitschaltuhr 1: Ausschaltzeit | Output 5 timer 1: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8588` | `out5_off_time_2` | Ausgang 5 Zeitschaltuhr 2: Ausschaltzeit | Output 5 timer 2: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8589` | `out5_off_time_3` | Ausgang 5 Zeitschaltuhr 3: Ausschaltzeit | Output 5 timer 3: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8590` | `out5_off_time_4` | Ausgang 5 Zeitschaltuhr 4: Ausschaltzeit | Output 5 timer 4: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8591` | `out5_off_time_5` | Ausgang 5 Zeitschaltuhr 5: Ausschaltzeit | Output 5 timer 5: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8592` | `out5_off_time_6` | Ausgang 5 Zeitschaltuhr 6: Ausschaltzeit | Output 5 timer 6: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8593` | `out6_on_time_1` | Ausgang 6 Zeitschaltuhr 1: Einschaltzeit | Output 6 timer 1: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8594` | `out6_on_time_2` | Ausgang 6 Zeitschaltuhr 2: Einschaltzeit | Output 6 timer 2: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8595` | `out6_on_time_3` | Ausgang 6 Zeitschaltuhr 3: Einschaltzeit | Output 6 timer 3: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8596` | `out6_on_time_4` | Ausgang 6 Zeitschaltuhr 4: Einschaltzeit | Output 6 timer 4: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8597` | `out6_on_time_5` | Ausgang 6 Zeitschaltuhr 5: Einschaltzeit | Output 6 timer 5: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8598` | `out6_on_time_6` | Ausgang 6 Zeitschaltuhr 6: Einschaltzeit | Output 6 timer 6: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8599` | `out6_off_time_1` | Ausgang 6 Zeitschaltuhr 1: Ausschaltzeit | Output 6 timer 1: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8600` | `out6_off_time_2` | Ausgang 6 Zeitschaltuhr 2: Ausschaltzeit | Output 6 timer 2: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8601` | `out6_off_time_3` | Ausgang 6 Zeitschaltuhr 3: Ausschaltzeit | Output 6 timer 3: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8602` | `out6_off_time_4` | Ausgang 6 Zeitschaltuhr 4: Ausschaltzeit | Output 6 timer 4: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8603` | `out6_off_time_5` | Ausgang 6 Zeitschaltuhr 5: Ausschaltzeit | Output 6 timer 5: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8604` | `out6_off_time_6` | Ausgang 6 Zeitschaltuhr 6: Ausschaltzeit | Output 6 timer 6: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8605` | `out7_on_time_1` | Ausgang 7 Zeitschaltuhr 1: Einschaltzeit | Output 7 timer 1: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8606` | `out7_on_time_2` | Ausgang 7 Zeitschaltuhr 2: Einschaltzeit | Output 7 timer 2: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8607` | `out7_on_time_3` | Ausgang 7 Zeitschaltuhr 3: Einschaltzeit | Output 7 timer 3: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8608` | `out7_on_time_4` | Ausgang 7 Zeitschaltuhr 4: Einschaltzeit | Output 7 timer 4: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8609` | `out7_on_time_5` | Ausgang 7 Zeitschaltuhr 5: Einschaltzeit | Output 7 timer 5: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8610` | `out7_on_time_6` | Ausgang 7 Zeitschaltuhr 6: Einschaltzeit | Output 7 timer 6: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8611` | `out7_off_time_1` | Ausgang 7 Zeitschaltuhr 1: Ausschaltzeit | Output 7 timer 1: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8612` | `out7_off_time_2` | Ausgang 7 Zeitschaltuhr 2: Ausschaltzeit | Output 7 timer 2: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8613` | `out7_off_time_3` | Ausgang 7 Zeitschaltuhr 3: Ausschaltzeit | Output 7 timer 3: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8614` | `out7_off_time_4` | Ausgang 7 Zeitschaltuhr 4: Ausschaltzeit | Output 7 timer 4: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8615` | `out7_off_time_5` | Ausgang 7 Zeitschaltuhr 5: Ausschaltzeit | Output 7 timer 5: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8616` | `out7_off_time_6` | Ausgang 7 Zeitschaltuhr 6: Ausschaltzeit | Output 7 timer 6: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8617` | `out8_on_time_1` | Ausgang 8 Zeitschaltuhr 1: Einschaltzeit | Output 8 timer 1: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8618` | `out8_on_time_2` | Ausgang 8 Zeitschaltuhr 2: Einschaltzeit | Output 8 timer 2: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8619` | `out8_on_time_3` | Ausgang 8 Zeitschaltuhr 3: Einschaltzeit | Output 8 timer 3: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8620` | `out8_on_time_4` | Ausgang 8 Zeitschaltuhr 4: Einschaltzeit | Output 8 timer 4: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8621` | `out8_on_time_5` | Ausgang 8 Zeitschaltuhr 5: Einschaltzeit | Output 8 timer 5: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8622` | `out8_on_time_6` | Ausgang 8 Zeitschaltuhr 6: Einschaltzeit | Output 8 timer 6: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8623` | `out8_off_time_1` | Ausgang 8 Zeitschaltuhr 1: Ausschaltzeit | Output 8 timer 1: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8624` | `out8_off_time_2` | Ausgang 8 Zeitschaltuhr 2: Ausschaltzeit | Output 8 timer 2: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8625` | `out8_off_time_3` | Ausgang 8 Zeitschaltuhr 3: Ausschaltzeit | Output 8 timer 3: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8626` | `out8_off_time_4` | Ausgang 8 Zeitschaltuhr 4: Ausschaltzeit | Output 8 timer 4: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8627` | `out8_off_time_5` | Ausgang 8 Zeitschaltuhr 5: Ausschaltzeit | Output 8 timer 5: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8628` | `out8_off_time_6` | Ausgang 8 Zeitschaltuhr 6: Ausschaltzeit | Output 8 timer 6: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8629` | `out9_on_time_1` | Ausgang 9 Zeitschaltuhr 1: Einschaltzeit | Output 9 timer 1: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8630` | `out9_on_time_2` | Ausgang 9 Zeitschaltuhr 2: Einschaltzeit | Output 9 timer 2: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8631` | `out9_on_time_3` | Ausgang 9 Zeitschaltuhr 3: Einschaltzeit | Output 9 timer 3: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8632` | `out9_on_time_4` | Ausgang 9 Zeitschaltuhr 4: Einschaltzeit | Output 9 timer 4: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8633` | `out9_on_time_5` | Ausgang 9 Zeitschaltuhr 5: Einschaltzeit | Output 9 timer 5: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8634` | `out9_on_time_6` | Ausgang 9 Zeitschaltuhr 6: Einschaltzeit | Output 9 timer 6: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8635` | `out9_off_time_1` | Ausgang 9 Zeitschaltuhr 1: Ausschaltzeit | Output 9 timer 1: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8636` | `out9_off_time_2` | Ausgang 9 Zeitschaltuhr 2: Ausschaltzeit | Output 9 timer 2: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8637` | `out9_off_time_3` | Ausgang 9 Zeitschaltuhr 3: Ausschaltzeit | Output 9 timer 3: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8638` | `out9_off_time_4` | Ausgang 9 Zeitschaltuhr 4: Ausschaltzeit | Output 9 timer 4: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8639` | `out9_off_time_5` | Ausgang 9 Zeitschaltuhr 5: Ausschaltzeit | Output 9 timer 5: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8640` | `out9_off_time_6` | Ausgang 9 Zeitschaltuhr 6: Ausschaltzeit | Output 9 timer 6: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8641` | `out10_on_time_1` | Ausgang 10 Zeitschaltuhr 1: Einschaltzeit | Output 10 timer 1: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8642` | `out10_on_time_2` | Ausgang 10 Zeitschaltuhr 2: Einschaltzeit | Output 10 timer 2: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8643` | `out10_on_time_3` | Ausgang 10 Zeitschaltuhr 3: Einschaltzeit | Output 10 timer 3: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8644` | `out10_on_time_4` | Ausgang 10 Zeitschaltuhr 4: Einschaltzeit | Output 10 timer 4: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8645` | `out10_on_time_5` | Ausgang 10 Zeitschaltuhr 5: Einschaltzeit | Output 10 timer 5: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8646` | `out10_on_time_6` | Ausgang 10 Zeitschaltuhr 6: Einschaltzeit | Output 10 timer 6: switch-on time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8647` | `out10_off_time_1` | Ausgang 10 Zeitschaltuhr 1: Ausschaltzeit | Output 10 timer 1: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8648` | `out10_off_time_2` | Ausgang 10 Zeitschaltuhr 2: Ausschaltzeit | Output 10 timer 2: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8649` | `out10_off_time_3` | Ausgang 10 Zeitschaltuhr 3: Ausschaltzeit | Output 10 timer 3: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8650` | `out10_off_time_4` | Ausgang 10 Zeitschaltuhr 4: Ausschaltzeit | Output 10 timer 4: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8651` | `out10_off_time_5` | Ausgang 10 Zeitschaltuhr 5: Ausschaltzeit | Output 10 timer 5: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
+| `25.8652` | `out10_off_time_6` | Ausgang 10 Zeitschaltuhr 6: Ausschaltzeit | Output 10 timer 6: switch-off time | Firmware | time |  |  |  | ja | ja | ja | both |
 | `25.8653` | `backwash` | Startzeit (backwash) | Start time (backwash) | Firmware | sensor |  |  |  | ja | – | – | both |
 | `25.8654` | `pump_off_time` | Intervallbetrieb \| Ausschaltdauer [hh:mm] | Intermittent operation \| OFF time [hh:mm] | Firmware | sensor |  |  |  | ja | – | – | both |
 | `25.8655` | `pump_on_time` | Intervallbetrieb \| Einschaltdauer [hh:mm] | Intermittent operation \| ON time [hh:mm] | Firmware | sensor |  |  |  | ja | – | – | both |

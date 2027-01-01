@@ -5,6 +5,12 @@
     },
     "not_connected": {
       "message": "No connection to the portal"
+    },
+    "text_too_long": {
+      "message": "The name is too long for the device (24 characters, umlauts count twice)."
+    },
+    "unknown_weekday": {
+      "message": "Unknown or ambiguous weekday: {word}"
     }
   },
   "config": {

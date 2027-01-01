@@ -91,6 +91,8 @@ PLATFORMS: Final = [
     "select",
     "sensor",
     "switch",
+    "text",
+    "time",
 ]
 
 LANGUAGES: Final = ["de", "en", "fr", "es", "it", "pl"]

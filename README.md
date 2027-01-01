@@ -7,9 +7,10 @@
 Home-Assistant-Integration für BAYROL-Poolsteuerungen, die mit dem Portal
 PoolAccess verbunden sind.
 
-> **Stand 0.4.1.** Geladen und durchgespielt in Home Assistant 2026.2 gegen ein
+> **Stand 0.5.0-beta.1.** Geladen und durchgespielt in Home Assistant 2026.2 gegen ein
 > **simuliertes** Gerät. Das Schreibformat ist an einer echten Automatic SALT mit einem
-> Zahlenwert und einem Schaltwert geprüft, am PoolManager 5 noch nicht.
+> Zahlenwert und einem Schaltwert geprüft. Am PoolManager 5 ist noch nichts an einer
+> echten Anlage geprüft, auch nicht das Schreiben von Uhrzeiten, Texten und Wochentagen.
 
 ## Unterstützte Geräte
 
@@ -113,13 +114,34 @@ Boost Mode (`5.104`) ist an einer echten Anlage noch nicht geprüft.
 Messwert-Simulation, Gerätetyp und WLAN aus. Sie sind ab Werk deaktiviert und an einer
 echten Anlage nicht erprobt. Nur einschalten, wer die Wirkung kennt.
 
-**PoolManager 5**
+### PoolManager 5
 
-- `sensor`: `ph`, `cl`, `water_temperature`, `ph_pump_status`, `cl_pump_status`,
-  `ph_canister_level`, `cl_canister_level`, `filter_pump_current_speed`
-- `select`: `ph_target`, `ph_alert_min`, `ph_alert_max`, `setpoint_chlorine`,
-  `lower_alarm_threshold_chlorine`, `upper_alarm_threshold_chlorine`, `ph_mode`,
-  `cl_mode`, `filter_pump_mode`
+Die PM5 schickt von sich aus nur **473** ihrer Werte an das Portal: 48 Zahlen, 222 Auswahl-
+und Statuswerte, 132 Uhrzeiten, 14 Namen und 57 Alarme. Alle übrigen Werte liefert MQTT nicht.
+
+Die Grenze verläuft nach den Benutzerebenen der Anlage zwischen **Kunde** und **Service**:
+
+| Bereich | Inhalt | Ab Werk |
+|---|---|---|
+| Steuerelemente | Einstellwerte für Gast und Kunde, darunter Zeitschaltuhren und Namen | aktiv |
+| Sensoren | Anzeigewerte | aktiv |
+| Diagnose | Alarme und Systemzustände | aktiv |
+| Konfiguration | Einstellungen ab Serviceebene (Funktion der Temperatursensoren, Heizungs-Temperatureingang) | deaktiviert |
+
+Werte, die zur Ausstattung der Anlage nicht passen, meldet die PM5 als ungültig. Sie werden
+deaktiviert angelegt.
+
+- Uhrzeiten sind `time`-Entitäten, Namen `text`-Entitäten (höchstens 24 Byte).
+- Wochentage sind ein Textfeld, zum Beispiel `Mo, Mi, Fr`. Leer bedeutet keinen Tag.
+- Beim Update von 0.4.x fragt die Integration die Datenpunkte einmal neu ab. Die Auswahl wird
+  erst nach diesem Durchlauf eingeschaltet. Durch den Plattformwechsel (Sensor zu `time` oder
+  `text`) können Automationen auf alte Entitäts-IDs ins Leere zeigen.
+
+Die Standard-Entitäten sind immer aktiv: `ph`, `cl`, `water_temperature`, `ph_pump_status`,
+`cl_pump_status`, `ph_canister_level`, `cl_canister_level`, `filter_pump_current_speed`,
+`device_online` und die Auswahlen `ph_target`, `ph_alert_min`, `ph_alert_max`,
+`setpoint_chlorine`, `lower_alarm_threshold_chlorine`, `upper_alarm_threshold_chlorine`,
+`ph_mode`, `cl_mode`, `filter_pump_mode`.
 
 Die Zustandstexte der Standard-Entitäten sind fest (`On`, `Off`, `Auto`, `Empty` …),
 damit Automationen in jeder Sprache gleich bleiben. Meldungstexte und Namen folgen
@@ -149,7 +171,7 @@ Integration wieder den vorherigen Wert und schreibt eine Warnung ins Protokoll.
 |---|---|---|
 | `d02/<serial>/v/<id>` | `{"t":"4.2","v":72,"min":62,"max":82}` | Wert vom Gerät |
 | `d02/<serial>/g/<id>` | leer | Wert anfordern |
-| `d02/<serial>/s/<id>` | `{"t":"4.2","v":72}` | Wert setzen |
+| `d02/<serial>/s/<id>` | `{"t":"4.2","v":72}` | Wert setzen (PM5-Uhrzeit: `h`, `min`, `use_seconds`, ggf. `s`) |
 | `d02/<serial>/v/14` | `{"t":14,"id":"4.2","old":"72","new":"73"}` | Änderung am Automatic |
 
 Auswahlwerte sind Textcodes: `"19.106"` beim Automatic, `7408` beim PoolManager.

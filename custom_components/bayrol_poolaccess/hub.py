@@ -57,6 +57,11 @@ class PendingWrite:
     cancel: Callable[[], None] | None = None
 
 
+def clock_text(payload: dict[str, Any]) -> str:
+    """Uhrzeit des PoolManager als Text, z. B. 08:30:00."""
+    return ":".join(f"{int(payload.get(key) or 0):02d}" for key in ("h", "min", "s"))
+
+
 def _same(left: Any, right: Any) -> bool:
     """Vergleicht Werte. Codes als Text, denn 19.1 ist nicht 19.100."""
     if isinstance(left, (int, float)) and isinstance(right, (int, float)):
@@ -222,6 +227,9 @@ class BayrolHub:
         # "createdAt" kennzeichnet Antworten aus dem Speicher des Portals. Nach
         # dem Schreiben enthalten sie noch eine Weile den alten Wert.
         stored = "createdAt" in payload
+        if "v" not in payload and "h" in payload and "min" in payload:
+            # Uhrzeit des PoolManager: {"h":8,"min":30,"s":0,"use_seconds":false}
+            payload = {**payload, "v": clock_text(payload)}
         if self._probe is not None and self._probe[0] == topic_id:
             self._probe[1].set()
         if topic_id == TOPIC_CHANGE and not stored:
@@ -368,14 +376,24 @@ class BayrolHub:
         # Reiht nur ein, gesendet wird im Netzwerkthread. Blockiert also nicht.
         client.publish(f"{self._base}/{kind}/{topic_id}", payload, 0, False)
 
-    async def async_set(self, topic_id: str, value: int | str) -> None:
+    async def async_set(
+        self,
+        topic_id: str,
+        value: int | str | list[int],
+        body: dict[str, Any] | None = None,
+    ) -> None:
         """Setzt einen Rohwert und zeigt ihn sofort an.
 
         Die Firmware ignoriert Nutzlasten mit Leerzeichen. Codes wie 19.100
         muessen als Zeichenkette gesendet werden, sonst wird daraus 19.1.
         Bleibt die Bestaetigung aus, kommt der vorherige Wert zurueck.
         """
-        payload = json.dumps({"t": topic_id, "v": value}, separators=(",", ":"))
+        # "body" ersetzt "v", wenn das Geraet ein eigenes Format erwartet
+        payload = json.dumps(
+            {"t": topic_id, **({"v": value} if body is None else body)},
+            separators=(",", ":"),
+            ensure_ascii=False,
+        )
         self.watch((topic_id,))
         await self._publish(TOPIC_SET, topic_id, payload)
         await self._publish(TOPIC_GET, topic_id, None)

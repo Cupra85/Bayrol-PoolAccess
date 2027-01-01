@@ -100,11 +100,11 @@ class BayrolEntity(Entity):
         )
         self._attr_unique_id = unique_id(hub.serial, point)
         # Uebrige Datenpunkte aktiviert der Nutzer bei Bedarf selbst
-        self._attr_entity_registry_enabled_default = default_on(
-            data.device_key, point
+        self._attr_entity_registry_enabled_default = (
+            default_on(data.device_key, point) and self.topic_id not in data.invalid
         )
         self._attr_translation_key = point["tkey"]
-        if group := category(data.device_key, point):
+        if group := category(point):
             self._attr_entity_category = EntityCategory(group)
         self.entity_id = (
             f"{self._platform}.bayrol_{serial_slug(hub.serial)}_{point['key']}"
@@ -126,8 +126,16 @@ class BayrolEntity(Entity):
 
     @property
     def available(self) -> bool:
-        """Verfuegbar, sobald ein Wert da ist."""
-        return self.hub.connected and self._payload is not None
+        """Verfuegbar, sobald ein gueltiger Wert da ist.
+
+        Der PoolManager meldet "valid":false, wenn ein Datenpunkt zur
+        Ausstattung der Anlage nicht passt.
+        """
+        return (
+            self.hub.connected
+            and (payload := self._payload) is not None
+            and payload.get("valid") is not False
+        )
 
     @property
     def _payload(self) -> dict[str, Any] | None:
@@ -160,12 +168,17 @@ class BayrolEntity(Entity):
             return None
         return int(value) if value.is_integer() else value
 
-    async def _async_write(self, value: int | str, topic: str | None = None) -> None:
+    async def _async_write(
+        self,
+        value: int | str | list[int],
+        topic: str | None = None,
+        body: dict[str, Any] | None = None,
+    ) -> None:
         if not self.data.write_enabled:
             raise ServiceValidationError(
                 translation_domain=DOMAIN, translation_key="write_disabled"
             )
-        await self.hub.async_set(topic or self.topic_id, value)
+        await self.hub.async_set(topic or self.topic_id, value, body)
 
 
 def message_codes(raw: Any) -> list[str]:

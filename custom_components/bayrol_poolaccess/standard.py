@@ -156,6 +156,10 @@ STANDARD: Final[dict[str, dict[str, dict[str, Any]]]] = {
         "5.169": _state("cl_canister_status", _CANISTER),
     },
     MODEL_PM5: {
+        "1": {
+            **_contact("device_online", "connectivity", None, "17.0"),
+            "area": "diagnostic",
+        },
         "4.4001": _sensor("ph"),
         "4.4008": _sensor("cl"),
         "4.4033": _sensor("water_temperature"),
@@ -190,14 +194,17 @@ STANDARD: Final[dict[str, dict[str, dict[str, Any]]]] = {
 }
 
 # --- Zuordnung auf der Geraeteseite ------------------------------------------
-# Automatic: Bereich ("area") und Voreinstellung ("open") stehen je Datenpunkt in
-# data/automatic.json.
+# Bereich ("area") und Voreinstellung ("open") stehen je Datenpunkt in
+# data/automatic.json und data/pm5.json.
 #   control     Einstellwerte der Anlage      -> Steuerelemente
 #   sensor      Anzeigewerte der Anlage       -> Sensoren
 #   config      interne Schreibbefehle        -> Konfiguration
 #   diagnostic  interne Werte                 -> Diagnose
 # "open" heisst: am Geraet ohne PIN erreichbar (Zugriffsebene Gast laut
 # Firmware). Das dient nur der Auskunft, aktiv ist, was in ACTIVE steht.
+# PoolManager 5: "level" ist die Zugriffsebene zum Aendern laut Firmware (0 Gast,
+# 1-2 Kunde, 3 Service, 4 Master, 5 Werk). Die Grenze liegt zwischen Kunde und
+# Service: bis 2 "control" und "open", ab 3 "config" und deaktiviert.
 CATEGORIES: Final = {"config": "config", "diagnostic": "diagnostic"}
 
 # Ab Werk aktive Entitaeten des Automatic nach Datenpunkt. Alle uebrigen werden
@@ -268,59 +275,16 @@ def active_ids(model: str, box: bool) -> frozenset[str]:
     return active | ACTIVE_BOX if active and box else active
 
 
-# PoolManager 5: Standardwerte ohne Eintrag stehen unter Steuerelemente oder Sensoren.
-PM5_CATEGORY: Final = {
-    "ph_alert_min": "config",
-    "ph_alert_max": "config",
-    "lower_alarm_threshold_chlorine": "config",
-    "upper_alarm_threshold_chlorine": "config",
-}
-
-
-def _ids(group: int, numbers: str) -> set[str]:
-    """'1 5-7' -> {'4.1', '4.5', '4.6', '4.7'}"""
-    found = set()
-    for part in numbers.split():
-        first, _, last = part.partition("-")
-        found |= {f"{group}.{n}" for n in range(int(first), int(last or first) + 1)}
-    return found
-
-
-# Weitere Messwerte und Zustaende des Beckens. Alle uebrigen sind technische
-# Hilfswerte und stehen unter Diagnose.
-PM5_SENSORS: Final = (
-    _ids(4, "4015 4022 4024 4027 4069 4071 4075 4106 4108 4109 4124 4129 4132")
-    | _ids(5, "6014-6016 6028-6031 6039 6040 6058-6063 6065 6067-6072 6085 6086")
-    | _ids(5, "6088 6089")
-)
-# Weitere Sollwerte und Betriebsarten fuer den Alltag statt Konfiguration
-PM5_CONTROLS: Final = _ids(4, "3033 3049 3050 3118 3120 3376") | _ids(
-    5, "5019-5021 5213 5224 5433-5436 5464 5485 5519 5553 5587 5621 5655"
-)
-# Meldungen ueber das Geraet selbst statt ueber das Becken
-PM5_TECHNICAL: Final = _ids(8, "2034")
-
-
 def default_on(device_key: str, point: dict[str, Any]) -> bool:
     """Ob die Entitaet beim Anlegen aktiv ist."""
     if device_key == "pm5":
-        return bool(point.get("standard"))
+        return bool(point.get("standard") or point.get("open"))
     return bool(point.get("active"))
 
 
-def category(device_key: str, point: dict[str, Any]) -> str | None:
+def category(point: dict[str, Any]) -> str | None:
     """'config', 'diagnostic' oder None fuer Steuerelemente und Sensoren."""
-    if device_key != "pm5":
-        return CATEGORIES.get(point.get("area"))
-    if point.get("standard"):
-        return PM5_CATEGORY.get(point["key"])
-    if point["id"] in PM5_TECHNICAL:
-        return "diagnostic"
-    if point["platform"] == "binary_sensor":
-        return None
-    if point["platform"] == "sensor":
-        return None if point["id"] in PM5_SENSORS else "diagnostic"
-    return None if point["id"] in PM5_CONTROLS else "config"
+    return CATEGORIES.get(point.get("area"))
 
 
 # --- Meldungen des Automatic: Kennung fuer Automationen ------------------------
