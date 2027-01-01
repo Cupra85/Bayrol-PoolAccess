@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import Any, Final
 
-from .const import MODEL_AUTOMATIC_CLPH, MODEL_AUTOMATIC_SALT, MODEL_PM5
+from .const import MODEL_AUTOMATIC_CLPH, MODEL_AUTOMATIC_SALT, PM5_MODELS
 
 YES, NO = "19.17", "19.18"
 
@@ -155,7 +155,9 @@ STANDARD: Final[dict[str, dict[str, dict[str, Any]]]] = {
         "5.154": _switch("cl_dosing_on_off"),
         "5.169": _state("cl_canister_status", _CANISTER),
     },
-    MODEL_PM5: {
+    **dict.fromkeys(
+        PM5_MODELS,
+        {
         "1": {
             **_contact("device_online", "connectivity", None, "17.0"),
             "area": "diagnostic",
@@ -190,7 +192,8 @@ STANDARD: Final[dict[str, dict[str, dict[str, Any]]]] = {
             "filter_pump_current_speed",
             {"7239": "Off", "7240": "Normal", "7241": "Eco", "7242": "High"},
         ),
-    },
+        },
+    ),
 }
 
 # --- Zuordnung auf der Geraeteseite ------------------------------------------

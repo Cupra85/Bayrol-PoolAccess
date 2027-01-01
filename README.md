@@ -16,11 +16,15 @@ PoolAccess verbunden sind.
 | Modell | Firmwarestand der Tabelle | Datenpunkte |
 |---|---|---|
 | Automatic SALT / Cl-pH, mit Smart-&-Easy-Box | v2.50 (260203-0001) | 676 |
-| PoolManager 5 | v9.2.0 (260404) | 2736 |
+| PoolManager: PM5, PRO, Analyt 2, Analyt 3 | v9.2.0 (260404) | 2736 |
+
+Die **PoolManager**-Geräte (PM5, PRO, Analyt 2, Analyt 3) laufen auf derselben Firmware und
+teilen sich denselben [Datenpunkt-Katalog](docs/datenpunkte-poolmanager.md); sie verhalten sich
+in der Integration identisch.
 
 Die Zahl nennt alle bekannten Datenpunkte, beim Automatic einschließlich drei zusammengefasster
 Entitäten (Meldungen, Neue Meldung, Filterpumpe Betriebsart). Beim Automatic werden alle sofort angelegt, beim
-PoolManager 5 die Standard-Entitäten und was das Gerät darüber hinaus beantwortet. Welche davon aktiv sind, steht unter
+PoolManager die Standard-Entitäten und was das Gerät darüber hinaus beantwortet. Welche davon aktiv sind, steht unter
 [Aktive Entitäten](#aktive-entitäten); alle anderen lassen sich einzeln einschalten. Der Pool Relax 3 wird nicht unterstützt.
 
 ## Installation
@@ -39,7 +43,7 @@ kopieren und neu starten.
 *Einstellungen → Geräte & Dienste → Integration hinzufügen → Bayrol PoolAccess*
 
 - **App-Link-Code** aus PoolAccess, Form `A-aBcDeF`
-- **Modell**: Automatic SALT, Automatic Cl-pH oder PoolManager 5
+- **Modell**: Automatic SALT, Automatic Cl-pH, PoolManager 5, PoolManager PRO, Analyt 2 oder Analyt 3
 - **Smart-&-Easy-Box**: mit oder ohne, wird nur beim Automatic gefragt
 
 Danach sind die Standard-Entitäten sofort da und füllen sich innerhalb weniger
@@ -53,9 +57,9 @@ konfigurieren* ändern. Dabei werden alle Entitäten auf die Voreinstellung zur�
 | Option | Voreinstellung | Wirkung |
 |---|---|---|
 | Schreibzugriff erlauben | an | Werte lassen sich ändern |
-| Weitere Datenpunkte anlegen | an | Automatic: legt alle übrigen Datenpunkte deaktiviert an. PoolManager 5: fragt einmalig mehrere hundert Datenpunkte ab (mehrere Geräte nacheinander) und legt an, was das Gerät beantwortet |
+| Weitere Datenpunkte anlegen | an | Automatic: legt alle übrigen Datenpunkte deaktiviert an. PoolManager: fragt einmalig mehrere hundert Datenpunkte ab (mehrere Geräte nacheinander) und legt an, was das Gerät beantwortet |
 | Herstellererklärung als Attribut | an | Text aus der Firmware im Attribut `beschreibung` |
-| Datenpunkte neu ermitteln | – | wiederholt die Erstabfrage, nur PoolManager 5 |
+| Datenpunkte neu ermitteln | – | wiederholt die Erstabfrage, nur PoolManager |
 
 ## Entitäten
 
@@ -113,10 +117,12 @@ Boost Mode (`5.104`) ist an einer echten Anlage noch nicht geprüft.
 Messwert-Simulation, Gerätetyp und WLAN aus. Sie sind ab Werk deaktiviert und an einer
 echten Anlage nicht erprobt. Nur einschalten, wer die Wirkung kennt.
 
-### PoolManager 5
+### PoolManager (PM5, PRO, Analyt 2, Analyt 3)
 
-Die PM5 schickt von sich aus nur **473** ihrer Werte an das Portal: 48 Zahlen, 222 Auswahl-
-und Statuswerte, 132 Uhrzeiten, 14 Namen und 57 Alarme. Alle übrigen Werte liefert MQTT nicht.
+Diese Geräte laufen auf derselben Firmware und nutzen denselben Datenpunkt-Katalog; die Modelle
+verhalten sich in der Integration identisch. Sie schicken von sich aus nur **473** ihrer Werte
+an das Portal: 48 Zahlen, 222 Auswahl- und Statuswerte, 132 Uhrzeiten, 14 Namen und 57 Alarme.
+Alle übrigen Werte liefert MQTT nicht.
 
 Die Grenze verläuft nach den Benutzerebenen der Anlage zwischen **Kunde** und **Service**:
 
@@ -127,7 +133,7 @@ Die Grenze verläuft nach den Benutzerebenen der Anlage zwischen **Kunde** und *
 | Diagnose | Alarme und Systemzustände | aktiv |
 | Konfiguration | Einstellungen ab Serviceebene (Funktion der Temperatursensoren, Heizungs-Temperatureingang) | deaktiviert |
 
-Werte, die zur Ausstattung der Anlage nicht passen, meldet die PM5 als ungültig. Sie werden
+Werte, die zur Ausstattung der Anlage nicht passen, meldet das Gerät als ungültig. Sie werden
 deaktiviert angelegt.
 
 - Uhrzeiten sind `time`-Entitäten, Namen `text`-Entitäten (höchstens 24 Byte).
@@ -170,7 +176,7 @@ Integration wieder den vorherigen Wert und schreibt eine Warnung ins Protokoll.
 |---|---|---|
 | `d02/<serial>/v/<id>` | `{"t":"4.2","v":72,"min":62,"max":82}` | Wert vom Gerät |
 | `d02/<serial>/g/<id>` | leer | Wert anfordern |
-| `d02/<serial>/s/<id>` | `{"t":"4.2","v":72}` | Wert setzen (PM5-Uhrzeit: `h`, `min`, `use_seconds`, ggf. `s`) |
+| `d02/<serial>/s/<id>` | `{"t":"4.2","v":72}` | Wert setzen (PoolManager-Uhrzeit: `h`, `min`, `use_seconds`, ggf. `s`) |
 | `d02/<serial>/v/14` | `{"t":14,"id":"4.2","old":"72","new":"73"}` | Änderung am Automatic |
 
 Auswahlwerte sind Textcodes: `"19.106"` beim Automatic, `7408` beim PoolManager.

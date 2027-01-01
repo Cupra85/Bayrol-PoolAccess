@@ -1,4 +1,8 @@
-# Datenpunkte – PoolManager 5
+# Datenpunkte – PoolManager
+
+Gemeinsamer Datenpunkt-Katalog der PoolManager-Plattform (5. Generation) für
+**PoolManager 5**, **PoolManager PRO**, **Analyt 2** und **Analyt 3** — alle laufen
+auf derselben Firmware.
 
 Firmwarestand der Tabelle: **v9.2.0 (260404)**. Insgesamt **2736** Datenpunkte.
 

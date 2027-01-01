@@ -40,20 +40,32 @@ DEFAULT_BOX: Final = True
 MODEL_AUTOMATIC_SALT: Final = "automatic_salt"
 MODEL_AUTOMATIC_CLPH: Final = "automatic_clph"
 MODEL_PM5: Final = "pm5"
+MODEL_PM5_PRO: Final = "pm5_pro"
+MODEL_ANALYT2: Final = "analyt2"
+MODEL_ANALYT3: Final = "analyt3"
 
 MODELS: Final = {
     MODEL_AUTOMATIC_SALT: "Automatic SALT",
     MODEL_AUTOMATIC_CLPH: "Automatic Cl-pH",
     MODEL_PM5: "PoolManager 5",
+    MODEL_PM5_PRO: "PoolManager PRO",
+    MODEL_ANALYT2: "Analyt 2",
+    MODEL_ANALYT3: "Analyt 3",
 }
 
 AUTOMATIC_MODELS: Final = (MODEL_AUTOMATIC_SALT, MODEL_AUTOMATIC_CLPH)
+# Modelle der PoolManager-5-Plattform: gleiche Firmware, gleiche Datenpunkt-
+# Tabelle und Standard-Entitaeten wie der PM5.
+PM5_MODELS: Final = (MODEL_PM5, MODEL_PM5_PRO, MODEL_ANALYT2, MODEL_ANALYT3)
 
 # Datendatei je Modell
 MODEL_DATA: Final = {
     MODEL_AUTOMATIC_SALT: "automatic",
     MODEL_AUTOMATIC_CLPH: "automatic",
     MODEL_PM5: "pm5",
+    MODEL_PM5_PRO: "pm5",
+    MODEL_ANALYT2: "pm5",
+    MODEL_ANALYT3: "pm5",
 }
 
 # --- MQTT-Themen -------------------------------------------------------------
