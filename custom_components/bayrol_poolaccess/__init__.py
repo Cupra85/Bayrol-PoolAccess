@@ -35,6 +35,7 @@ from .const import (
     MODEL_DATA,
     EXTRA_RATE,
     PLATFORMS,
+    PM5_MODELS,
     REFRESH_MIN_INTERVAL,
     SCAN_START_DELAY,
     SIGNAL_UPDATE,
@@ -44,7 +45,7 @@ from .const import (
 from .data_loader import load_tables
 from .entity import unique_id
 from .hub import BayrolHub
-from .standard import RETIRED_0_4_1, default_on
+from .standard import RETIRED_0_4_1, active_ids, default_on
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -83,7 +84,7 @@ def discovery_store(hass: HomeAssistant, entry_id: str) -> Store[dict[str, Any]]
 
 
 async def async_migrate_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
-    """Schaltet einmalig ab, was seit 0.4.1 nicht mehr ab Werk aktiv ist."""
+    """Schaltet einmalig ab, was nicht mehr ab Werk aktiv ist."""
     if entry.version > 1:
         return False
     if entry.minor_version < 2:
@@ -95,6 +96,23 @@ async def async_migrate_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
                     item.entity_id, disabled_by=er.RegistryEntryDisabler.INTEGRATION
                 )
         hass.config_entries.async_update_entry(entry, minor_version=2)
+    if entry.minor_version < 3:
+        # 0.5.0 bis 0.5.2-beta.1 schalteten beim PoolManager alle Werte bis zur
+        # Ebene Kunde ein
+        if (model := entry.data[CONF_MODEL]) in PM5_MODELS:
+            serial = entry.data[CONF_SERIAL]
+            keep = {f"{serial}_{topic_id}" for topic_id in active_ids(model, False)}
+            registry = er.async_get(hass)
+            for item in er.async_entries_for_config_entry(registry, entry.entry_id):
+                if (
+                    item.disabled_by is None
+                    and item.unique_id not in keep
+                    and not item.unique_id.startswith(f"{serial}_std_")
+                ):
+                    registry.async_update_entity(
+                        item.entity_id, disabled_by=er.RegistryEntryDisabler.INTEGRATION
+                    )
+        hass.config_entries.async_update_entry(entry, minor_version=3)
     return True
 
 
@@ -126,16 +144,19 @@ async def async_setup_entry(hass: HomeAssistant, entry: BayrolConfigEntry) -> bo
         invalid=set(saved.get("invalid", ())),
     )
     # Ohne die Option bleiben weitere Datenpunkte unbeachtet
-    known = {point["id"] for point in tables["points"]} if data.extra else set()
+    known = {
+        point["id"] for point in tables["points"] if data.extra or point["active"]
+    }
     needed = {
         topic
         for point in tables["standard"]
         for topic in (point.get("source", point["id"]), *point.get("also", ()))
     } | {
-        # Meldungen kommen gesammelt ueber die Meldungsliste
+        # Meldungen des Automatic kommen gesammelt ueber die Meldungsliste
         point["id"]
         for point in tables["points"]
-        if point["active"] and point["kind"] != "meldung"
+        if point["active"]
+        and (device_key == "poolmanager" or point["kind"] != "meldung")
     }
     scan = {"complete": bool(saved.get("complete")), "last": 0.0}
     # Schon abgefragt, damit ein Neustart die Erstabfrage nur fortsetzt
@@ -187,7 +208,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: BayrolConfigEntry) -> bo
     async def _refresh() -> None:
         """Angezeigte Werte abfragen, die Standardwerte zuerst."""
         order = [*sorted(needed), *sorted(hub.watched - needed)]
-        await hub.async_prime(order, STANDARD_RATE)
+        if await hub.async_prime(order, STANDARD_RATE) and device_key == "poolmanager":
+            # Antworten abwarten, dann steht fest, was zur Ausstattung passt
+            await asyncio.sleep(10)
+            _enable_defaults(hass, entry)
 
     async def _scan() -> None:
         """Nach der Einrichtung weitere Datenpunkte suchen."""
@@ -342,7 +366,14 @@ def _enable_defaults(hass: HomeAssistant, entry: BayrolConfigEntry) -> None:
     active = {
         unique_id(data.hub.serial, p)
         for p in _points(data)
-        if default_on(data.device_key, p) and p["id"] not in data.invalid
+        if default_on(data.device_key, p)
+        and p["id"] not in data.invalid
+        # PoolManager: nur, was das Geraet seit dem Start beantwortet hat
+        and (
+            data.device_key != "poolmanager"
+            or p.get("standard")
+            or data.hub.payload(p["id"]) is not None
+        )
     }
     registry = er.async_get(hass)
     for item in er.async_entries_for_config_entry(registry, entry.entry_id):

@@ -7,9 +7,7 @@
 Home-Assistant-Integration für BAYROL-Poolsteuerungen, die mit dem Portal
 PoolAccess verbunden sind.
 
-> **Stand 0.5.1.** Geladen und in Home Assistant 2026.2 durchgespielt. Das Schreibformat ist
-> an realer Hardware geprüft: an einer Automatic SALT sowie über alle Datenpunkte eines
-> PoolManager — Lesen und Schreiben, einschließlich Uhrzeiten, Texten und Wochentagen.
+> Diese Seite beschreibt den Stand **0.5.2-beta.2**. Die stabile Version ist **0.5.1**.
 
 ## Unterstützte Geräte
 
@@ -17,6 +15,20 @@ PoolAccess verbunden sind.
 |---|---|---|
 | Automatic SALT / Cl-pH, mit Smart-&-Easy-Box | v2.50 (260203-0001) | 676 |
 | PoolManager: PM5, PRO, Analyt 2, Analyt 3 | v9.2.0 (260404) | 2736 |
+
+### Verfügbarkeit und Teststand
+
+| Modell | Stabil (0.5.1) | Beta (0.5.2-beta.2) | An echter Hardware geprüft |
+|---|---|---|---|
+| Automatic SALT | ja | ja | Schreibformat mit einem Zahlenwert und einem Schaltwert |
+| Automatic Cl-pH | ja | ja | keine Angabe |
+| PoolManager 5 | ja | ja | siehe Hinweis |
+| PoolManager PRO | – | ja | siehe Hinweis |
+| Analyt 2, Analyt 3 | – | ja | nein |
+
+Hinweis: Lesen und Schreiben der Datenpunkte wurde an einem Gerät der PoolManager-Reihe
+geprüft. Alle vier Modelle verwenden dieselbe Datenpunkttabelle. Die Beta erscheint in HACS
+nur, wenn Vorabversionen aktiviert sind.
 
 Die **PoolManager**-Geräte (PM5, PRO, Analyt 2, Analyt 3) laufen auf derselben Firmware und
 teilen sich denselben [Datenpunkt-Katalog](docs/datenpunkte-poolmanager.md); sie verhalten sich
@@ -43,7 +55,8 @@ kopieren und neu starten.
 *Einstellungen → Geräte & Dienste → Integration hinzufügen → Bayrol PoolAccess*
 
 - **App-Link-Code** aus PoolAccess, Form `A-aBcDeF`
-- **Modell**: Automatic SALT, Automatic Cl-pH, PoolManager 5, PoolManager PRO, Analyt 2 oder Analyt 3
+- **Modell**: Automatic SALT, Automatic Cl-pH oder PoolManager 5; ab 0.5.2-beta.1 auch
+  PoolManager PRO, Analyt 2 und Analyt 3
 - **Smart-&-Easy-Box**: mit oder ohne, wird nur beim Automatic gefragt
 
 Danach sind die Standard-Entitäten sofort da und füllen sich innerhalb weniger
@@ -124,29 +137,39 @@ verhalten sich in der Integration identisch. Sie schicken von sich aus nur **473
 an das Portal: 48 Zahlen, 222 Auswahl- und Statuswerte, 132 Uhrzeiten, 14 Namen und 57 Alarme.
 Alle übrigen Werte liefert MQTT nicht.
 
-Die Grenze verläuft nach den Benutzerebenen der Anlage zwischen **Kunde** und **Service**:
+Die Bereiche richten sich nach den Benutzerebenen der Anlage, die Grenze verläuft zwischen
+**Kunde** und **Service**:
 
-| Bereich | Inhalt | Ab Werk |
-|---|---|---|
-| Steuerelemente | Einstellwerte für Gast und Kunde, darunter Zeitschaltuhren und Namen | aktiv |
-| Sensoren | Anzeigewerte | aktiv |
-| Diagnose | Alarme und Systemzustände | aktiv |
-| Konfiguration | Einstellungen ab Serviceebene (Funktion der Temperatursensoren, Heizungs-Temperatureingang) | deaktiviert |
+| Bereich | Inhalt |
+|---|---|
+| Steuerelemente | Einstellwerte für Gast und Kunde, darunter Zeitschaltuhren und Namen |
+| Sensoren | Anzeigewerte und Alarme |
+| Diagnose | Systemzustände, etwa welche Ausstattung vorhanden ist |
+| Konfiguration | Einstellungen ab Serviceebene (Funktion der Temperatursensoren, Heizungs-Temperatureingang) |
 
-Werte, die zur Ausstattung der Anlage nicht passen, meldet das Gerät als ungültig. Sie werden
-deaktiviert angelegt.
+Ab Werk aktiv sind nur die unten genannten Entitäten. Alle übrigen Werte, die das Gerät
+beantwortet, werden deaktiviert angelegt und lassen sich einzeln einschalten.
 
 - Uhrzeiten sind `time`-Entitäten, Namen `text`-Entitäten (höchstens 24 Byte).
 - Wochentage sind ein Textfeld, zum Beispiel `Mo, Mi, Fr`. Leer bedeutet keinen Tag.
-- Beim Update von 0.4.x fragt die Integration die Datenpunkte einmal neu ab. Die Auswahl wird
-  erst nach diesem Durchlauf eingeschaltet. Durch den Plattformwechsel (Sensor zu `time` oder
-  `text`) können Automationen auf alte Entitäts-IDs ins Leere zeigen.
+- Beim Update von 0.4.x fragt die Integration die Datenpunkte einmal neu ab.
+- Durch den Plattformwechsel (Sensor zu `time` oder `text`) können dabei Automationen auf alte
+  Entitäts-IDs ins Leere zeigen.
+- Die Versionen 0.5.0 bis 0.5.2-beta.1 schalteten deutlich mehr Werte ein. Das Update auf
+  0.5.2-beta.2 deaktiviert sie einmalig, auch selbst eingeschaltete.
 
 Die Standard-Entitäten sind immer aktiv: `ph`, `cl`, `water_temperature`, `ph_pump_status`,
 `cl_pump_status`, `ph_canister_level`, `cl_canister_level`, `filter_pump_current_speed`,
 `device_online` und die Auswahlen `ph_target`, `ph_alert_min`, `ph_alert_max`,
 `setpoint_chlorine`, `lower_alarm_threshold_chlorine`, `upper_alarm_threshold_chlorine`,
 `ph_mode`, `cl_mode`, `filter_pump_mode`.
+
+Dazu kommen die Gegenstücke zur Automatic, sofern die Anlage sie hat: Redox mit Sollwert,
+Alarmgrenzen, Betriebsart und Status, aktives Chlor, Salzgehalt, pH- und Chlor-Status,
+Betriebsart und Schaltzustand der Ausgänge 1–4, Durchflussalarm und Anzahl aktiver Alarme.
+
+Die übrigen, deaktivierten Entitäten legt die Erstabfrage an. Sie beginnt zwei Minuten nach
+dem Start, dauert einige Minuten und läuft bei mehreren Geräten nacheinander.
 
 Die Zustandstexte der Standard-Entitäten sind fest (`On`, `Off`, `Auto`, `Empty` …),
 damit Automationen in jeder Sprache gleich bleiben. Meldungstexte und Namen folgen

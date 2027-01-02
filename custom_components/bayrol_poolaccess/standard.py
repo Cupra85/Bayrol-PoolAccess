@@ -207,7 +207,8 @@ STANDARD: Final[dict[str, dict[str, dict[str, Any]]]] = {
 # Firmware). Das dient nur der Auskunft, aktiv ist, was in ACTIVE steht.
 # PoolManager 5: "level" ist die Zugriffsebene zum Aendern laut Firmware (0 Gast,
 # 1-2 Kunde, 3 Service, 4 Master, 5 Werk). Die Grenze liegt zwischen Kunde und
-# Service: bis 2 "control" und "open", ab 3 "config" und deaktiviert.
+# Service: bis 2 "control" und "open", ab 3 "config". Aktiv sind auch hier nur die
+# Standard-Entitaeten und was in ACTIVE steht.
 CATEGORIES: Final = {"config": "config", "diagnostic": "diagnostic"}
 
 # Ab Werk aktive Entitaeten des Automatic nach Datenpunkt. Alle uebrigen werden
@@ -252,6 +253,35 @@ ACTIVE: Final[dict[str, frozenset[str]]] = {
         "5.154",  # Chlor Dosierung
         "5.169",  # Chlor Kanister
     },
+    # PoolManager: Gegenstuecke zur Liste des Automatic. Sie werden gleich nach
+    # dem Start abgefragt. Alle weiteren Werte legt die Erstabfrage deaktiviert an.
+    **dict.fromkeys(
+        PM5_MODELS,
+        frozenset(
+            {
+                "4.3049",  # Redox Sollwert
+                "4.3051",  # Redox Alarmgrenze unten
+                "4.3053",  # Redox Alarmgrenze oben
+                "4.4022",  # Redox
+                "4.4109",  # Aktives Chlor
+                "4.4124",  # Salzgehalt
+                "4.4132",  # Anzahl aktiver Alarme
+                "5.5020",  # Redox Betriebsart
+                "5.5433",  # Ausgang 1-4 Betriebsart
+                "5.5434",
+                "5.5435",
+                "5.5436",
+                "5.6028",  # Ausgang 1-4 Schaltzustand
+                "5.6029",
+                "5.6030",
+                "5.6031",
+                "5.6065",  # pH Status
+                "5.6067",  # Chlor Status
+                "5.6069",  # Redox Status
+                "8.2003",  # Alarm Durchfluss
+            }
+        ),
+    ),
 }
 # Zusaetzlich mit Smart-&-Easy-Box: Filterpumpe, Betriebsart und Schaltzustand
 # der Ausgaenge
@@ -273,16 +303,18 @@ RETIRED_0_4_1: Final = ("4.79", "4.83")
 
 
 def active_ids(model: str, box: bool) -> frozenset[str]:
-    """Datenpunkte des Automatic, deren Entitaeten ab Werk aktiv sind."""
+    """Datenpunkte, die gleich nach dem Start abgefragt werden und aktiv sind."""
     active = ACTIVE.get(model, frozenset())
-    return active | ACTIVE_BOX if active and box else active
+    return active | ACTIVE_BOX if box and model not in PM5_MODELS else active
 
 
 def default_on(device_key: str, point: dict[str, Any]) -> bool:
     """Ob die Entitaet beim Anlegen aktiv ist."""
-    if device_key == "poolmanager":
-        return bool(point.get("standard") or point.get("open"))
-    return bool(point.get("active"))
+    # Die Standard-Entitaeten des PoolManager sind immer aktiv
+    return bool(
+        point.get("active")
+        or (device_key == "poolmanager" and point.get("standard"))
+    )
 
 
 def category(point: dict[str, Any]) -> str | None:

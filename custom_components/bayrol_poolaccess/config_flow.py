@@ -79,7 +79,7 @@ class BayrolConfigFlow(ConfigFlow, domain=DOMAIN):
     """Fuehrt durch die Einrichtung."""
 
     VERSION = 1
-    MINOR_VERSION = 2
+    MINOR_VERSION = 3
 
     def __init__(self) -> None:
         self._reauth_entry: ConfigEntry | None = None
