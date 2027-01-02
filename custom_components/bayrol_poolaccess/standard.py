@@ -39,10 +39,6 @@ def _number(key: str, **extra: Any) -> dict[str, Any]:
     }
 
 
-def _steps(key: str, first: float, last: float) -> dict[str, Any]:
-    return {"platform": "select", "key": key, "kind": "stufen", "steps": (first, last)}
-
-
 def _switch(key: str) -> dict[str, Any]:
     return {"platform": "switch", "key": key, "kind": "auswahl", "on": YES, "off": NO}
 
@@ -165,12 +161,12 @@ STANDARD: Final[dict[str, dict[str, dict[str, Any]]]] = {
         "4.4001": _sensor("ph"),
         "4.4008": _sensor("cl"),
         "4.4033": _sensor("water_temperature"),
-        "4.3001": _steps("ph_target", 6.2, 8.2),
-        "4.3002": _steps("ph_alert_min", 5.7, 7.2),
-        "4.3003": _steps("ph_alert_max", 7.2, 8.7),
-        "4.3017": _steps("setpoint_chlorine", 0.1, 2.0),
-        "4.3018": _steps("lower_alarm_threshold_chlorine", 0.1, 1.5),
-        "4.3019": _steps("upper_alarm_threshold_chlorine", 0.4, 3.0),
+        "4.3001": _number("ph_target", unit=None, device_class="ph"),
+        "4.3002": _number("ph_alert_min", unit=None, device_class="ph"),
+        "4.3003": _number("ph_alert_max", unit=None, device_class="ph"),
+        "4.3017": _number("setpoint_chlorine"),
+        "4.3018": _number("lower_alarm_threshold_chlorine"),
+        "4.3019": _number("upper_alarm_threshold_chlorine"),
         "5.5017": _state("ph_mode", _MODE, "select"),
         "5.5018": _state("cl_mode", _MODE, "select"),
         "5.5427": _state(

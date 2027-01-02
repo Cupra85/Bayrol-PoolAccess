@@ -33,7 +33,6 @@ class BayrolNumber(BayrolEntity, NumberEntity):
     def __init__(self, data: BayrolData, point: dict[str, Any]) -> None:
         super().__init__(data, point)
         self._attr_native_unit_of_measurement = point["unit"]
-        self._attr_native_step = point.get("step", point["scale"])
         if point.get("standard") and point["device_class"]:
             self._attr_device_class = NumberDeviceClass(point["device_class"])
 
@@ -41,6 +40,15 @@ class BayrolNumber(BayrolEntity, NumberEntity):
         """Grenze vom Geraet, sonst aus der Firmwaretabelle."""
         value = self._scaled((self._payload or {}).get(which))
         return float(self.point[which] if value is None else value)
+
+    @property
+    def native_step(self) -> float:
+        """Schrittweite. Der PoolManager nennt sie selbst."""
+        if self.data.device_key == "poolmanager" and (
+            step := self._scaled((self._payload or {}).get("step"))
+        ):
+            return float(step)
+        return self.point.get("step") or self.point["scale"]
 
     @property
     def native_min_value(self) -> float:

@@ -29,8 +29,6 @@ async def async_setup_entry(
 
 
 def _create(data: BayrolData, point: dict[str, Any]) -> SelectEntity:
-    if point["kind"] == "stufen":
-        return BayrolStepSelect(data, point)
     if point["kind"] == "filtration":
         return BayrolFiltrationSelect(data, point)
     return BayrolSelect(data, point)
@@ -66,30 +64,6 @@ class BayrolSelect(BayrolEntity, SelectEntity):
         """Auswahl setzen."""
         code = next(code for code, label in self._labels.items() if label == option)
         await self._async_write(wire_code(code))
-
-
-class BayrolStepSelect(BayrolEntity, SelectEntity):
-    """Zahlenwert, der in festen Stufen angeboten wird."""
-
-    _platform = "select"
-
-    def __init__(self, data: BayrolData, point: dict[str, Any]) -> None:
-        super().__init__(data, point)
-        first, last = point["steps"]
-        # In Zehnteln rechnen, damit keine Rundungsreste entstehen
-        self._values = [n / 10 for n in range(round(first * 10), round(last * 10) + 1)]
-        self._attr_options = [str(value) for value in self._values]
-
-    @property
-    def current_option(self) -> str | None:
-        """Die naechstgelegene Stufe."""
-        if (value := self._scaled(self._raw)) is None:
-            return None
-        return str(min(self._values, key=lambda step: abs(step - value)))
-
-    async def async_select_option(self, option: str) -> None:
-        """Stufe setzen."""
-        await self._async_write(round(float(option) / self.point["scale"]))
 
 
 class BayrolFiltrationSelect(BayrolEntity, SelectEntity):

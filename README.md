@@ -7,7 +7,7 @@
 Home-Assistant-Integration für BAYROL-Poolsteuerungen, die mit dem Portal
 PoolAccess verbunden sind.
 
-> Diese Seite beschreibt den Stand **0.5.2-beta.2**. Die stabile Version ist **0.5.1**.
+> Diese Seite beschreibt den Stand **0.5.2-beta.3**. Die stabile Version ist **0.5.1**.
 
 ## Unterstützte Geräte
 
@@ -18,7 +18,7 @@ PoolAccess verbunden sind.
 
 ### Verfügbarkeit und Teststand
 
-| Modell | Stabil (0.5.1) | Beta (0.5.2-beta.2) | An echter Hardware geprüft |
+| Modell | Stabil (0.5.1) | Beta (0.5.2-beta.3) | An echter Hardware geprüft |
 |---|---|---|---|
 | Automatic SALT | ja | ja | Schreibformat mit einem Zahlenwert und einem Schaltwert |
 | Automatic Cl-pH | ja | ja | keine Angabe |
@@ -156,13 +156,16 @@ beantwortet, werden deaktiviert angelegt und lassen sich einzeln einschalten.
 - Durch den Plattformwechsel (Sensor zu `time` oder `text`) können dabei Automationen auf alte
   Entitäts-IDs ins Leere zeigen.
 - Die Versionen 0.5.0 bis 0.5.2-beta.1 schalteten deutlich mehr Werte ein. Das Update auf
-  0.5.2-beta.2 deaktiviert sie einmalig, auch selbst eingeschaltete.
+  0.5.2-beta.2 oder neuer deaktiviert sie einmalig, auch selbst eingeschaltete.
+- Seit 0.5.2-beta.3 sind Sollwerte und Alarmgrenzen für pH und Chlor `number` statt `select`.
+  In Dashboards und Automationen wird aus `select.…_ph_target` dann `number.…_ph_target` und
+  aus der Aktion `select.select_option` wird `number.set_value`.
 
 Die Standard-Entitäten sind immer aktiv: `ph`, `cl`, `water_temperature`, `ph_pump_status`,
 `cl_pump_status`, `ph_canister_level`, `cl_canister_level`, `filter_pump_current_speed`,
-`device_online` und die Auswahlen `ph_target`, `ph_alert_min`, `ph_alert_max`,
-`setpoint_chlorine`, `lower_alarm_threshold_chlorine`, `upper_alarm_threshold_chlorine`,
-`ph_mode`, `cl_mode`, `filter_pump_mode`.
+`device_online`, die Zahlen `ph_target`, `ph_alert_min`, `ph_alert_max`,
+`setpoint_chlorine`, `lower_alarm_threshold_chlorine`, `upper_alarm_threshold_chlorine`
+und die Auswahlen `ph_mode`, `cl_mode`, `filter_pump_mode`.
 
 Dazu kommen die Gegenstücke zur Automatic, sofern die Anlage sie hat: Redox mit Sollwert,
 Alarmgrenzen, Betriebsart und Status, aktives Chlor, Salzgehalt, pH- und Chlor-Status,
